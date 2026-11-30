@@ -429,7 +429,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                 setActiveTab("combined")
                 setSelectedDay(null)
               }}
-              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-md transition-all text-center cursor-pointer active:scale-[0.96] ${
+              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-c-4 transition-all text-center cursor-pointer active:scale-[0.96] ${
                 activeTab === "combined"
                   ? "bg-white dark:bg-white/15 text-black dark:text-white shadow-xs font-normal"
                   : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -443,7 +443,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                 setActiveTab("tirupMehta")
                 setSelectedDay(null)
               }}
-              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-md transition-all text-center cursor-pointer active:scale-[0.96] ${
+              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-c-4 transition-all text-center cursor-pointer active:scale-[0.96] ${
                 activeTab === "tirupMehta"
                   ? "bg-white dark:bg-white/15 text-black dark:text-white shadow-xs font-normal"
                   : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -457,7 +457,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                 setActiveTab("mehtaDevelops")
                 setSelectedDay(null)
               }}
-              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-md transition-all text-center cursor-pointer active:scale-[0.96] ${
+              className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-c-4 transition-all text-center cursor-pointer active:scale-[0.96] ${
                 activeTab === "mehtaDevelops"
                   ? "bg-white dark:bg-white/15 text-black dark:text-white shadow-xs font-normal"
                   : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -573,7 +573,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                     key={id}
                     onClick={() => setView(id)}
                     aria-pressed={view === id}
-                    className={`px-2.5 py-1 text-[11px] rounded-md transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 text-[11px] rounded-c-2 transition-colors cursor-pointer ${
                       view === id
                         ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                         : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -679,7 +679,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                             setTimeRange(r)
                             setSelectedDay(null)
                           }}
-                          className={`px-1.5 py-0.5 text-[11px] rounded-md transition-colors uppercase cursor-pointer ${
+                          className={`px-1.5 py-0.5 text-[11px] rounded-c-2 transition-colors uppercase cursor-pointer ${
                             timeRange === r
                               ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                               : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -745,7 +745,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                             setTimeRange(r)
                             setSelectedDay(null)
                           }}
-                          className={`px-1.5 py-0.5 text-[11px] rounded-md transition-colors uppercase cursor-pointer ${
+                          className={`px-1.5 py-0.5 text-[11px] rounded-c-2 transition-colors uppercase cursor-pointer ${
                             timeRange === r
                               ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                               : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"

@@ -79,6 +79,19 @@ const config: Config = {
         "2xl": "var(--radius)",
         "3xl": "var(--radius)",
         full: "9999px",
+        /* Concentric radii: a child inset by N px (parent padding + border)
+           uses `rounded-c-N` = parent radius minus N, floored at 2px. */
+        "c-1": "max(2px, calc(var(--radius) - 1px))",
+        "c-2": "max(2px, calc(var(--radius) - 2px))",
+        "c-3": "max(2px, calc(var(--radius) - 3px))",
+        "c-4": "max(2px, calc(var(--radius) - 4px))",
+        "c-5": "max(2px, calc(var(--radius) - 5px))",
+        "c-6": "max(2px, calc(var(--radius) - 6px))",
+        "c-8": "max(2px, calc(var(--radius) - 8px))",
+        "c-9": "max(2px, calc(var(--radius) - 9px))",
+        "c-10": "max(2px, calc(var(--radius) - 10px))",
+        "c-12": "max(2px, calc(var(--radius) - 12px))",
+        "c-16": "max(2px, calc(var(--radius) - 16px))",
       },
       fontFamily: {
         sans: ["var(--font-manrope)", '"Manrope"', "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],

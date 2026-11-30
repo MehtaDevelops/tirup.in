@@ -971,7 +971,8 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   color: rgba(0, 0, 0, 0.45);
   background-color: rgba(255, 255, 255, 0.75);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 12px;
+  /* Concentric with the code block: radius minus the 0.6rem inset */
+  border-radius: max(2px, calc(var(--radius) - 0.6rem));
   cursor: pointer;
   user-select: none;
   backdrop-filter: blur(8px);
@@ -1879,7 +1880,8 @@ html[data-tint] .dot-hint-caret {
   align-items: center;
   gap: 8px;
   padding: 7px 11px;
-  border-radius: 12px;
+  /* pill, to match the header buttons (Resume, theme toggle) */
+  border-radius: 9999px;
   border: 1px solid rgba(0, 0, 0, 0.07);
   background-color: rgba(255, 255, 255, 0.95);
   color: #111111;
