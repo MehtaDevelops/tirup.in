@@ -72,9 +72,9 @@ export default function SiteFooter({ note }: SiteFooterProps) {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-black/5 pt-4 text-xs text-black/40 dark:border-white/5 dark:text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex items-center justify-between gap-1.5 whitespace-nowrap border-t border-black/5 pt-4 text-xs text-black/40 dark:border-white/5 dark:text-white/55">
           <p suppressHydrationWarning>© {currentYear} Tirup Mehta</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex items-center gap-x-2 sm:gap-x-4">
             <Link href="/privacy" className={metaLinkClass}>Privacy</Link>
             <a href="/llms.txt" className={metaLinkClass}>llms.txt</a>
             <a href="#main-content" className={`${metaLinkClass} group inline-flex items-center gap-1`}>
