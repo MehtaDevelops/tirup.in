@@ -2,13 +2,11 @@ import type { Metadata } from "next"
 import Header from "@/components/header"
 import WorkList from "@/components/work-list"
 import { projectsList as projects } from "@/lib/projects-data"
+import { PROJECT_SHOTS } from "@/lib/project-shots"
 import SiteFooter from "@/components/site-footer"
 
-// Screenshots live in public/work/<slug>.jpg
-const PREVIEWS = ["modelregistry", "draft", "makeagentready", "trace-guard", "archive", "utm-builder", "qr-studio", "archive", "trace-guard"]
-
-// These also have a dark-theme shot, shown when the visitor is on the dark theme.
-const DARK_PREVIEWS = ["modelregistry", "draft", "makeagentready", "utm-builder", "qr-studio", "archive", "trace-guard"]
+const PREVIEWS = Object.keys(PROJECT_SHOTS)
+const DARK_PREVIEWS = PREVIEWS.filter((slug) => PROJECT_SHOTS[slug].dark)
 
 export const metadata: Metadata = {
   title: "Work",

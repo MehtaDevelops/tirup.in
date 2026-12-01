@@ -28,9 +28,9 @@ function hostOf(project: WorkProject): string {
 
 interface WorkListProps {
   projects: WorkProject[]
-  /** Slugs that have a screenshot at /work/<slug>.jpg. */
+  /** Slugs that have a screenshot at /work/<slug>-sm.webp. */
   previews: string[]
-  /** Subset of previews that also have a dark-theme shot at /work/<slug>-dark.jpg. */
+  /** Subset of previews that also have a dark-theme shot at /work/<slug>-dark-sm.webp. */
   darkPreviews?: string[]
 }
 
@@ -182,13 +182,12 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
           style={{ width: CARD_W, height: CARD_H }}
         >
           <div
-            className="relative h-full w-full overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_18px_50px_-12px_rgba(0,0,0,0.35)] dark:border-white/10 dark:bg-neutral-900"
+            className="relative h-full w-full overflow-hidden rounded-[3px] border border-black/20 bg-white dark:border-white/20 dark:bg-neutral-900"
             style={{
               opacity: active ? 1 : 0,
               transform: active ? "scale(1)" : "scale(0.94)",
-              filter: active ? "blur(0px)" : "blur(6px)",
               transition:
-                "opacity 160ms ease-out, transform 220ms cubic-bezier(0.16,1,0.3,1), filter 160ms ease-out",
+                "opacity 160ms ease-out, transform 220ms cubic-bezier(0.16,1,0.3,1)",
             }}
           >
             {projects
@@ -202,21 +201,23 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 return (
                   <span key={project.slug}>
                     <Image
-                      src={`/work/${project.slug}.jpg`}
+                      src={`/work/${project.slug}-sm.webp`}
                       alt=""
                       fill
                       sizes="320px"
                       loading="eager"
+                      unoptimized
                       className={`object-cover object-top${hasDark ? " dark:hidden" : ""}`}
                       style={style}
                     />
                     {hasDark && (
                       <Image
-                        src={`/work/${project.slug}-dark.jpg`}
+                        src={`/work/${project.slug}-dark-sm.webp`}
                         alt=""
                         fill
                         sizes="320px"
                         loading="eager"
+                        unoptimized
                         className="hidden object-cover object-top dark:block"
                         style={style}
                       />

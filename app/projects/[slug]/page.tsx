@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import ProjectFigure from "@/components/project-figure"
 import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { ArrowUpRight } from "lucide-react"
-import { projectsData } from "@/lib/projects-data"
+import { projectsData, projectsList } from "@/lib/projects-data"
+import { getProjectShot } from "@/lib/project-shots"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { notFound } from "next/navigation"
 import SiteFooter from "@/components/site-footer"
@@ -634,14 +636,31 @@ export default async function ProjectPage({ params }: PageProps) {
     notFound()
   }
 
-  // Calculate next project slug
-  const projectKeys = Object.keys(projectsData)
-  const currentIndex = projectKeys.indexOf(normalizedSlug)
-  const nextIndex = (currentIndex + 1) % projectKeys.length
-  const nextSlug = projectKeys[nextIndex]
+  // Next project follows the order shown on /work (visible projects only), so
+  // "Next" never lands on a project that is hidden from the list.
+  const visibleSlugs = projectsList.filter((p) => !p.hidden && Object.prototype.hasOwnProperty.call(projectsData, p.slug)).map((p) => p.slug)
+  const currentIndex = visibleSlugs.indexOf(normalizedSlug)
+  const nextSlug = visibleSlugs[(currentIndex + 1) % visibleSlugs.length]
   const nextProject = Object.prototype.hasOwnProperty.call(projectsData, nextSlug)
     ? (projectsData[nextSlug as keyof typeof projectsData] as Project)
     : undefined
+  const nextShort = projectsList.find((p) => p.slug === nextSlug)
+  const nextHost = (() => {
+    try {
+      return nextShort?.liveUrl ? new URL(nextShort.liveUrl).host.replace(/^www\./, "") : ""
+    } catch {
+      return ""
+    }
+  })()
+  const shot = getProjectShot(normalizedSlug)
+  const shotHost = (() => {
+    try {
+      return project.liveUrl ? new URL(project.liveUrl).host.replace(/^www\./, "") : undefined
+    } catch {
+      return undefined
+    }
+  })()
+  const stats = project.stats ? Object.entries(project.stats) : []
   return (
     <main className="relative min-h-dvh flex flex-col">
       <div className="section px-6 md:px-20 pt-10 md:pt-28 pb-20 max-w-4xl mx-auto w-full">
@@ -664,57 +683,60 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         </TextWithBlur>
 
-        {/* Project label + title */}
-        <TextWithBlur delay={50}>
-          <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-4">
-            Project
-          </p>
-          <h1 className="text-3xl md:text-4xl font-light tracking-tight text-black dark:text-white mb-6">
-            {project.title}
-          </h1>
-        </TextWithBlur>
+        {/* Header */}
+        <div>
+            {/* Project label + title */}
+            <TextWithBlur delay={50}>
+              <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-4">
+                Project
+              </p>
+              <h1 className="text-3xl md:text-4xl font-light tracking-tight text-black dark:text-white mb-6">
+                {project.title}
+              </h1>
+            </TextWithBlur>
 
-        {/* Links row */}
-        <TextWithBlur delay={80}>
-          <div className="flex gap-6 text-sm md:text-base font-light text-black/45 dark:text-white/45 mb-6 border-b border-black/5 dark:border-white/5 pb-4">
-            {project.liveUrl && isSafeUrl(project.liveUrl) && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
-              >
-                <span className="link-hover pb-0.5">Live Demo</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
-              </a>
-            )}
-            {project.github && !project.isPrivate && (() => {
-              // Build the full URL and validate it before rendering
-              const ghUrl = project.github.startsWith("http")
-                ? project.github
-                : `https://${project.github}`
-              return isSafeUrl(ghUrl) ? (
-                <a
-                  href={ghUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
-                >
-                  <span className="link-hover pb-0.5">Source Code</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
-                </a>
-              ) : null
-            })()}
-            {project.documentationUrl && isSafeUrl(project.documentationUrl) && (
-              <a
-                href={project.documentationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
-              >
-                <span className="link-hover pb-0.5">Docs</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
-              </a>
-            )}
+            {/* Links row */}
+            <TextWithBlur delay={80}>
+              <div className="flex gap-6 text-sm md:text-base font-light text-black/45 dark:text-white/45 mb-6 border-b border-black/5 dark:border-white/5 pb-4">
+                {project.liveUrl && isSafeUrl(project.liveUrl) && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
+                  >
+                    <span className="link-hover pb-0.5">Live Demo</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                  </a>
+                )}
+                {project.github && !project.isPrivate && (() => {
+                  // Build the full URL and validate it before rendering
+                  const ghUrl = project.github.startsWith("http")
+                    ? project.github
+                    : `https://${project.github}`
+                  return isSafeUrl(ghUrl) ? (
+                    <a
+                      href={ghUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
+                    >
+                      <span className="link-hover pb-0.5">Source Code</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                    </a>
+                  ) : null
+                })()}
+                {project.documentationUrl && isSafeUrl(project.documentationUrl) && (
+                  <a
+                    href={project.documentationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
+                  >
+                    <span className="link-hover pb-0.5">Docs</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                  </a>
+                )}
+              </div>
+            </TextWithBlur>
           </div>
-        </TextWithBlur>
 
         {/* Description */}
         <TextWithBlur delay={100}>
@@ -722,6 +744,47 @@ export default async function ProjectPage({ params }: PageProps) {
             <p>{project.fullDescription}</p>
           </div>
         </TextWithBlur>
+
+        {/* Hero screenshot: real capture of the live project, swapped per theme */}
+        {shot && (
+          <TextWithBlur delay={130}>
+            <ProjectFigure
+              title={project.title}
+              shot={shot}
+              href={project.liveUrl && isSafeUrl(project.liveUrl) ? project.liveUrl : undefined}
+              caption={shotHost}
+            />
+          </TextWithBlur>
+        )}
+
+        {/* Key numbers sit right under the screenshot */}
+        {stats.length > 0 && (
+          <TextWithBlur delay={150}>
+            <div
+              className={`grid grid-cols-2 gap-x-8 gap-y-6 border-t border-black/10 dark:border-white/10 py-8 ${
+                stats.length === 4 ? "md:grid-cols-4" : stats.length === 3 || stats.length >= 5 ? "md:grid-cols-3" : ""
+              }`}
+            >
+              {stats.map(([key, value]) => {
+                const isNum = isNumericMetric(String(value))
+                return (
+                  <div key={key}>
+                    <h3 className="text-xs uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-1 select-none">
+                      {key.replace(/([A-Z])/g, " $1").trim()}
+                    </h3>
+                    <p
+                      className={`font-light text-accent leading-snug text-wrap pretty ${
+                        isNum ? "text-2xl md:text-3xl font-mono tabular-nums" : "text-base md:text-lg font-sans tracking-wide"
+                      }`}
+                    >
+                      {String(value)}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+          </TextWithBlur>
+        )}
 
         {/* JSON-LD Structured Data for Software Application */}
         <script
@@ -802,40 +865,6 @@ export default async function ProjectPage({ params }: PageProps) {
             )
           })}
 
-          {project.stats && (
-            <TextWithBlur>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-10 md:py-12">
-                <div className="col-span-1 flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs text-black/45 dark:text-white/45 select-none">
-                    {String((project.techStack ? 1 : 0) + (project.engine ? 1 : 0) + (project.details ? project.details.length : 0) + 1).padStart(2, "0")}
-                  </span>
-                  <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45">Metrics</h2>
-                </div>
-                <div className="col-span-1 md:col-span-2 grid grid-cols-2 gap-6 md:gap-8">
-                  {Object.entries(project.stats).map(([key, value]: [string, unknown]) => {
-                    const isNum = isNumericMetric(String(value))
-                    return (
-                      <div key={key}>
-                        <h3 className="text-xs uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-1 select-none">
-                          {key.replace(/([A-Z])/g, " $1").trim()}
-                        </h3>
-                        <p
-                          className={`font-light text-accent leading-snug text-wrap pretty ${
-                            isNum
-                              ? "text-2xl md:text-3xl font-mono tabular-nums"
-                              : "text-base md:text-lg font-sans tracking-wide"
-                          }`}
-                        >
-                          {String(value)}
-                        </p>
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            </TextWithBlur>
-          )}
-
           {/* End border */}
           <div className="border-t border-black/10 dark:border-white/10" />
         </div>
@@ -849,19 +878,24 @@ export default async function ProjectPage({ params }: PageProps) {
               </h2>
               <Link
                 href={`/projects/${nextSlug}`}
-                className="group block py-5 border-t border-black/10 dark:border-white/10"
+                className="group block py-5 border-t border-black/10 dark:border-white/10 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
               >
-                <div className="flex items-baseline gap-4 md:gap-6">
-                  <span className="font-mono text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                    <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                {/* Same row as /work: one line, same type, domain on the right */}
+                <div className="flex items-baseline justify-between gap-2 sm:gap-4">
+                  <div className="flex min-w-0 flex-1 items-baseline gap-x-2 leading-relaxed">
+                    <h3 className="shrink-0 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed group-hover:text-accent [transition:color_80ms_ease-out]">
                       {nextProject.title}
-                    </span>
-                    <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                    <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/80 dark:group-hover:text-white/80 transition-colors duration-300 text-sm">
-                      {nextProject.description}
+                    </h3>
+                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-extralight">/</span>
+                    <span className="min-w-0 truncate text-xs md:text-sm font-light text-black/55 dark:text-white/55 group-hover:text-black dark:group-hover:text-white [transition:color_80ms_ease-out]">
+                      {nextShort?.description ?? nextProject.description}
                     </span>
                   </div>
+                  {nextHost && (
+                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs text-black/40 dark:text-white/55 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+                      {nextHost}
+                    </span>
+                  )}
                 </div>
               </Link>
             </div>
