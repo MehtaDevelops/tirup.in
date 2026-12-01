@@ -64,6 +64,33 @@ export const projectsData = {
       },
     ],
   },
+  "makeagentready": {
+    title: "Agent Ready",
+    description: "Scans a website or GitHub repository the way AI engines and coding agents read it, shows where they get misled, and generates the files that fix it.",
+    fullDescription: "Agent Ready checks whether AI answer engines (ChatGPT search, Perplexity, Claude, Google AI Overviews, Bing Copilot) can find, read and quote a website, and whether a GitHub repository gives a coding agent what it needs. Every finding comes with the file, line and quote behind it, plus generated fixes: robots.txt, llms.txt, JSON-LD, an AGENTS.md and adapters for Claude Code, Cursor, Copilot and Gemini. The scan and report are free; the complete kit is paid.",
+    liveUrl: "https://makeagentready.tech",
+    techStack: ["Next.js", "TypeScript", "Tailwind", "Postgres", "Drizzle"],
+    stats: {
+      "website checks": "20",
+      "repository checks": "25",
+      "repos scanned": "120",
+      price: "Free scan",
+    },
+    details: [
+      {
+        title: "The Challenge",
+        content: "AI answer engines and coding agents read sites and repositories differently from people. Missing instruction files, setup steps that point at paths that do not exist, and pages engines cannot parse quietly make agents guess wrong. Of 120 public repositories scanned, 54% had no agent instruction file.",
+      },
+      {
+        title: "The Solution",
+        content: "Paste a URL or a GitHub repository and get a graded report in seconds, with evidence for every finding and the exact fix. Advice changes with the kind of site (software, blog, shop, local, docs, personal) using plain rules, not an AI opinion.",
+      },
+      {
+        title: "Grounded Output",
+        content: "The generated kit is validated against the repository: any command not in its inventory, any path not in its tree, and any secret is rejected. Repository content is treated as untrusted data and never executed, and nothing is shown as verified unless it was run.",
+      },
+    ],
+  },
   "trace-guard": {
     title: "Trace Guard",
     description: "Production-grade behavioral security engine to block sophisticated AI agents and Vision-Language Model (VLM) bots.",
@@ -231,95 +258,6 @@ export const projectsData = {
       },
     ],
   },
-  "devgathering": {
-    title: "DevGathering",
-    description: "A community platform for developers focusing on AI, Cybersecurity, and programming event updates.",
-    fullDescription: "DevGathering is the ultimate community hub for developers, tech enthusiasts, and professionals. It provides curated updates, event listings, and networking opportunities in the fields of Artificial Intelligence, Cybersecurity, and general programming.",
-    github: "github.com/TirupMehta/DevGathering",
-    liveUrl: "https://devgathering.in",
-    techStack: ["React", "Next.js", "Firebase", "Tailwind"],
-    stats: {
-      focus: "AI/Security",
-      type: "Open Source",
-      reliability: "99.9%",
-    },
-    details: [
-      {
-        title: "The Challenge",
-        content: "Developers often struggle to find a centralized, high-quality source for relevant tech events and community meetups.",
-      },
-      {
-        title: "The Solution",
-        content: "Created DevGathering as a dedicated portal to aggregate event information and connect like-minded tech professionals.",
-      },
-    ],
-  },
-  "aperture": {
-    title: "Aperture",
-    description: "A fun cryptographic challenge featuring custom encryption methods. Decrypt the message to prove your expertise.",
-    fullDescription: "Aperture is a unique cryptographic puzzle that challenges users to decrypt messages secured by a custom-built encryption algorithm. Prove your cybersecurity skills, solve the puzzle, and you might win a prize.",
-    liveUrl: "https://aperture.tirup.in",
-    techStack: ["JavaScript", "Web Crypto API", "Node.js", "Express"],
-    stats: {
-      difficulty: "Advanced",
-      verification: "Instant",
-      mode: "Challenge",
-    },
-    details: [
-      {
-        title: "The Challenge",
-        content: "Creating a cryptographic puzzle that is difficult enough to challenge experts but structured in a way that is fun and engaging.",
-      },
-      {
-        title: "The Solution",
-        content: "Developed a proprietary encryption method and packaged it into an interactive web challenge with a verification system.",
-      },
-    ],
-  },
-  "startcrypt": {
-    title: "StartCrypt",
-    description: "A cybersecurity tool for encrypting startup data with military-grade protection.",
-    fullDescription: "StartCrypt is a comprehensive encryption solution designed specifically for startups handling sensitive data. It provides military-grade protection using advanced encryption algorithms while maintaining an intuitive user interface.",
-    github: "github.com/TirupMehta/StartCrypt",
-    techStack: ["AES-256", "JavaScript", "Web Crypto", "Node.js"],
-    stats: {
-      encryption: "AES-256",
-      speed: "Fast",
-      type: "Open Source",
-    },
-    details: [
-      {
-        title: "The Challenge",
-        content: "Startups often handle sensitive data but lack the resources for enterprise-grade security solutions.",
-      },
-      {
-        title: "The Solution",
-        content: "Developed a lightweight encryption tool that integrates seamlessly with common startup workflows using AES-256 encryption.",
-      },
-    ],
-  },
-  "jarvis": {
-    title: "Jarvis",
-    description: "Advanced AI-powered personal assistant with desktop system integration for intelligent automation.",
-    fullDescription: "Jarvis is an advanced AI-powered personal assistant that tightly integrates with your desktop system to provide a powerful layer of intelligent automation. It combines natural language processing with system-level access.",
-    github: "github.com/TirupMehta/jarvis",
-    techStack: ["Python", "NLP", "PyQt5", "AI/ML"],
-    stats: {
-      commands: "Voice/Text",
-      type: "Open Source",
-      integration: "Native",
-    },
-    details: [
-      {
-        title: "The Challenge",
-        content: "Modern desktop environments lack intelligent automation that can understand natural language commands and execute system operations.",
-      },
-      {
-        title: "The Solution",
-        content: "Jarvis provides a sophisticated AI interface that can understand natural language commands and execute system-level operations.",
-      },
-    ],
-  },
   "localvault": {
     title: "LocalVault",
     description: "Secure, browser-based file storage solution that prioritizes privacy with local IndexedDB storage.",
@@ -339,28 +277,6 @@ export const projectsData = {
       {
         title: "The Solution",
         content: "LocalVault stores files entirely in the browser using IndexedDB, ensuring complete privacy with no data leaving the device.",
-      },
-    ],
-  },
-  "portal": {
-    title: "Portal",
-    description: "Lightweight Electron app displaying real-time system, browser, and network details with built-in speed test.",
-    fullDescription: "Portal System Info is a lightweight Electron app that displays real-time system, browser, and network details in a sleek, dark UI. It features smooth animations and a built-in speed test, with all data collected locally to ensure user privacy.",
-    github: "github.com/tirupmehta/Portal",
-    techStack: ["Electron", "Node.js", "JavaScript", "System APIs"],
-    stats: {
-      stars: "2",
-      commits: "15",
-      type: "Open Source",
-    },
-    details: [
-      {
-        title: "The Challenge",
-        content: "Users need quick access to comprehensive system information without installing heavy monitoring software or compromising privacy.",
-      },
-      {
-        title: "The Solution",
-        content: "Portal provides a lightweight, privacy-focused system monitoring solution with real-time data collection and network speed testing.",
       },
     ],
   },
@@ -462,6 +378,8 @@ export interface WorkProject {
   liveUrl?: string
   github?: string
   isPrivate?: boolean
+  /** Kept in the data (detail page still works) but not listed on /work. */
+  hidden?: boolean
 }
 
 export const projectsList: WorkProject[] = [
@@ -480,24 +398,16 @@ export const projectsList: WorkProject[] = [
     liveUrl: "https://draft.tirup.in",
   },
   {
+    title: "Agent Ready",
+    description: "Scans sites and repos the way AI agents read them and generates the fixes.",
+    slug: "makeagentready",
+    liveUrl: "https://makeagentready.tech",
+  },
+  {
     title: "Trace Guard",
     description: "Bot-resistant behavioral security engine and NPM package.",
     slug: "trace-guard",
     liveUrl: "https://www.npmjs.com/package/trace-guard",
-  },
-  {
-    title: "Peace",
-    description: "AI therapist with mental health support in English and Gujarati.",
-    slug: "peace",
-    liveUrl: "https://peace.tirup.in",
-    isPrivate: true,
-  },
-  {
-    title: "Discuss",
-    description: "AI-moderated group debate platform on any topic.",
-    slug: "discuss",
-    liveUrl: "https://discuss.tirup.in",
-    isPrivate: true,
   },
   {
     title: "Archive",
@@ -507,11 +417,28 @@ export const projectsList: WorkProject[] = [
     liveUrl: "https://archive.tirup.in",
   },
   {
+    title: "Peace",
+    description: "AI therapist with mental health support in English and Gujarati.",
+    slug: "peace",
+    liveUrl: "https://peace.tirup.in",
+    isPrivate: true,
+    hidden: true,
+  },
+  {
+    title: "Discuss",
+    description: "AI-moderated group debate platform on any topic.",
+    slug: "discuss",
+    liveUrl: "https://discuss.tirup.in",
+    isPrivate: true,
+    hidden: true,
+  },
+  {
     title: "Vectorize AI API",
     description: "Free AI API for small companies with powerful capabilities and zero setup.",
     slug: "vectorize-ai-api",
     liveUrl: "https://vectorize.in",
     isPrivate: true,
+    hidden: true,
   },
   {
     title: "Typing Challenge",
@@ -519,6 +446,7 @@ export const projectsList: WorkProject[] = [
     slug: "typing-challenge",
     liveUrl: "https://typing-challenge.tirup.in/",
     isPrivate: true,
+    hidden: true,
   },
   {
     title: "QUOTT",
@@ -526,6 +454,7 @@ export const projectsList: WorkProject[] = [
     slug: "quott",
     github: "github.com/TirupMehta/QUOTT",
     liveUrl: "https://quott.tirup.in",
+    hidden: true,
   },
   {
     title: "UTM Builder",
@@ -540,42 +469,11 @@ export const projectsList: WorkProject[] = [
     liveUrl: "https://tirup.in/tool/qr",
   },
   {
-    title: "DevGathering",
-    description: "Developer community for AI, Cybersecurity, and programming events.",
-    slug: "devgathering",
-    liveUrl: "https://devgathering.in",
-    isPrivate: true,
-  },
-  {
-    title: "Aperture",
-    description: "Cryptographic challenge: decrypt the message to prove your skills.",
-    slug: "aperture",
-    liveUrl: "https://aperture.tirup.in",
-    isPrivate: true,
-  },
-  {
-    title: "StartCrypt",
-    description: "Encrypts startup data with military-grade protection.",
-    slug: "startcrypt",
-    github: "github.com/TirupMehta/startcrypt",
-  },
-  {
-    title: "Jarvis",
-    description: "AI personal assistant with desktop system integration.",
-    slug: "jarvis",
-    github: "github.com/TirupMehta/jarvis",
-  },
-  {
     title: "LocalVault",
     description: "Private browser-based file storage using local IndexedDB.",
     slug: "localvault",
     github: "github.com/TirupMehta/LocalVault",
-  },
-  {
-    title: "Portal",
-    description: "Electron app showing real-time system, network info, and speed test.",
-    slug: "portal",
-    github: "github.com/TirupMehta/Portal",
+    hidden: true,
   },
   {
     title: "GleanBox",
@@ -583,6 +481,7 @@ export const projectsList: WorkProject[] = [
     slug: "gleanbox",
     github: "github.com/TirupMehta/GleanBox",
     liveUrl: "https://github.com/TirupMehta/GleanBox",
+    hidden: true,
   },
 ]
 

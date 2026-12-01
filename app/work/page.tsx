@@ -22,7 +22,7 @@ export default function WorkPage() {
       <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
         <h1 className="sr-only">Selected Work &amp; Projects</h1>
         <ListSpotlight className="flex flex-col list-hover-group">
-          {projects.map((project, index) => {
+          {projects.filter((project) => !project.hidden).map((project, index) => {
             return (
               <TextWithBlur key={project.slug} delay={Math.min(index * 35, 140)}>
                 <Link
