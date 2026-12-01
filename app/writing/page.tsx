@@ -95,8 +95,10 @@ export default async function BlogsPage() {
             {/* The mirror only teases: eight latest posts, no pagination.
                 The full paginated archive lives on blogs.tirup.in and the
                 "Read all blogs" button below is the way there. The closing
-                rule is off so the button sits directly under the last row. */}
-            <PaginatedPosts posts={posts.slice(0, 8)} pageSize={8} showEndBorder={false} />
+                rule is off so the button sits directly under the last row.
+                Descriptions are hidden here on purpose (list page only; the
+                blog list and every article page still match exactly). */}
+            <PaginatedPosts posts={posts.slice(0, 8)} pageSize={8} showEndBorder={false} showDescriptions={false} />
 
             {/* Read all blogs: sends readers to the main blogs site */}
             <TextWithBlur delay={120}>

@@ -399,7 +399,7 @@ export const projectsList: WorkProject[] = [
   },
   {
     title: "Agent Ready",
-    description: "Scans sites and repos the way AI agents read them and generates the fixes.",
+    description: "Scans sites and repos the way AI agents read them.",
     slug: "makeagentready",
     liveUrl: "https://makeagentready.tech",
   },

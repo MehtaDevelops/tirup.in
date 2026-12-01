@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import Header from "@/components/header"
-import ListSpotlight from "@/components/list-spotlight"
-import TextWithBlur from "@/components/text-with-blur"
+import WorkList from "@/components/work-list"
 import { projectsList as projects } from "@/lib/projects-data"
 import SiteFooter from "@/components/site-footer"
+
+// Screenshots live in public/work/<slug>.jpg
+const PREVIEWS = ["modelregistry", "draft", "makeagentready", "trace-guard", "archive", "utm-builder", "qr-studio", "archive", "trace-guard"]
+
+// These also have a dark-theme shot, shown when the visitor is on the dark theme.
+const DARK_PREVIEWS = ["modelregistry", "draft", "makeagentready", "utm-builder", "qr-studio", "archive", "trace-guard"]
 
 export const metadata: Metadata = {
   title: "Work",
@@ -19,47 +23,13 @@ export default function WorkPage() {
       <Header />
 
       {/* Projects Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-8">
         <h1 className="sr-only">Selected Work &amp; Projects</h1>
-        <ListSpotlight className="flex flex-col list-hover-group">
-          {projects.filter((project) => !project.hidden).map((project, index) => {
-            return (
-              <TextWithBlur key={project.slug} delay={Math.min(index * 35, 140)}>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className={[
-                      "group block",
-                      index === 0 ? "pb-5 pt-1" : "py-5",
-                      index > 0 ? "border-t border-black/10 dark:border-white/10" : "",
-                    // Press feedback is transform-only: no background wash on
-                    // hover, ever (ADR-0002). Hover is spoken through the
-                    // group-hover text colors inside the row.
-                    "[transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)]",
-                    "active:scale-[0.99]",
-                  ].join(" ")}
-                  suppressHydrationWarning
-                >
-                  <div className="flex items-baseline gap-4 md:gap-6">
-                    {/* Index Number */}
-                    <span className="font-mono tabular-nums text-xs md:text-sm text-black/40 dark:text-white/40 select-none w-6 shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {/* Content Row: stable, no translate */}
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed">
-                      <span className="font-medium text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
-                        {project.title}
-                      </span>
-                      <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                      <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/70 dark:group-hover:text-white/70 [transition:color_80ms_ease-out] text-sm">
-                        {project.description}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </TextWithBlur>
-            )
-          })}
-        </ListSpotlight>
+        <WorkList
+          projects={projects.filter((project) => !project.hidden)}
+          previews={PREVIEWS}
+          darkPreviews={DARK_PREVIEWS}
+        />
       </section>
 
       <SiteFooter />

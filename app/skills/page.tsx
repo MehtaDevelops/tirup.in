@@ -16,7 +16,7 @@ export default function SkillsPage() {
       <Header />
 
       {/* Skills Section */}
-      <section className="section pb-20 max-w-4xl mx-auto w-full px-6 md:px-20">
+      <section className="section pb-8 max-w-4xl mx-auto w-full px-6 md:px-20">
         <h1 className="sr-only">Technical Skills</h1>
         <SkillsSection />
       </section>

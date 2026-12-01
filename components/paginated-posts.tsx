@@ -26,6 +26,8 @@ interface PaginatedPostsProps {
   pageSize?: number
   /** Closing rule under the last row. Off when a call to action follows it. */
   showEndBorder?: boolean
+  /** TL;DR line under each title. The /writing index turns it off on purpose. */
+  showDescriptions?: boolean
 }
 
 function formatDate(dateStr: string) {
@@ -42,7 +44,7 @@ function formatDate(dateStr: string) {
   }
 }
 
-export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: PaginatedPostsProps) {
+export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, showDescriptions = true }: PaginatedPostsProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const totalPages = Math.max(1, Math.ceil(posts.length / pageSize))
 
@@ -96,7 +98,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                     <div className="flex justify-between items-baseline gap-2 sm:gap-4">
                       {/* Left: Title */}
                       <div className="flex items-baseline gap-x-2 leading-relaxed min-w-0 flex-1">
-                        <h2 className="font-medium text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out] text-base md:text-lg break-words">
+                        <h2 className="text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                           {post.title}
                         </h2>
                       </div>
@@ -108,7 +110,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                     </div>
 
                     {/* Description / TLDR below title */}
-                    {post.tldr && (
+                    {showDescriptions && post.tldr && (
                       <p className="text-sm text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 font-light leading-relaxed line-clamp-2 [transition:color_80ms_ease-out] pr-2 sm:pr-4 break-words">
                         {post.tldr}
                       </p>
