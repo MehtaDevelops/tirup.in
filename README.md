@@ -108,6 +108,8 @@ distributed through the component registry are licensed under MIT; see
 
 Built with ❤️ using Next.js and React
 
+---
+
 <p align="center">
   <a href="https://makeagentready.tech/site/tirup.in">
     <img src="https://makeagentready.tech/badge/site/tirup.in.svg?style=card&size=lg" alt="Agent Ready score for tirup.in" width="312">
