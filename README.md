@@ -1,5 +1,7 @@
 # Tirup Mehta Portfolio
 
+[![Agent Ready score](https://makeagentready.tech/badge/site/tirup.in.svg)](https://makeagentready.tech/site/tirup.in)
+
 A modern, responsive portfolio website built with cutting-edge web technologies. This project showcases professional work, projects, and skills with a beautiful, interactive user interface.
 
 ## 🚀 Tech Stack
