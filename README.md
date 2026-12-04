@@ -110,7 +110,7 @@ Built with ❤️ using Next.js and React
 
 ---
 
-<p align="center">
+<p align="left">
   <a href="https://makeagentready.tech/site/tirup.in">
     <img src="https://makeagentready.tech/badge/site/tirup.in.svg?style=card&size=lg" alt="Agent Ready score for tirup.in" width="312">
   </a>
