@@ -11,6 +11,7 @@ Allow: /_next/image/
 Disallow: /node_modules/
 Disallow: /cdn-cgi/
 
+Agentmap: https://tirup.in/.well-known/ai-catalog.json
 Sitemap: https://tirup.in/sitemap.xml
 Sitemap: https://blogs.tirup.in/sitemap.xml
 

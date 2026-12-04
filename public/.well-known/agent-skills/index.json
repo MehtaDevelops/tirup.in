@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "tirup-api",
+      "type": "skill-md",
+      "description": "Read Tirup Mehta's public profile, project list and published articles from the unauthenticated JSON API at tirup.in.",
+      "url": "https://tirup.in/.well-known/agent-skills/tirup-api/SKILL.md",
+      "digest": "sha256:31a788723e1e8da4356b4d23b148f8664d7fb765d72f8fdf346e7b8e2214e46d"
+    }
+  ]
+}

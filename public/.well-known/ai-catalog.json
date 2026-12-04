@@ -1,0 +1,52 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Tirup Mehta",
+    "identifier": "https://tirup.in"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:tirup.in:api:tirup-api",
+      "displayName": "tirup.in public API",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://tirup.in/openapi.json",
+      "representativeQueries": [
+        "get Tirup Mehta's public profile",
+        "list Tirup Mehta's projects",
+        "latest articles written by Tirup Mehta",
+        "is the tirup.in API up"
+      ]
+    },
+    {
+      "identifier": "urn:air:tirup.in:api:blogs",
+      "displayName": "Tirup Mehta blog API",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://tirup.in/openapi/blogs.json",
+      "representativeQueries": [
+        "read blog posts by Tirup Mehta",
+        "fetch the blogs.tirup.in article list"
+      ]
+    },
+    {
+      "identifier": "urn:air:tirup.in:api:modelregistry",
+      "displayName": "ModelRegistry API",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://modelregistry.tirup.in/openapi.json",
+      "representativeQueries": [
+        "list flagship frontier AI models",
+        "which AI labs have released new models",
+        "machine-readable index of AI model checkpoints"
+      ]
+    },
+    {
+      "identifier": "urn:air:tirup.in:skill:tirup-api",
+      "displayName": "tirup-api agent skill",
+      "type": "text/markdown",
+      "url": "https://tirup.in/.well-known/agent-skills/tirup-api/SKILL.md",
+      "representativeQueries": [
+        "how do I query the tirup.in API",
+        "instructions for reading Tirup Mehta's projects and writing"
+      ]
+    }
+  ]
+}

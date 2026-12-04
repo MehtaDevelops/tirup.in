@@ -10,6 +10,7 @@ import ThemeSync from "@/components/theme-sync"
 import ThemedTooltip from "@/components/themed-tooltip"
 import GoogleAnalytics, { GoogleTagManagerNoscript } from "@/components/analytics"
 import UtmTracker from "@/components/utm-tracker"
+import WebMcpTools from "@/components/webmcp-tools"
 import { serializeJsonLd } from "@/lib/json-ld"
 
 // Fonts ship with the site (app/fonts); nothing is requested from Google at build or run time.
@@ -263,6 +264,7 @@ export default function RootLayout({
         <ThemedTooltip />
         <GoogleAnalytics />
         <UtmTracker />
+        <WebMcpTools />
         {/* JSON-LD Schemas for Search Engines */}
         <script
           type="application/ld+json"

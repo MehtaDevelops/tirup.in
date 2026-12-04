@@ -192,6 +192,19 @@ const nextConfig = {
           },
         ],
       },
+      // ── Agent discovery manifests: readable cross-origin by any agent ────
+      {
+        source: "/.well-known/ai-catalog.json",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Content-Type", value: "application/json; charset=utf-8" },
+          { key: "Cache-Control", value: "public, s-maxage=3600, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/.well-known/agent-skills/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
+      },
       // ── Homepage agent discovery (RFC 8288 + RFC 9727 §3) ───────────────
       // Advertise machine-readable resources. Only relations whose targets
       // actually exist are listed; API-level service-desc/service-doc links
