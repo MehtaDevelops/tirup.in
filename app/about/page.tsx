@@ -3,7 +3,7 @@ import Link from "next/link"
 import Header from "@/components/header"
 import SiteSchemaExtras from "@/components/site-schema-extras"
 import SiteFooter from "@/components/site-footer"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Coffee } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "About",
@@ -154,6 +154,21 @@ export default function AboutPage() {
                 X (Twitter) <ArrowUpRight size={12} className="opacity-40" />
               </a>
             </div>
+          </div>
+
+          <div>
+            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Support</h2>
+            <p className="mb-4">
+              If my work or writing has helped you, you can support what I build with a coffee.
+            </p>
+            <a
+              href="https://buymeacoffee.com/tirupmehta"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm hover:text-black dark:hover:text-white transition-colors"
+            >
+              <Coffee size={14} className="opacity-60" /> Buy me a coffee <ArrowUpRight size={12} className="opacity-40" />
+            </a>
           </div>
         </div>
       </section>
