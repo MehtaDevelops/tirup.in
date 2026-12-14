@@ -8,7 +8,9 @@ import { InlineIconLink, LinkIcon } from "@/components/inline-link-icons"
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Tirup Mehta",
+    // Distinct from the visible H1 ("Tirup Mehta" in the header) so the
+    // homepage is not a byte-identical title/H1 duplicate.
+    absolute: "Tirup Mehta | Software Engineer",
   },
   description: "Tirup Mehta is a software engineering student building secure, high-performance web interfaces. Frontend, cryptography, and systems security. Based in Gujarat, India.",
   alternates: {

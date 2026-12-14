@@ -127,7 +127,7 @@ export default function LiquidAsciiPage() {
               license: "https://opensource.org/licenses/MIT",
               author: {
                 "@type": "Person",
-                "@id": "https://tirup.in/about",
+                "@id": "https://tirup.in/about#person",
                 name: AUTHOR.name,
                 url: AUTHOR.url,
               },

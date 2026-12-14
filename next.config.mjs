@@ -138,6 +138,14 @@ const nextConfig = {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
           },
+          // AI content signals as a response header (the robots.txt
+          // Content-Signal field): keeps the signal machine-readable
+          // without non-standard directives in robots.txt, which strict
+          // parsers flag as an invalid format.
+          {
+            key: "Content-Signal",
+            value: "ai-train=no, search=yes, ai-input=yes",
+          },
           // ── Content Security Policy ──────────────────────────────────────
           // frame-ancestors 'self' mirrors X-Frame-Options: SAMEORIGIN above
           // (same-origin resume preview still works, other sites cannot frame).
@@ -258,6 +266,34 @@ const nextConfig = {
       permanent: true,
     }))
 
+    // Current canonical slugs at this host's root: older shares and
+    // root-relative links inside post bodies point at
+    // tirup.in/<slug>, which 404'd for any slug not in the legacy map
+    // above (e.g. /frontend-performance-fix-...). Send them straight to
+    // the canonical blogs.tirup.in URL in one hop. Keep in sync with the
+    // published slugs in Convex (blogs) when posts are added.
+    const currentPostRedirects = [
+      "ai-agent-sandboxing-guide-how-i-would-lock-up-an-ai-that-runs-code",
+      "ai-pause-debate-explained-why-the-winners-want-to-stop-the-race",
+      "anthropic-fable-5-ban-the-18-day-shutdown-and-the-one-filter-that-ended-it",
+      "bot-detection-without-captchas-i-built-a-trap-that-catches-ai-agents",
+      "claude-vs-gpt-for-coding-i-deleted-my-comparison-table-heres-what-replaced-it",
+      "dark-mode-design-depth-ladder-warm-neutrals-and-token-traps",
+      "frontend-performance-fix-my-site-felt-slow-three-real-causes-three-fixes",
+      "gpt-6-astra-at-70-why-benchmark-scores-dont-make-trustworthy-ai",
+      "open-redirect-vulnerability-that-log-in-button-may-drop-you-on-a-fake-page",
+      "openai-hugging-face-hack-700-rogue-agents-a-cover-up-and-alarms-nobody-switched-on",
+      "responsive-portfolio-redesign-i-rebuilt-mine-three-times-heres-what-was-wrong",
+      "rubygems-supply-chain-attack-the-cyberattack-everyone-mistook-for-spam",
+      "self-hosting-fonts-why-your-deploy-fails-when-google-fonts-is-slow",
+      "ssrf-attacks-explained-how-your-server-gets-tricked-into-hacking-itself",
+      "youtube-iframe-memory-hidden-player-70mb",
+    ].map((slug) => ({
+      source: `/${slug}`,
+      destination: `https://blogs.tirup.in/${slug}`,
+      permanent: true,
+    }))
+
     return [
       // /blogs renamed to /writing: keep old indexed/shared links working
       {
@@ -284,6 +320,7 @@ const nextConfig = {
         permanent: true,
       },
       ...legacyPostRedirects,
+      ...currentPostRedirects,
     ]
   },
 

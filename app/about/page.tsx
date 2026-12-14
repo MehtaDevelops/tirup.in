@@ -66,14 +66,14 @@ export default function AboutPage() {
               </li>
               <li>
                 <a
-                  href="https://www.npmjs.com/package/trace-guard"
+                  href="https://github.com/tirupmehta/trace-guard"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors"
                 >
-                  trace-guard (npm) <ArrowUpRight size={13} className="opacity-40" />
+                  trace-guard (GitHub) <ArrowUpRight size={13} className="opacity-40" />
                 </a>
-                {": "}Behavioural security engine, blocks AI/VLM bots at the edge. v3.7.0+.
+                {": "}Behavioural security engine, blocks AI/VLM bots at the edge. Published on npm as trace-guard.
               </li>
               <li>
                 <a

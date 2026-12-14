@@ -30,6 +30,16 @@ export default async function GitHubActivityPage() {
 
       {/* GitHub Activity Section */}
       <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20 pt-2">
+        <h1 className="sr-only">GitHub Activity</h1>
+        <div className="space-y-3 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl mb-8">
+          <p>
+            Engineering activity merged across my two GitHub accounts,{" "}
+            <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors">@TirupMehta</a>{" "}
+            and{" "}
+            <a href="https://github.com/MehtaDevelops" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors">@MehtaDevelops</a>
+            : one contribution calendar, commit cadence and streak history, refreshed hourly.
+          </p>
+        </div>
         <GitHubCalendarView data={contributionsData} dataUpdatedAt={dataUpdatedAt} />
       </section>
 

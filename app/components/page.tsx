@@ -60,7 +60,7 @@ export default function ComponentsPage() {
               description: SITE.description,
               author: {
                 "@type": "Person",
-                "@id": "https://tirup.in/about",
+                "@id": "https://tirup.in/about#person",
                 name: "Tirup Mehta",
                 url: "https://tirup.in",
               },

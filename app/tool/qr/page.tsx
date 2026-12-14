@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useId, useMemo, useRef, useCallback } from "react"
+import Link from "next/link"
 import Header from "@/components/header"
 import TextWithBlur from "@/components/text-with-blur"
 import QRCode from "qrcode"
@@ -1688,6 +1689,17 @@ export default function QrStudioPage() {
             </div>
           </TextWithBlur>
         )}
+      </section>
+
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+        <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">About this tool</h2>
+        <p className="text-base font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+          QR Studio makes print-ready vector SVG and PNG codes for links, Wi-Fi credentials,
+          contact cards, WhatsApp chats and calendar events, generated entirely in your
+          browser so nothing you enter is uploaded. The{" "}
+          <Link href="/projects/qr-studio" className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors">project page</Link>{" "}
+          has the short build notes behind it.
+        </p>
       </section>
 
       <SiteFooter />

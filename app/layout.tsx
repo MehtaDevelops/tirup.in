@@ -97,18 +97,14 @@ const profilePageSchema = {
   "name": "Tirup Mehta - Profile & Portfolio",
   "description": "Tirup Mehta is a software engineering student building secure, high-performance web interfaces. Frontend, cryptography, and systems security. Based in Gujarat, India.",
   "mainEntity": {
-    "@id": "https://tirup.in/about"
-  },
-  "hasPart": [
-    { "@id": "https://tirup.in/#trace-guard" },
-    { "@id": "https://tirup.in/#gleanbox" }
-  ]
+    "@id": "https://tirup.in/about#person"
+  }
 }
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://tirup.in/about",
+  "@id": "https://tirup.in/about#person",
   "name": "Tirup Mehta",
   "url": "https://tirup.in",
   // Multi-ratio set, per Google's ProfilePage guidance. The entity card crops to
@@ -148,11 +144,6 @@ const personSchema = {
     "તિરુપ મહેતા",
     "તિરુપ જયરામ મહેતા"
   ],
-  "subjectOf": [
-    { "@id": "https://blogs.tirup.in" },
-    { "@id": "https://tirup.in/about#coverage-divya-bhaskar" },
-    { "@id": "https://tirup.in/about#coverage-dr-subhash-university" }
-  ],
   "sameAs": [
     "https://blogs.tirup.in",
     "https://github.com/TirupMehta",
@@ -176,14 +167,14 @@ const websiteSchema = {
   "url": "https://tirup.in",
   "description": "Tirup Mehta is a software engineering student building secure, high-performance web interfaces. Frontend, cryptography, and systems security. Based in Gujarat, India.",
   "about": {
-    "@id": "https://tirup.in/about"
+    "@id": "https://tirup.in/about#person"
   },
   "significantLink": "https://blogs.tirup.in",
   "publisher": {
-    "@id": "https://tirup.in/about"
+    "@id": "https://tirup.in/about#person"
   },
   "author": {
-    "@id": "https://tirup.in/about"
+    "@id": "https://tirup.in/about#person"
   }
 }
 
@@ -202,10 +193,10 @@ const organizationSchema = {
   "image": "https://tirup.in/profile.png",
   "description": "Personal engineering practice of Tirup Mehta: secure frontend engineering, web security, and developer tooling.",
   "founder": {
-    "@id": "https://tirup.in/about"
+    "@id": "https://tirup.in/about#person"
   },
   "employee": {
-    "@id": "https://tirup.in/about"
+    "@id": "https://tirup.in/about#person"
   },
   "address": {
     "@type": "PostalAddress",

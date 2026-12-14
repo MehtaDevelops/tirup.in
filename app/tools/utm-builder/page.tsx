@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useId, useMemo, useCallback } from "react"
+import Link from "next/link"
 import Header from "@/components/header"
 import TextWithBlur from "@/components/text-with-blur"
 import QrCodeModal from "@/components/qr-code-modal"
@@ -1805,6 +1806,17 @@ export default function UtmBuilderPage() {
         url={qrModalUrl}
         title={qrModalTitle || "Campaign URL QR Code"}
       />
+
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+        <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">About this tool</h2>
+        <p className="text-base font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+          The UTM Builder creates GA4-ready campaign links, checks them against GA4 channel
+          grouping as you type, fixes casing inconsistencies, and exports all twelve channels
+          at once. Everything runs client side in your browser. The{" "}
+          <Link href="/projects/utm-builder" className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors">project page</Link>{" "}
+          explains why inconsistent UTM tags send traffic to (direct) / (none).
+        </p>
+      </section>
 
       <SiteFooter />
     </main>

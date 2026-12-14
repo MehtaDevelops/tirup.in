@@ -2,7 +2,7 @@ export const projectsData = {
   "modelregistry": {
     title: "ModelRegistry",
     description: "Open machine-readable registry of frontier AI models with live REST API, RSS, and badges.",
-    fullDescription: "A free, open registry of frontier AI models. Each record has its specs, price and context window, plus the lab page it came from and the date I checked it.",
+    fullDescription: "A free, open registry of frontier AI models. Each record has its specs, price and context window, plus the lab page it came from and the date I checked it. The registry currently tracks 78 models from 23 laboratories, each record linking its primary source.",
     liveUrl: "https://modelregistry.tirup.in",
     github: "github.com/TirupMehta/ModelRegistry",
     techStack: ["Next.js", "TypeScript", "REST API", "RSS"],
@@ -30,9 +30,8 @@ export const projectsData = {
   "draft": {
     title: "Draft",
     description: "Private, on-device dictation for Windows. Hold Right Ctrl, speak, release, and Whisper large-v3-turbo writes the text at your cursor. No account, no audio upload, no telemetry.",
-    fullDescription: "Hold Right Ctrl, speak, let go, and your words appear at the cursor in any app. Whisper runs on your own PC, so your voice never leaves it.",
+    fullDescription: "Hold Right Ctrl, speak, let go, and your words appear at the cursor in any app. Whisper runs on your own PC, so your voice never leaves it. It is free and MIT licensed for Windows 10 and 11, with no account to create and no audio uploaded.",
     liveUrl: "https://draft.tirup.in",
-    github: "github.com/TirupMehta/Draft-web",
     techStack: ["Rust", "GPUI", "transcribe.cpp", "Whisper", "Vulkan", "Next.js"],
     stats: {
       platform: "Windows 10/11 x64",
@@ -56,14 +55,14 @@ export const projectsData = {
       },
       {
         title: "Open source",
-        content: "Free and MIT licensed. The app is written in Rust with GPUI and the code is on GitHub, so you can check the privacy claims yourself.",
+        content: "Free and MIT licensed. The app is written in Rust with GPUI and runs Whisper locally through transcribe.cpp, so the privacy claims rest on the architecture, not on trust.",
       },
     ],
   },
   "makeagentready": {
     title: "Agent Ready",
     description: "Scans a website or GitHub repository the way AI engines and coding agents read it, shows where they get misled, and generates the files that fix it.",
-    fullDescription: "Paste a website or a GitHub repository and see how AI search engines and coding agents read it. Every finding shows the file and line behind it, with the fix ready to copy.",
+    fullDescription: "Paste a website or a GitHub repository and see how AI search engines and coding agents read it. Every finding shows the file and line behind it, with the fix ready to copy. Checks cover both public websites and GitHub repositories, and generated files are validated against the repository before they are offered.",
     liveUrl: "https://makeagentready.tech",
     techStack: ["Next.js", "TypeScript", "Tailwind", "Postgres", "Drizzle"],
     stats: {
@@ -90,8 +89,7 @@ export const projectsData = {
   "trace-guard": {
     title: "Trace Guard",
     description: "Production-grade behavioral security engine to block sophisticated AI agents and Vision-Language Model (VLM) bots.",
-    fullDescription: "An npm package that blocks AI-driven browsers by watching how the mouse really moves. Agents that click straight to pixel coordinates give themselves away.",
-    liveUrl: "https://www.npmjs.com/package/trace-guard",
+    fullDescription: "An npm package that blocks AI-driven browsers by watching how the mouse really moves. Agents that click straight to pixel coordinates give themselves away. It is published on npm as trace-guard, so adopting it is one install and one setup call in an existing Node or edge service.",
     github: "github.com/tirupmehta/trace-guard",
     techStack: ["Node.js", "TypeScript", "Edge Runtime", "CDP Detection"],
     engine: "Hardware Truth Engine (v3.8.0)",
@@ -225,8 +223,7 @@ export const projectsData = {
   "archive": {
     title: "Archive",
     description: "Minimalist writing app with AI formatting and real-time cloud sync.",
-    fullDescription: "A quiet place to write. Start as a guest and it saves on your device; sign in to sync across devices. One click and Gemini tidies the structure.",
-    liveUrl: "https://archive.tirup.in",
+    fullDescription: "A quiet place to write. Start as a guest and it saves on your device; sign in to sync across devices. One click and Gemini tidies the structure. The editor is keyboard first, with headings, lists, links and code blocks, plus voice typing, export and a word counter for longer drafts.",
     github: "github.com/TirupMehta/archive",
     techStack: ["Next.js", "TypeScript", "TipTap", "Firebase", "Gemini AI"],
     stats: {
@@ -310,7 +307,7 @@ export const projectsData = {
   "utm-builder": {
     title: "UTM Builder",
     description: "GA4 campaign URL generator and link attribution studio.",
-    fullDescription: "Build GA4-ready campaign links, check them against GA4 channel grouping, export 12 channels at once and make a QR code for the link. It all runs in your browser.",
+    fullDescription: "Build GA4-ready campaign links, check them against GA4 channel grouping, export 12 channels at once and make a QR code for the link. It all runs in your browser: no campaign data leaves the page unless you copy or download the links yourself.",
     liveUrl: "https://tirup.in/tools/utm-builder",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Web APIs", "QRCode.js"],
     stats: {
@@ -332,7 +329,7 @@ export const projectsData = {
   "qr-studio": {
     title: "QR Studio",
     description: "Pro vector QR code and Wi-Fi credential generator.",
-    fullDescription: "Make QR codes for links, Wi-Fi, contact cards, WhatsApp chats and calendar events. Download SVG or up to 4K PNG. Nothing leaves your browser.",
+    fullDescription: "Make QR codes for links, Wi-Fi, contact cards, WhatsApp chats and calendar events. Download SVG or up to 4K PNG. Nothing leaves your browser, so a Wi-Fi password or contact card never reaches a server.",
     liveUrl: "https://tirup.in/tool/qr",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Canvas API", "SVG Engine"],
     stats: {
@@ -376,7 +373,6 @@ export const projectsList: WorkProject[] = [
     title: "Draft",
     description: "Private, on-device dictation for Windows with Whisper.",
     slug: "draft",
-    github: "github.com/TirupMehta/Draft-web",
     liveUrl: "https://draft.tirup.in",
   },
   {
@@ -389,14 +385,12 @@ export const projectsList: WorkProject[] = [
     title: "Trace Guard",
     description: "Bot-resistant behavioral security engine and NPM package.",
     slug: "trace-guard",
-    liveUrl: "https://www.npmjs.com/package/trace-guard",
   },
   {
     title: "Archive",
     description: "Minimalist writing app with AI formatting and real-time cloud sync.",
     slug: "archive",
     github: "github.com/TirupMehta/archive",
-    liveUrl: "https://archive.tirup.in",
   },
   {
     title: "Peace",
