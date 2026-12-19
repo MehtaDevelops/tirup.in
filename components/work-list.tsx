@@ -184,7 +184,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
           style={{ width: CARD_W, height: CARD_H }}
         >
           <div
-            className="relative h-full w-full overflow-hidden rounded-[3px] border border-black/20 bg-white dark:border-white/20 dark:bg-neutral-900"
+            className="relative h-full w-full overflow-hidden rounded border border-black/20 bg-white dark:border-white/20 dark:bg-neutral-900"
             style={{
               opacity: active ? 1 : 0,
               transform: active ? "scale(1)" : "scale(0.94)",

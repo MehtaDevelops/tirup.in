@@ -1856,8 +1856,8 @@ html[data-tint] .dot-hint-caret {
   align-items: center;
   gap: 8px;
   padding: 7px 11px;
-  /* pill, to match the header buttons (Resume, theme toggle) */
-  border-radius: 9999px;
+  /* Same 12px radius as every other surface on the site */
+  border-radius: 12px;
   border: 1px solid rgba(0, 0, 0, 0.07);
   background-color: rgba(255, 255, 255, 0.95);
   color: #111111;

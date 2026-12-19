@@ -299,7 +299,7 @@ export default async function ProjectPage({ params }: PageProps) {
                   {project.techStack.map((tech: string) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-black/5 dark:bg-white/5 text-xs font-medium leading-5 border border-black/5 dark:border-white/5 text-black/70 dark:text-white/70"
+                      className="rounded px-3 py-1 bg-black/5 dark:bg-white/5 text-xs font-medium leading-5 border border-black/5 dark:border-white/5 text-black/70 dark:text-white/70"
                     >
                       {tech}
                     </span>

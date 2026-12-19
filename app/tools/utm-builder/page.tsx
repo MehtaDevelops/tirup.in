@@ -810,7 +810,7 @@ export default function UtmBuilderPage() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setActiveTab("single")}
-                className={`text-sm px-4 py-2 rounded-none border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
                   activeTab === "single"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -821,7 +821,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("bulk")}
-                className={`text-sm px-4 py-2 rounded-none border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
                   activeTab === "bulk"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -832,7 +832,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("inspector")}
-                className={`text-sm px-4 py-2 rounded-none border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
                   activeTab === "inspector"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -843,7 +843,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("templates")}
-                className={`text-sm px-4 py-2 rounded-none border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
                   activeTab === "templates"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -886,7 +886,7 @@ export default function UtmBuilderPage() {
                       <button
                         key={cat}
                         onClick={() => setSelectedPresetCategory(cat)}
-                        className={`px-2 py-0.5 rounded-none transition-colors ${
+                        className={`px-2 py-0.5 rounded transition-colors ${
                           selectedPresetCategory === cat
                             ? "bg-black/10 dark:bg-white/15 text-black dark:text-white font-medium"
                             : "text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white"
@@ -905,7 +905,7 @@ export default function UtmBuilderPage() {
                       <button
                         key={p.id}
                         onClick={() => applyPreset(p)}
-                        className={`text-sm px-3.5 py-1.5 rounded-none border transition-all duration-200 ${
+                        className={`text-sm px-3.5 py-1.5 rounded border transition-all duration-200 ${
                           isSelected
                             ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                             : "bg-white/80 dark:bg-zinc-900/80 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -935,7 +935,7 @@ export default function UtmBuilderPage() {
                       placeholder="https://tirup.in or https://yourdomain.com"
                       value={baseUrl}
                       onChange={(e) => setBaseUrl(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
@@ -949,7 +949,7 @@ export default function UtmBuilderPage() {
                       placeholder="/work or /writing/post-slug"
                       value={customPath}
                       onChange={(e) => setCustomPath(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -966,7 +966,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. linkedin, newsletter, twitter"
                       value={source}
                       onChange={(e) => setSource(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Referrer platform or origin</span>
                   </div>
@@ -981,7 +981,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. social, email, referral, cpc"
                       value={medium}
                       onChange={(e) => setMedium(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Marketing channel type</span>
                   </div>
@@ -996,7 +996,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. community_outreach, launch_v1"
                       value={campaign}
                       onChange={(e) => setCampaign(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Campaign theme, product or launch</span>
                   </div>
@@ -1014,7 +1014,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. hero_cta, footer_link, variant_b"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
@@ -1028,7 +1028,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. web_security, react_developers"
                       value={term}
                       onChange={(e) => setTerm(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -1041,7 +1041,7 @@ export default function UtmBuilderPage() {
                         type="checkbox"
                         checked={autoLowercase}
                         onChange={(e) => setAutoLowercase(e.target.checked)}
-                        className="rounded-none accent-black dark:accent-white"
+                        className="rounded accent-black dark:accent-white"
                       />
                       <span>Auto-Lowercase Parameters</span>
                     </label>
@@ -1052,7 +1052,7 @@ export default function UtmBuilderPage() {
                         value={spaceSeparator}
                         onChange={(e) => setSpaceSeparator(e.target.value as "_" | "-" | "+" | "%20")}
                         aria-label="Space Separator"
-                        className="px-2 py-1 rounded-none border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 text-black dark:text-white focus:outline-none"
+                        className="px-2 py-1 rounded border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-900 text-black dark:text-white focus:outline-none"
                       >
                         <option value="_">Underscore (_)</option>
                         <option value="-">Hyphen (-)</option>
@@ -1094,14 +1094,14 @@ export default function UtmBuilderPage() {
                           placeholder="Key (e.g. ref, affiliate_id)"
                           value={p.key}
                           onChange={(e) => updateCustomParam(p.id, e.target.value, p.value)}
-                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
+                          className="flex-1 text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
                         />
                         <input
                           type="text"
                           placeholder="Value"
                           value={p.value}
                           onChange={(e) => updateCustomParam(p.id, p.key, e.target.value)}
-                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
+                          className="flex-1 text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
                         />
                         <button
                           type="button"
@@ -1120,13 +1120,13 @@ export default function UtmBuilderPage() {
 
             {/* Live Intelligence & GA4 Default Channel Grouping Badge */}
             <TextWithBlur delay={140}>
-              <div className="p-4 rounded-none bg-black/[0.02] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-3">
+              <div className="p-4 rounded bg-black/[0.02] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 font-medium">
                       GA4 Default Channel Group:
                     </span>
-                    <span className="px-2.5 py-0.5 text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
+                    <span className="px-2.5 py-0.5 text-xs font-medium rounded bg-black dark:bg-white text-white dark:text-black">
                       {ga4ChannelPrediction.group}
                     </span>
                   </div>
@@ -1142,7 +1142,7 @@ export default function UtmBuilderPage() {
                   {auditChecks.map((check, idx) => (
                     <span
                       key={idx}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-none border ${
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border ${
                         check.type === "success"
                           ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
                           : check.type === "warning"
@@ -1162,7 +1162,7 @@ export default function UtmBuilderPage() {
 
             {/* Generated Output Studio Box */}
             <TextWithBlur delay={160}>
-              <div className="p-6 md:p-8 rounded-none bg-zinc-950 text-white border border-zinc-800 shadow-2xl space-y-4">
+              <div className="p-6 md:p-8 rounded bg-zinc-950 text-white border border-zinc-800 shadow-2xl space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 flex items-center gap-1.5">
                     <LinkIcon size={14} className="text-accent" /> Tagged URL Output
@@ -1171,11 +1171,11 @@ export default function UtmBuilderPage() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setShowInlineQr(!showInlineQr)}
-                      className="text-xs px-3 py-1 rounded-none bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors flex items-center gap-1 cursor-pointer"
+                      className="text-xs px-3 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <QrCode size={13} /> {showInlineQr ? "Hide QR" : "Show QR"}
                     </button>
-                    <span className="text-xs text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-none border border-emerald-800">
+                    <span className="text-xs text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded border border-emerald-800">
                       Ready
                     </span>
                   </div>
@@ -1186,7 +1186,7 @@ export default function UtmBuilderPage() {
                   {source && (
                     <button
                       onClick={() => focusInput(utmSourceId)}
-                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_source"
                     >
                       utm_source: <span className="font-semibold text-white">{formatParamValue(source)}</span>
@@ -1195,7 +1195,7 @@ export default function UtmBuilderPage() {
                   {medium && (
                     <button
                       onClick={() => focusInput(utmMediumId)}
-                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_medium"
                     >
                       utm_medium: <span className="font-semibold text-white">{formatParamValue(medium)}</span>
@@ -1204,7 +1204,7 @@ export default function UtmBuilderPage() {
                   {campaign && (
                     <button
                       onClick={() => focusInput(utmCampaignId)}
-                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_campaign"
                     >
                       utm_campaign: <span className="font-semibold text-white">{formatParamValue(campaign)}</span>
@@ -1213,7 +1213,7 @@ export default function UtmBuilderPage() {
                   {content && (
                     <button
                       onClick={() => focusInput(utmContentId)}
-                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded bg-zinc-900 text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                     >
                       utm_content: <span className="font-semibold text-white">{formatParamValue(content)}</span>
                     </button>
@@ -1221,14 +1221,14 @@ export default function UtmBuilderPage() {
                 </div>
 
                 {/* Monospace Code Output */}
-                <div className="p-4 md:p-5 rounded-none bg-black/90 text-sm md:text-base text-emerald-400 break-all select-all border border-zinc-800 leading-relaxed shadow-inner">
+                <div className="p-4 md:p-5 rounded bg-black/90 text-sm md:text-base text-emerald-400 break-all select-all border border-zinc-800 leading-relaxed shadow-inner">
                   {singleFinalUrl}
                 </div>
 
                 {/* Inline QR Studio Panel */}
                 {showInlineQr && inlineQrDataUrl && (
-                  <div className="p-5 rounded-none bg-black/60 border border-zinc-800 flex flex-col sm:flex-row items-center gap-6 animate-in fade-in">
-                    <img src={inlineQrDataUrl} alt="Campaign QR Code" className="w-44 h-44 bg-white p-2.5 rounded-none shrink-0" />
+                  <div className="p-5 rounded bg-black/60 border border-zinc-800 flex flex-col sm:flex-row items-center gap-6 animate-in fade-in">
+                    <img src={inlineQrDataUrl} alt="Campaign QR Code" className="w-44 h-44 bg-white p-2.5 rounded shrink-0" />
                     <div className="space-y-3 text-center sm:text-left flex-1">
                       <div>
                         <p className="text-sm text-zinc-200 font-medium">Vector Campaign QR Code</p>
@@ -1239,14 +1239,14 @@ export default function UtmBuilderPage() {
                         <a
                           href={inlineQrDataUrl}
                           download={`campaign-qr-${formatParamValue(campaign) || "link"}.png`}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-colors shadow-sm"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-white text-black text-xs font-medium hover:bg-zinc-200 transition-colors shadow-sm"
                         >
                           <Download size={13} /> Download PNG (High-Res)
                         </a>
 
                         <button
                           onClick={copyQrImageToClipboard}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-none bg-zinc-800 text-zinc-200 text-xs font-medium hover:bg-zinc-700 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-zinc-800 text-zinc-200 text-xs font-medium hover:bg-zinc-700 transition-colors"
                         >
                           {copyQrSuccess ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
                           {copyQrSuccess ? "QR Image Copied!" : "Copy QR Image"}
@@ -1261,7 +1261,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("plain")}
-                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded-none bg-white text-black font-medium text-sm hover:bg-zinc-200 transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded bg-white text-black font-medium text-sm hover:bg-zinc-200 transition-colors flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
                   >
                     {copiedFormat === "plain" ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
                     {copiedFormat === "plain" ? "Copied URL!" : "Copy URL"}
@@ -1270,7 +1270,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("markdown")}
-                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedFormat === "markdown" ? <Check size={14} className="text-emerald-400" /> : <FileCode size={14} />}
                     {copiedFormat === "markdown" ? "Copied Markdown!" : "Copy Markdown"}
@@ -1279,7 +1279,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("html")}
-                    className="flex-1 min-w-[130px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 min-w-[130px] px-4 py-2.5 rounded bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedFormat === "html" ? <Check size={14} className="text-emerald-400" /> : <Code size={14} />}
                     {copiedFormat === "html" ? "Copied HTML!" : "Copy HTML"}
@@ -1288,7 +1288,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("json")}
-                    className="px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     title="Copy payload as structured JSON object"
                   >
                     {copiedFormat === "json" ? <Check size={14} className="text-emerald-400" /> : <FileJson size={14} />}
@@ -1299,7 +1299,7 @@ export default function UtmBuilderPage() {
                     href={singleFinalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-300 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded bg-zinc-800 text-zinc-300 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center gap-1.5"
                   >
                     Test Link <ExternalLink size={13} />
                   </a>
@@ -1307,7 +1307,7 @@ export default function UtmBuilderPage() {
 
                 <div className="pt-2 text-right">
                   <span className="text-xs text-zinc-500">
-                    Protip: Press <kbd className="px-1.5 py-0.5 rounded-none bg-zinc-800 text-zinc-300 border border-zinc-700">⌘ + Enter</kbd> or <kbd className="px-1.5 py-0.5 rounded-none bg-zinc-800 text-zinc-300 border border-zinc-700">Ctrl + Enter</kbd> to copy link instantly.
+                    Protip: Press <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">⌘ + Enter</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-zinc-700">Ctrl + Enter</kbd> to copy link instantly.
                   </span>
                 </div>
               </div>
@@ -1333,7 +1333,7 @@ export default function UtmBuilderPage() {
                       placeholder="https://tirup.in/work"
                       value={bulkBaseUrl}
                       onChange={(e) => setBulkBaseUrl(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
@@ -1347,7 +1347,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. summer_launch_2026"
                       value={bulkCampaign}
                       onChange={(e) => setBulkCampaign(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -1374,7 +1374,7 @@ export default function UtmBuilderPage() {
                         <button
                           key={ch.id}
                           onClick={() => toggleChannelSelect(ch.id)}
-                          className={`text-sm px-3.5 py-2 rounded-none border flex items-center gap-2 transition-all ${
+                          className={`text-sm px-3.5 py-2 rounded border flex items-center gap-2 transition-all ${
                             isSelected
                               ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                               : "bg-white dark:bg-zinc-900 border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black/30 dark:hover:border-white/30"
@@ -1392,35 +1392,35 @@ export default function UtmBuilderPage() {
                 <div className="flex flex-wrap gap-2 justify-end pt-3 border-t border-black/5 dark:border-white/5">
                   <button
                     onClick={exportBulkMarkdown}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileCode size={13} /> Copy Markdown Table
                   </button>
 
                   <button
                     onClick={exportBulkGoogleSheetsTsv}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileSpreadsheet size={13} /> Copy for Sheets / Excel
                   </button>
 
                   <button
                     onClick={exportBulkJson}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
+                    className="px-3.5 py-2 rounded border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileJson size={13} /> Copy JSON
                   </button>
 
                   <button
                     onClick={exportBulkCsv}
-                    className="px-4 py-2 rounded-none bg-black text-white dark:bg-white dark:text-black font-medium text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors flex items-center gap-1.5 shadow-sm"
+                    className="px-4 py-2 rounded bg-black text-white dark:bg-white dark:text-black font-medium text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors flex items-center gap-1.5 shadow-sm"
                   >
                     <Download size={13} /> Export CSV
                   </button>
                 </div>
 
                 {bulkExportMessage && (
-                  <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs text-center animate-in fade-in">
+                  <div className="rounded p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs text-center animate-in fade-in">
                     {bulkExportMessage}
                   </div>
                 )}
@@ -1443,7 +1443,7 @@ export default function UtmBuilderPage() {
                           <span className="text-xs opacity-50">
                             ({b.channel.source} / {b.channel.medium})
                           </span>
-                          <span className="text-xs px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70">
+                          <span className="text-xs px-2 py-0.5 rounded bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70">
                             {ga4Grouping.group}
                           </span>
                         </div>
@@ -1459,14 +1459,14 @@ export default function UtmBuilderPage() {
                             setQrModalTitle(`${b.channel.name} Campaign Link`)
                             setQrModalOpen(true)
                           }}
-                          className="p-2 rounded-none border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
+                          className="p-2 rounded border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-colors"
                           title="Generate QR Code"
                         >
                           <QrCode size={14} />
                         </button>
                         <button
                           onClick={() => handleCopyBulkSingle(b.channel.id, b.url)}
-                          className="px-3.5 py-1.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-medium text-black dark:text-white transition-colors flex items-center gap-1.5"
+                          className="px-3.5 py-1.5 rounded bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-medium text-black dark:text-white transition-colors flex items-center gap-1.5"
                         >
                           {copiedBulkId === b.channel.id ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
                           {copiedBulkId === b.channel.id ? "Copied" : "Copy"}
@@ -1498,12 +1498,12 @@ export default function UtmBuilderPage() {
                       placeholder="https://example.com/page?utm_source=Linkedin&utm_medium=social&utm_campaign=launch&fbclid=IwAR123&_ga=GA1.2.3"
                       value={inspectUrl}
                       onChange={(e) => handleInspect(e.target.value)}
-                      className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="flex-1 text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     {inspectUrl.trim() && (
                       <button
                         onClick={stripJunkAndSanitizeInspect}
-                        className="px-4 py-2.5 rounded-none bg-black text-white dark:bg-white dark:text-black font-medium text-sm flex items-center justify-center gap-1.5 shrink-0 shadow-sm cursor-pointer"
+                        className="px-4 py-2.5 rounded bg-black text-white dark:bg-white dark:text-black font-medium text-sm flex items-center justify-center gap-1.5 shrink-0 shadow-sm cursor-pointer"
                         title="Remove fbclid/gclid/junk and normalize lowercase"
                       >
                         <Wand2 size={14} /> Clean & Strip Junk
@@ -1523,7 +1523,7 @@ export default function UtmBuilderPage() {
                     </span>
                     <button
                       onClick={sendInspectedToStudio}
-                      className="text-xs px-3.5 py-1.5 rounded-none border border-black/10 dark:border-white/10 text-black dark:text-white font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1"
+                      className="text-xs px-3.5 py-1.5 rounded border border-black/10 dark:border-white/10 text-black dark:text-white font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1"
                     >
                       Open in Single Studio <ArrowRight size={13} />
                     </button>
@@ -1572,7 +1572,7 @@ export default function UtmBuilderPage() {
                       </div>
                       <div className="flex flex-wrap gap-2 text-xs">
                         {Object.entries(inspectedData.junkParams).map(([k, v]) => (
-                          <span key={k} className="px-2 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">
+                          <span key={k} className="rounded px-2 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">
                             {k}={v}
                           </span>
                         ))}
@@ -1585,7 +1585,7 @@ export default function UtmBuilderPage() {
                     <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50">
                       Predicted GA4 Default Channel Group
                     </span>
-                    <span className="px-2.5 py-1 text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
+                    <span className="px-2.5 py-1 text-xs font-medium rounded bg-black dark:bg-white text-white dark:text-black">
                       {predictGa4ChannelGroup(inspectedData.source, inspectedData.medium).group}
                     </span>
                   </div>
@@ -1616,7 +1616,7 @@ export default function UtmBuilderPage() {
                 </div>
                 <button
                   onClick={() => setShowSaveTemplateModal(true)}
-                  className="px-3.5 py-2 rounded-none bg-black text-white dark:bg-white dark:text-black text-xs font-medium flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 rounded bg-black text-white dark:bg-white dark:text-black text-xs font-medium flex items-center gap-1.5 shadow-sm"
                 >
                   <Plus size={13} /> New Template
                 </button>
@@ -1628,7 +1628,7 @@ export default function UtmBuilderPage() {
                 {savedTemplates.map((t) => (
                   <div
                     key={t.id}
-                    className="p-5 rounded-none border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 space-y-3"
+                    className="p-5 rounded border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <h3 className="font-medium text-sm text-black dark:text-white">{t.name}</h3>
@@ -1652,7 +1652,7 @@ export default function UtmBuilderPage() {
                         applyPreset(t)
                         setActiveTab("single")
                       }}
-                      className="w-full py-2 rounded-none border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-xs font-medium transition-colors flex items-center justify-center gap-1"
+                      className="w-full py-2 rounded border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-xs font-medium transition-colors flex items-center justify-center gap-1"
                     >
                       Load into Studio <ArrowRight size={12} />
                     </button>
@@ -1660,7 +1660,7 @@ export default function UtmBuilderPage() {
                 ))}
               </div>
             ) : (
-              <div className="py-12 text-center border border-dashed border-black/10 dark:border-white/10 space-y-2">
+              <div className="rounded py-12 text-center border border-dashed border-black/10 dark:border-white/10 space-y-2">
                 <BookmarkPlus size={24} className="mx-auto text-black/30 dark:text-white/30" />
                 <p className="text-sm leading-6 text-black/60 dark:text-white/55">No custom templates saved yet.</p>
                 <p className="text-xs text-black/40 dark:text-white/40">
@@ -1692,7 +1692,7 @@ export default function UtmBuilderPage() {
                       placeholder="Search history..."
                       value={historySearch}
                       onChange={(e) => setHistorySearch(e.target.value)}
-                      className="text-xs px-3 py-1.5 pl-7 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none"
+                      className="text-xs px-3 py-1.5 pl-7 rounded border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none"
                     />
                     <Search size={12} className="absolute left-2.5 top-2.5 text-black/40 dark:text-white/40" />
                   </div>
@@ -1753,7 +1753,7 @@ export default function UtmBuilderPage() {
       {/* Save Template Modal */}
       {showSaveTemplateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md p-6 bg-white dark:bg-zinc-950 rounded-none border border-black/10 dark:border-white/10 shadow-2xl space-y-4">
+          <div className="relative w-full max-w-md p-6 bg-white dark:bg-zinc-950 rounded border border-black/10 dark:border-white/10 shadow-2xl space-y-4">
             <h3 className="text-sm uppercase tracking-[0.12em] text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
               <BookmarkPlus size={15} className="text-accent" /> Save Attribution Template
             </h3>
@@ -1768,7 +1768,7 @@ export default function UtmBuilderPage() {
                 placeholder="e.g. Weekly Substack Issue, Podcast Sponsor"
                 value={newTemplateName}
                 onChange={(e) => setNewTemplateName(e.target.value)}
-                className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-black dark:text-white focus:outline-none focus:border-accent"
+                className="w-full text-base px-4 py-2.5 rounded border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-black dark:text-white focus:outline-none focus:border-accent"
                 autoFocus
               />
             </div>
@@ -1783,7 +1783,7 @@ export default function UtmBuilderPage() {
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="px-4 py-2 text-xs border border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5"
+                className="rounded px-4 py-2 text-xs border border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5"
               >
                 Cancel
               </button>

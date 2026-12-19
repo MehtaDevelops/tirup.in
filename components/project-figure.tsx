@@ -34,7 +34,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
           className={`pointer-events-none absolute h-3.5 w-3.5 border-black/50 dark:border-white/50 ${corner}`}
         />
       ))}
-      <div className="relative aspect-[16/10] w-full overflow-hidden border border-black/15 bg-white dark:border-white/15 dark:bg-neutral-900">
+      <div className="rounded relative aspect-[16/10] w-full overflow-hidden border border-black/15 bg-white dark:border-white/15 dark:bg-neutral-900">
         <Image
           src={shot.light}
           alt={`${title} screenshot`}
