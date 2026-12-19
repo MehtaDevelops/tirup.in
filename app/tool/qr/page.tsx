@@ -807,7 +807,7 @@ export default function QrStudioPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
         {/* Header Title */}
         <TextWithBlur delay={50}>
           <div className="mb-6 md:mb-8">
@@ -821,10 +821,10 @@ export default function QrStudioPage() {
               </div>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-serif italic font-medium text-black dark:text-white mb-2">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-2">
               Pro QR Code & Vector Studio
             </h1>
-            <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 max-w-2xl leading-relaxed">
+            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-2xl">
               Generate print-ready vector SVGs, Wi-Fi credentials, vCards, custom module shapes, frames, and high-resolution QR codes with zero tracking.
             </p>
           </div>
@@ -845,10 +845,10 @@ export default function QrStudioPage() {
                       <button
                         key={type}
                         onClick={() => setPayloadType(type)}
-                        className={`text-sm sm:text-base font-light transition-all duration-200 cursor-pointer select-none ${
+                        className={`text-sm sm:text-base transition-all duration-200 cursor-pointer select-none ${
                           isSelected
                             ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                            : "text-zinc-400 dark:text-zinc-500 hover:text-black dark:hover:text-white"
+                            : "text-black/40 dark:text-white/55 hover:text-black dark:hover:text-white"
                         }`}
                       >
                         {label}
@@ -866,7 +866,7 @@ export default function QrStudioPage() {
                   <span className="text-xs text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
                     <Sliders size={13} className="text-accent" /> Data Configuration ({payloadTitle})
                   </span>
-                  <span className="text-xs text-black/40 dark:text-white/40 font-mono">
+                  <span className="text-xs text-black/40 dark:text-white/40">
                     {rawPayload.length} characters
                   </span>
                 </div>
@@ -885,7 +885,7 @@ export default function QrStudioPage() {
                       onChange={(e) => setUrl(e.target.value)}
                       className="w-full text-base px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
-                    <p className="text-xs text-black/50 dark:text-white/50 font-light">
+                    <p className="text-xs leading-5 text-black/50 dark:text-white/50">
                       Mobile cameras will immediately prompt visitors to open this link in their browser.
                     </p>
                   </div>
@@ -1328,7 +1328,7 @@ export default function QrStudioPage() {
                           type="text"
                           value={fgColor}
                           onChange={(e) => handleFgColorChange(e.target.value)}
-                          className="w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 font-mono text-black dark:text-white focus:outline-none"
+                          className="w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none"
                           placeholder="#000000"
                         />
                       </div>
@@ -1350,7 +1350,7 @@ export default function QrStudioPage() {
                           type="text"
                           value={bgColor}
                           onChange={(e) => handleBgColorChange(e.target.value)}
-                          className="w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 font-mono text-black dark:text-white focus:outline-none"
+                          className="w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none"
                           placeholder="#FFFFFF or transparent"
                         />
                       </div>
@@ -1502,7 +1502,7 @@ export default function QrStudioPage() {
                   <span className="text-xs text-black/70 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
                     <Sparkles size={14} className="text-accent" /> Live Vector Preview
                   </span>
-                  <span className="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 border border-emerald-200 dark:border-emerald-800 font-mono">
+                  <span className="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 border border-emerald-200 dark:border-emerald-800">
                     2048px
                   </span>
                 </div>
@@ -1603,7 +1603,7 @@ export default function QrStudioPage() {
                       {copiedRawPayload ? "Copied!" : "Copy text"}
                     </button>
                   </div>
-                  <div className="p-3 bg-black/5 dark:bg-black/80 font-mono text-xs text-black/80 dark:text-emerald-400 break-all select-all border border-black/10 dark:border-zinc-900 max-h-24 overflow-y-auto leading-relaxed">
+                  <div className="p-3 bg-black/5 dark:bg-black/80 text-xs text-black/80 dark:text-emerald-400 break-all select-all border border-black/10 dark:border-zinc-900 max-h-24 overflow-y-auto leading-relaxed">
                     {rawPayload}
                   </div>
                 </div>
@@ -1668,14 +1668,14 @@ export default function QrStudioPage() {
                     className="py-3.5 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="px-2 py-0.5 bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70 text-[10px]">
+                      <span className="px-2 py-0.5 bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70 text-xs">
                         {item.type}
                       </span>
                       <span className="truncate text-black dark:text-white font-medium">{item.title}</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="text-black/40 dark:text-white/40 text-[11px] hidden sm:inline">{item.createdAt}</span>
+                      <span className="text-black/40 dark:text-white/40 text-xs hidden sm:inline">{item.createdAt}</span>
                       <button
                         onClick={() => restoreFromHistory(item)}
                         className="px-2.5 py-1 border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-black dark:text-white font-medium cursor-pointer"
@@ -1691,9 +1691,9 @@ export default function QrStudioPage() {
         )}
       </section>
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
-        <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">About this tool</h2>
-        <p className="text-base font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">About this tool</h2>
+        <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           QR Studio makes print-ready vector SVG and PNG codes for links, Wi-Fi credentials,
           contact cards, WhatsApp chats and calendar events, generated entirely in your
           browser so nothing you enter is uploaded. The{" "}

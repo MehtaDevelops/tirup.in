@@ -57,10 +57,10 @@ function TechItem({ name }: { name: string }) {
   const icon = techIcons[name] || null
   return (
     <div className="flex items-center gap-3 group cursor-default select-none">
-      <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-zinc-200 dark:border-zinc-800 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-zinc-300 dark:group-hover:border-zinc-700">
+      <div className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-zinc-200 dark:border-zinc-800 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-zinc-300 dark:group-hover:border-zinc-700">
         {icon}
       </div>
-      <span className="font-sans text-sm md:text-base font-light text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-100 [transition:color_80ms_ease-out]">
+      <span className="font-sans text-sm leading-6 font-medium text-black/70 dark:text-white/65 group-hover:text-black dark:group-hover:text-white [transition:color_80ms_ease-out]">
         {name}
       </span>
     </div>
@@ -88,7 +88,7 @@ export default function SkillsSection() {
   return (
     <div className="w-full pt-0 space-y-8">
 
-      <div className="text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+      <div className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
         <TextWithBlur delay={50}>
           <p>
             Over the years, I&apos;ve developed a versatile skillset combining robust frontend architecture with secure systems development and intuitive design thinking.
@@ -99,10 +99,10 @@ export default function SkillsSection() {
       {/* Current Stack */}
       <TextWithBlur delay={100}>
         <div>
-          <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-5">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
             Current Stack
           </h2>
-          <div className="flex flex-wrap gap-x-8 gap-y-5 md:gap-x-12">
+          <div className="flex flex-wrap gap-x-8 gap-y-4 md:gap-x-10">
             {currentStack.map((tech) => (
               <TechItem key={tech} name={tech} />
             ))}
@@ -111,11 +111,11 @@ export default function SkillsSection() {
       </TextWithBlur>
 
       {/* Category Columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-y-8 gap-x-8 md:gap-x-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-8 md:gap-x-10">
         {categories.map((category, index) => (
           <TextWithBlur key={category.title} delay={150 + index * 100}>
             <div className="flex flex-col">
-              <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-5">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
                 {category.title}
               </h2>
               <div className="flex flex-col gap-4">

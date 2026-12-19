@@ -29,13 +29,13 @@ export default function CopyCommand({
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied to clipboard" : `Copy: ${command}`}
-      className="group inline-flex items-center gap-1.5 pl-4 pr-3 h-9 text-xs font-medium tracking-wide rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer active:scale-[0.97] border-[rgba(18,19,20,0.15)] hover:border-[rgba(18,19,20,0.3)] hover:bg-[rgba(18,19,20,0.05)] text-[rgba(18,19,20,0.7)] hover:text-black dark:border-[rgba(255,255,255,0.07)] dark:hover:border-[rgba(255,255,255,0.16)] dark:hover:bg-[rgba(255,255,255,0.05)] dark:text-[rgba(244,244,245,0.7)] dark:hover:text-white"
+      className="hit-area group inline-flex items-center gap-1 pl-4 pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-[rgba(43,43,34,0.18)] hover:border-[rgba(43,43,34,0.34)] hover:bg-[rgba(43,43,34,0.05)] text-[rgba(43,43,34,0.72)] hover:text-black dark:border-[rgba(255,255,255,0.09)] dark:hover:border-[rgba(255,255,255,0.18)] dark:hover:bg-[rgba(255,255,255,0.05)] dark:text-[rgba(245,242,234,0.7)] dark:hover:text-white"
     >
       <span className="leading-none select-none whitespace-nowrap">{label}</span>
       {copied ? (
         <Check size={13} className="text-emerald-500 dark:text-emerald-400" />
       ) : (
-        <Copy size={12} className="opacity-70" />
+        <Copy size={13} className="opacity-70" />
       )}
     </button>
   )

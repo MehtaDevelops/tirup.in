@@ -36,8 +36,8 @@ const DARK_STYLES: string[] = []
 const LIGHT_STYLES: string[] = []
 for (let q = 0; q <= 18; q++) {
   const a = (q * 0.05).toFixed(2)
-  DARK_STYLES[q] = `rgba(244,244,245,${a})`
-  LIGHT_STYLES[q] = `rgba(18,19,20,${a})`
+  DARK_STYLES[q] = `rgba(245,242,234,${a})`
+  LIGHT_STYLES[q] = `rgba(43,43,34,${a})`
 }
 const styleFor = (alpha: number, dark: boolean) => {
   const q = clamp(Math.round(alpha * 20), 0, 18)

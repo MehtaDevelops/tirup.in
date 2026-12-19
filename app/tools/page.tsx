@@ -30,7 +30,7 @@ export default function ToolsPage() {
       <Header />
 
       {/* Tools Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
         <h1 className="sr-only">Developer Tools &amp; Utilities</h1>
         <div className="flex flex-col">
           {tools.map((tool, index) => {
@@ -38,21 +38,21 @@ export default function ToolsPage() {
               <TextWithBlur key={tool.slug} delay={index * 50}>
                 <Link
                   href={tool.slug}
-                  className={`group block ${index === 0 ? "pt-1 pb-5" : "py-5 border-t"} border-black/10 dark:border-white/10`}
+                  className={`group block ${index === 0 ? "pb-4" : index === tools.length - 1 ? "pt-4 pb-0 border-t" : "py-4 border-t"} border-black/10 dark:border-white/10`}
                   suppressHydrationWarning
                 >
                   <div className="flex items-baseline gap-4 md:gap-6">
                     {/* Index Number */}
-                    <span className="font-mono tabular-nums text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0">
+                    <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     {/* Content Row */}
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                      <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
+                      <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
                         {tool.title}
                       </span>
-                      <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                      <span className="text-black/45 dark:text-white/45 font-light group-hover:text-black/70 dark:group-hover:text-white/70 transition-colors duration-300 text-sm">
+                      <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                      <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
                         {tool.description}
                       </span>
                     </div>
@@ -61,8 +61,6 @@ export default function ToolsPage() {
               </TextWithBlur>
             )
           })}
-          {/* End of list bottom border */}
-          <div className="border-t border-black/10 dark:border-white/10" />
         </div>
       </section>
 

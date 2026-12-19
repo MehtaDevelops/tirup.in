@@ -94,7 +94,7 @@ const config: Config = {
         "c-16": "max(2px, calc(var(--radius) - 16px))",
       },
       fontFamily: {
-        sans: ["var(--font-manrope)", '"Manrope"', "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
+        sans: ["var(--font-schibsted)", '"Schibsted Grotesk"', "system-ui", "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "Roboto", '"Helvetica Neue"', "Arial", "sans-serif"],
         serif: ["ui-serif", "Georgia", "Cambria", '"Times New Roman"', "Times", "serif"],
         mono: ["var(--font-jetbrains-mono)", '"SF Mono"', "SFMono-Regular", "Consolas", '"Liberation Mono"', "Menlo", "monospace"],
       },

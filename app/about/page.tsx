@@ -18,12 +18,12 @@ export default function AboutPage() {
       <Header />
       <SiteSchemaExtras />
 
-      <section className="section px-6 md:px-20 pb-20 max-w-4xl mx-auto w-full">
+      <section className="section px-6 md:px-20 pb-10 max-w-4xl mx-auto w-full">
         <h1 className="sr-only">About Me</h1>
 
-        <div className="space-y-8 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+        <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Background</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Background</h2>
             <p>
               I am Tirup Mehta, a software engineer based in Gujarat, India, working at the
               intersection of frontend engineering, systems security, and cryptography. My work
@@ -33,7 +33,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">What I build</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">What I build</h2>
             <p>
               My technical focus is on creating interfaces where visual clarity meets system
               performance. I specialise in React and Next.js frontends with secure-by-default
@@ -51,46 +51,57 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Open Source</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Open Source</h2>
             <ul className="space-y-2">
+              <li>
+                <a
+                  href="https://makeagentready.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  Agent Ready <ArrowUpRight size={13} className="opacity-40" />
+                </a>
+                {" "}<span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">/</span>{" "}A website I built: scans sites and GitHub repos the way AI engines and coding agents read them, and generates the files that fix what they get wrong.
+              </li>
               <li>
                 <a
                   href="https://modelregistry.tirup.in"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors"
                 >
                   ModelRegistry <ArrowUpRight size={13} className="opacity-40" />
                 </a>
-                {": "}Open frontier AI model registry with free REST API.
+                {" "}<span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">/</span>{" "}Open frontier AI model registry with free REST API.
               </li>
               <li>
                 <a
                   href="https://github.com/tirupmehta/trace-guard"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors"
                 >
                   trace-guard (GitHub) <ArrowUpRight size={13} className="opacity-40" />
                 </a>
-                {": "}Behavioural security engine, blocks AI/VLM bots at the edge. Published on npm as trace-guard.
+                {" "}<span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">/</span>{" "}Behavioural security engine, blocks AI/VLM bots at the edge. Published on npm as trace-guard.
               </li>
               <li>
                 <a
                   href="https://github.com/TirupMehta/GleanBox"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors"
                 >
                   GleanBox (GitHub) <ArrowUpRight size={13} className="opacity-40" />
                 </a>
-                {": "}Structured data harvesting and intelligence toolkit.
+                {" "}<span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">/</span>{" "}Structured data harvesting and intelligence toolkit.
               </li>
             </ul>
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Writing</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Writing</h2>
             <p>
               I write about interface engineering, web performance, cryptographic system design,
               and application security on my engineering blog at{" "}
@@ -111,7 +122,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Values</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Values</h2>
             <p>
               I believe good software is an act of craft. Every decision, from type signatures
               to HTTP headers, carries responsibility. Security and privacy should be
@@ -121,7 +132,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Connect</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Connect</h2>
             <p className="mb-4">
               I am open to collaboration, freelance engineering work, and conversations about
               systems security and frontend architecture. The best ways to reach me are by
@@ -135,27 +146,27 @@ export default function AboutPage() {
               </a>
               .
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs md:text-sm font-light text-black/55 dark:text-white/55">
-              <a href="mailto:contact@tirup.in" className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-                Email <ArrowUpRight size={12} className="opacity-40" />
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm leading-6 text-black/60 dark:text-white/55">
+              <a href="mailto:contact@tirup.in" className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+                Email <ArrowUpRight size={13} className="opacity-40" />
               </a>
-              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-                GitHub <ArrowUpRight size={12} className="opacity-40" />
+              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+                GitHub <ArrowUpRight size={13} className="opacity-40" />
               </a>
-              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-                LinkedIn <ArrowUpRight size={12} className="opacity-40" />
+              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+                LinkedIn <ArrowUpRight size={13} className="opacity-40" />
               </a>
-              <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-                Peerlist <ArrowUpRight size={12} className="opacity-40" />
+              <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+                Peerlist <ArrowUpRight size={13} className="opacity-40" />
               </a>
-              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-black dark:hover:text-white transition-colors">
-                X (Twitter) <ArrowUpRight size={12} className="opacity-40" />
+              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+                X (Twitter) <ArrowUpRight size={13} className="opacity-40" />
               </a>
             </div>
           </div>
 
           <div>
-            <h2 className="font-[380] text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Support</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Support</h2>
             <p className="mb-4">
               If my work or writing has helped you, you can support what I build with a coffee.
             </p>
@@ -163,9 +174,9 @@ export default function AboutPage() {
               href="https://buymeacoffee.com/tirupmehta"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs md:text-sm font-light text-black/55 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-sm leading-6 text-black/60 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors"
             >
-              <Coffee size={14} className="opacity-60" /> Buy me a coffee <ArrowUpRight size={12} className="opacity-40" />
+              <Coffee size={14} className="opacity-60" /> Buy me a coffee <ArrowUpRight size={13} className="opacity-40" />
             </a>
           </div>
         </div>

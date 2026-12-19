@@ -80,11 +80,11 @@ export default function ComponentsPage() {
       />
       <Header />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
         <h1 className="sr-only">React components with live playgrounds</h1>
 
         {/* Intro: same voice and rhythm as the homepage hero */}
-        <div className="space-y-6 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           <TextWithBlur delay={100}>
             <p>
               React components I build and post here. Each one ships as a
@@ -104,8 +104,8 @@ export default function ComponentsPage() {
 
         {/* Index: identical row treatment to the tools page */}
         <TextWithBlur delay={220}>
-          <div className="mt-12 border-t border-black/10 dark:border-white/10 pt-6">
-            <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-6">
+          <div className="mt-4 border-t border-black/5 dark:border-white/5 pt-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
               Components
             </h2>
             <div className="flex flex-col">
@@ -113,19 +113,19 @@ export default function ComponentsPage() {
                 <Link
                   key={component.slug}
                   href={component.slug}
-                  className={`group block py-5 ${index > 0 ? "border-t" : ""} border-black/10 dark:border-white/10`}
+                  className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-black/10 dark:border-white/10`}
                   suppressHydrationWarning
                 >
                   <div className="flex items-baseline gap-4 md:gap-6">
-                    <span className="font-mono tabular-nums text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0">
+                    <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                      <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
+                      <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
                         {component.title}
                       </span>
-                      <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                      <span className="text-black/45 dark:text-white/45 font-light group-hover:text-black/70 dark:group-hover:text-white/70 transition-colors duration-300 text-sm">
+                      <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                      <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
                         {component.description}
                       </span>
                     </div>
@@ -139,8 +139,8 @@ export default function ComponentsPage() {
 
         {/* Where new components land: quiet note, list-page style */}
         <TextWithBlur delay={320}>
-          <div className="pt-8">
-            <p className="text-sm font-light text-black/40 dark:text-white/40">
+          <div className="pt-4">
+            <p className="text-sm leading-6 text-black/45 dark:text-white/55">
               New components land here as I build them. Everything is MIT
               licensed.
             </p>

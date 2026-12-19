@@ -53,7 +53,7 @@ function Slider({
   return (
     <label className="block">
       <span className="flex items-center justify-between text-xs text-black/45 dark:text-white/45 mb-1.5">
-        <span className="uppercase tracking-[0.14em] font-light">{label}</span>
+        <span className="uppercase tracking-[0.12em] font-semibold">{label}</span>
         <span className="font-mono tabular-nums text-black/80 dark:text-white/80" aria-hidden="true">{format(value)}</span>
       </span>
       <input
@@ -104,13 +104,13 @@ export function Playground({
         />
         {/* Hint pill: the site's body style (Inter, 400, −0.09px, 70% ink)
             at chip scale on light glass, not the 18px reading size. */}
-        <p className="pointer-events-none absolute top-3 left-3 rounded-full border border-black/[0.07] bg-white/80 dark:bg-white/10 dark:border-white/10 text-black/70 dark:text-white/70 backdrop-blur px-3 py-1 text-[11px] font-normal leading-4 tracking-[-0.09px]">
+        <p className="pointer-events-none absolute top-3 left-3 rounded-full border border-black/[0.07] bg-white/80 dark:bg-white/10 dark:border-white/10 text-black/70 dark:text-white/70 backdrop-blur px-3 py-1 text-xs font-normal leading-4 tracking-[-0.09px]">
           drag through the fluid
         </p>
         {/* Auto wave lives on the tank: same pill language as the hint,
             driven by the same cfg the sliders use. Stacks under the hint
             on small screens where they'd collide (top-12, sm restores). */}
-        <div className="absolute top-12 right-3 sm:top-3 flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-white/80 dark:bg-white/10 dark:border-white/10 text-black/70 dark:text-white/70 backdrop-blur py-1 pl-2.5 pr-1.5 text-[11px] font-normal leading-4 tracking-[-0.09px]">
+        <div className="absolute top-12 right-3 sm:top-3 flex items-center gap-1.5 rounded-full border border-black/[0.07] bg-white/80 dark:bg-white/10 dark:border-white/10 text-black/70 dark:text-white/70 backdrop-blur py-1 pl-2.5 pr-1.5 text-xs font-normal leading-4 tracking-[-0.09px]">
           <span id="autowave-label" className="select-none">auto wave</span>
           <button
             type="button"
@@ -128,13 +128,13 @@ export function Playground({
       </div>
       <div className="border-t border-black/10 dark:border-white/10 px-4 py-4 md:px-5">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 font-light">
+          <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/45 dark:text-white/55">
             Customize
           </h3>
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 text-xs font-light text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
           >
             <RotateCcw size={12} /> Reset
           </button>
@@ -151,7 +151,7 @@ export function Playground({
               motion switch next to the motion it drives. */}
           <div className="sm:col-span-2 lg:col-span-3 mt-1 border-t border-black/10 dark:border-white/10 pt-4">
             <div className="flex items-center justify-between text-xs text-black/45 dark:text-white/45 mb-1.5">
-              <span className="uppercase tracking-[0.14em] font-light">Glyph face</span>
+              <span className="uppercase tracking-[0.12em] font-semibold">Glyph face</span>
             </div>
             <div
               role="group"
@@ -167,7 +167,7 @@ export function Playground({
                     aria-pressed={on}
                     onClick={() => set("fontFamily", f.family)}
                     style={f.family ? { fontFamily: f.family } : undefined}
-                    className={`h-7 min-w-0 flex items-center justify-center rounded-c-3 text-[12px] cursor-pointer transition-colors px-1 truncate ${
+                    className={`h-7 min-w-0 flex items-center justify-center rounded-c-3 text-xs cursor-pointer transition-colors px-1 truncate ${
                       on
                         ? "bg-black dark:bg-white text-white dark:text-black"
                         : "text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white"

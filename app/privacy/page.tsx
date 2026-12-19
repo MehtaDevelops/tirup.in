@@ -17,17 +17,17 @@ export default function PrivacyPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      <section className="section px-6 md:px-20 pb-20 max-w-4xl mx-auto w-full">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-serif italic font-medium tracking-tight leading-tight text-black dark:text-white mb-2">
+      <section className="section px-6 md:px-20 pb-10 max-w-4xl mx-auto w-full">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-4">
           Privacy Policy
         </h1>
-        <p className="text-xs text-black/40 dark:text-white/40 mb-8">
+        <p className="text-xs leading-5 text-black/40 dark:text-white/55 mb-8">
           Last updated: October 2026
         </p>
 
-        <div className="space-y-8 text-base font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+        <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Overview</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Overview</h2>
             <p>
               This policy covers the personal portfolio site at tirup.in and its subdomains
               operated by Tirup Mehta. It describes what data is collected when you visit,
@@ -38,12 +38,12 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Data collected automatically</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Data collected automatically</h2>
             <p>
               When you visit tirup.in, the following data is collected automatically through
               third-party analytics services:
             </p>
-            <ul className="mt-3 space-y-2 list-disc list-inside">
+            <ul className="mt-3 space-y-2 list-disc pl-5 text-pretty">
               <li>
                 <strong>Vercel Analytics</strong>: page view counts, device type, browser,
                 operating system, and country-level geolocation. Vercel does not collect
@@ -82,12 +82,12 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Cookies</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Cookies</h2>
             <p>
               This site uses cookies set by Google Analytics to distinguish returning visitors
               and measure session duration. A light or dark theme preference is stored in your
               browser&apos;s localStorage and in a first-party cookie named
-              <code className="mx-1 rounded-md bg-black/5 px-1 py-0.5 text-[0.9em] dark:bg-white/10">tirup-theme</code>
+              <code className="mx-1 whitespace-nowrap rounded-md bg-black/5 px-1 py-0.5 text-sm dark:bg-white/10">tirup-theme</code>
               so that this site and blogs.tirup.in open in the same mode. That cookie holds one
               word, <em>light</em> or <em>dark</em>, carries no identifier, and is never sent to a
               third party. No first-party session cookies, login cookies, or tracking pixels
@@ -96,9 +96,9 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Data not collected</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Data not collected</h2>
             <p>This site does not collect:</p>
-            <ul className="mt-3 space-y-1 list-disc list-inside">
+            <ul className="mt-3 space-y-2 list-disc pl-5 text-pretty">
               <li>Account registration data: there is no user authentication on this site.</li>
               <li>Form submissions or contact form data: contact happens via external platforms.</li>
               <li>Payment or billing information.</li>
@@ -107,7 +107,7 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Third-party links</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Third-party links</h2>
             <p>
               This site links to external services (GitHub, LinkedIn, npm, Peerlist, etc.).
               Those services operate under their own privacy policies. Tirup Mehta is not
@@ -116,7 +116,7 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Data retention and deletion</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Data retention and deletion</h2>
             <p>
               Analytics data is retained according to the default policies of Vercel and
               Google Analytics (typically 14 months for Google Analytics event data).
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Your rights</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Your rights</h2>
             <p>
               If you are located in the European Economic Area or the United Kingdom you
               have rights under GDPR/UK GDPR to access, rectify, or erase personal data.
@@ -149,7 +149,7 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Changes to this policy</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Changes to this policy</h2>
             <p>
               This policy may be updated to reflect changes in analytics tooling or
               applicable law. Material changes will be noted by updating the date at
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
           </div>
 
           <div>
-            <h2 className="text-xs uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">Contact</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">Contact</h2>
             <p>
               Questions or requests relating to this privacy policy should be directed
               to Tirup Mehta at{" "}

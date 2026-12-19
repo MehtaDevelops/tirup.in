@@ -16,9 +16,9 @@ export default function SkillsPage() {
       <Header />
 
       {/* Skills Section */}
-      <section className="section pb-8 max-w-4xl mx-auto w-full px-6 md:px-20">
+      <section className="section pb-10 max-w-4xl mx-auto w-full px-6 md:px-20">
         <h1 className="sr-only">Technical Skills</h1>
-        <div className="space-y-3 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl mb-8">
+        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
           <p>
             Frontend first: TypeScript, React and Next.js interfaces with Tailwind CSS,
             Motion and shadcn/ui, backed by Convex, Supabase, MongoDB and Redis, and

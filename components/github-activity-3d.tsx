@@ -75,11 +75,11 @@ function makeLabel(text: string, color: string): THREE.Sprite {
   const pad = 20
   const canvas = document.createElement("canvas")
   let ctx = canvas.getContext("2d")!
-  ctx.font = `500 ${fs}px Manrope, system-ui, sans-serif`
+  ctx.font = `500 ${fs}px schibsted, "Schibsted Grotesk", system-ui, sans-serif`
   canvas.width = Math.ceil(ctx.measureText(text).width) + pad * 2
   canvas.height = fs + pad * 2
   ctx = canvas.getContext("2d")!
-  ctx.font = `500 ${fs}px Manrope, system-ui, sans-serif`
+  ctx.font = `500 ${fs}px schibsted, "Schibsted Grotesk", system-ui, sans-serif`
   ctx.fillStyle = color
   ctx.textBaseline = "middle"
   ctx.fillText(text, pad, canvas.height / 2)
@@ -663,7 +663,7 @@ export default function GithubActivity3D({
   if (failed) {
     return (
       <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-black/10 dark:border-white/10 px-6 text-center">
-        <p className="max-w-sm text-sm font-light text-black/50 dark:text-white/50">
+        <p className="max-w-sm text-sm leading-6 text-black/55 dark:text-white/55">
           The 3D graph needs WebGL, which this device or browser has disabled. Your activity
           totals above are unaffected.
         </p>
@@ -673,7 +673,7 @@ export default function GithubActivity3D({
   if (weeks.length === 0) {
     return (
       <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-black/10 dark:border-white/10 px-6 text-center">
-        <p className="text-sm font-light text-black/50 dark:text-white/50">No activity data to shape yet.</p>
+        <p className="text-sm leading-6 text-black/55 dark:text-white/55">No activity data to shape yet.</p>
       </div>
     )
   }

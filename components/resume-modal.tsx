@@ -23,13 +23,18 @@ const ENTER_MS = 260
 const EXIT_MS = 180
 
 export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: ResumeModalProps) {
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [entered, setEntered] = useState(false)
   const [closing, setClosing] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
   const [pagesLoaded, setPagesLoaded] = useState(0)
   const [pagesFailed, setPagesFailed] = useState(false)
+  // Desktop PDF viewer: keep the iframe hidden until it has painted once, then
+  // fade it in over the light loading panel. Chrome paints the PDF frame dark
+  // for a moment on mount, which read as a black flash; the fade removes it.
+  const [contentReady, setContentReady] = useState(false)
   const closeTimer = useRef<number | null>(null)
+  const readyTimer = useRef<number | null>(null)
 
   // Animated close: play the exit transition first, unmount after.
   const handleClose = useCallback(() => {
@@ -44,12 +49,17 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
     if (!isOpen) return
     setClosing(false)
     setEntered(false)
+    setContentReady(false)
     const id = window.setTimeout(() => setEntered(true), 30)
     return () => {
       window.clearTimeout(id)
       if (closeTimer.current) {
         window.clearTimeout(closeTimer.current)
         closeTimer.current = null
+      }
+      if (readyTimer.current) {
+        window.clearTimeout(readyTimer.current)
+        readyTimer.current = null
       }
     }
   }, [isOpen])
@@ -90,18 +100,20 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
     }
 
     document.addEventListener("keydown", onKeyDown)
+    // Lock via both elements: hiding body overflow alone drops the root
+    // scrollbar, so any padding compensation shifted the page sideways.
+    // With html overflow hidden the stable scrollbar gutter stays reserved
+    // and the background never moves.
+    const html = document.documentElement
+    const prevHtmlOverflow = html.style.overflow
     const prevOverflow = document.body.style.overflow
-    const prevPaddingRight = document.body.style.paddingRight
-    const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth
+    html.style.overflow = "hidden"
     document.body.style.overflow = "hidden"
-    if (scrollBarWidth > 0) {
-      document.body.style.paddingRight = `${scrollBarWidth}px`
-    }
 
     return () => {
       document.removeEventListener("keydown", onKeyDown)
+      html.style.overflow = prevHtmlOverflow
       document.body.style.overflow = prevOverflow
-      document.body.style.paddingRight = prevPaddingRight
     }
   }, [isOpen, handleClose])
 
@@ -140,10 +152,10 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
               <FileText size={14} />
             </span>
             <div className="min-w-0">
-              <p className="text-base font-light tracking-tight text-black dark:text-white leading-none truncate">
+              <p className="text-base font-medium tracking-[-0.012em] text-black dark:text-white leading-none truncate">
                 Resume
               </p>
-              <p className="mt-1 text-[11px] font-light tracking-wide text-black/50 dark:text-white/50 leading-none truncate">
+              <p className="mt-1 text-xs text-black/50 dark:text-white/50 leading-none truncate">
                 Tirup Mehta resume preview
               </p>
             </div>
@@ -182,7 +194,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
           {loading && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-black/40 dark:text-white/40 pointer-events-none">
               <Loader2 size={22} className="animate-spin" />
-              <p className="text-xs font-light tracking-wide">Loading resume…</p>
+              <p className="text-xs">Loading resume…</p>
             </div>
           )}
 
@@ -190,14 +202,14 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
             <div className="absolute inset-0 overflow-y-auto overflow-x-hidden overscroll-contain">
               {pagesFailed ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-                  <p className="text-sm font-light text-black/70 dark:text-white/70">
+                  <p className="text-sm leading-6 text-black/70 dark:text-white/70">
                     Preview is unavailable on this device.
                   </p>
                   <a
                     href={src}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 h-[30px] px-4 text-xs font-medium tracking-wide bg-black text-white dark:bg-white dark:text-black rounded-full transition-all duration-150 active:scale-[0.97]"
+                    className="inline-flex items-center gap-1.5 h-8 px-4 text-xs font-medium tracking-[0.005em] bg-black text-white dark:bg-white dark:text-black rounded-full transition-all duration-150 active:scale-[0.97]"
                   >
                     <ExternalLink size={13} />
                     <span className="leading-none select-none">Open PDF</span>
@@ -228,19 +240,25 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
             <iframe
               src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
               title="Resume preview"
-              onLoad={() => setLoading(false)}
+              onLoad={() => {
+                if (readyTimer.current) window.clearTimeout(readyTimer.current)
+                readyTimer.current = window.setTimeout(() => {
+                  setContentReady(true)
+                  setLoading(false)
+                }, 160)
+              }}
               // On desktop the browser's PDF viewer draws its own scrollbar and a
               // dark gutter around the page, and ignores scrollbar=0. The frame is
               // made slightly larger than the box and clipped by it, so only the
               // page shows; wheel, keyboard and touch scrolling still work.
-              className="absolute inset-0 w-full h-full border-0 md:inset-auto md:-left-2 md:-top-[6px] md:w-[calc(100%+32px)] md:h-[calc(100%+12px)]"
+              className={`absolute inset-0 w-full h-full border-0 md:inset-auto md:-left-2 md:-top-[6px] md:w-[calc(100%+32px)] md:h-[calc(100%+12px)] transition-opacity duration-300 ease-out ${contentReady ? "opacity-100" : "opacity-0 pointer-events-none"}`}
             />
           )}
         </div>
 
         {/* ── Footer ── */}
         <div className="flex items-center justify-between gap-3 px-5 py-3 border-t border-black/5 dark:border-white/5 shrink-0">
-          <p className="text-[11px] font-light text-black/40 dark:text-white/40 truncate">
+          <p className="text-xs text-black/40 dark:text-white/40 truncate">
             <span className="hidden sm:inline">Having trouble viewing? Open in a new tab or download.</span>
             <span className="sm:hidden">Trouble viewing? Try a new tab.</span>
           </p>
@@ -248,7 +266,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-[26px] px-3 text-[11px] font-medium tracking-wide bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 hover:border-black/10 dark:border-white/10 rounded-full text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-all duration-150 select-none cursor-pointer active:scale-[0.97] shrink-0"
+            className="inline-flex items-center gap-1.5 h-7 px-3 text-xs font-medium tracking-[0.005em] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 hover:border-black/10 dark:border-white/10 rounded-full text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-all duration-150 select-none cursor-pointer active:scale-[0.97] shrink-0"
           >
             <ExternalLink size={12} />
             <span className="leading-none select-none">Open PDF</span>

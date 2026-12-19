@@ -60,7 +60,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
   )
 
   return (
-    <figure className="mb-10">
+    <figure className="mb-4">
       {href ? (
         <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title}`} className="block">
           {frame}
@@ -71,7 +71,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
       {/* Same pieces as the rest of the page: tracked section label on the
           left, a "Live Demo"-style link on the right. */}
       <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-        <span className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 select-none">
+        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 select-none">
           Preview
         </span>
         {href && caption && (
@@ -79,10 +79,10 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group min-w-0 inline-flex items-center gap-1 text-sm md:text-base font-light text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white transition-colors"
+            className="group min-w-0 inline-flex items-center gap-1 text-sm leading-6 text-black/45 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors"
           >
             <span className="link-hover pb-0.5 truncate">{caption}</span>
-            <ArrowUpRight size={12} className="shrink-0 opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+            <ArrowUpRight size={13} className="shrink-0 opacity-40 group-hover:opacity-100 icon-arrow-hover" />
           </a>
         )}
       </figcaption>

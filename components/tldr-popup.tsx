@@ -65,19 +65,19 @@ export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
         }}
       >
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium text-black/80 dark:text-white/80 tracking-tight">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-black/60 dark:text-white/60">
             TL;DR Summary
           </span>
           <button
             onClick={handleDismiss}
             aria-label="Dismiss summary"
-            className="text-xs text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors p-1 -mr-1 cursor-pointer leading-none"
+            className="text-xs text-black/40 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors p-1 -mr-1 cursor-pointer leading-none"
           >
             <span aria-hidden="true">✕</span>
           </button>
         </div>
         {/* Render as plain text — tldr is never HTML (identical to blogs.tirup.in) */}
-        <p className="text-sm font-light leading-relaxed text-black/70 dark:text-white/70 whitespace-pre-line">
+        <p className="text-sm leading-6 text-black/80 dark:text-white/75 whitespace-pre-line">
           {safeTldrHtml}
         </p>
       </div>

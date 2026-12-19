@@ -30,26 +30,26 @@ export default function AllComponentsPage() {
       <Header />
 
       {/* Components index: same row system as the tools page */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
         <h1 className="sr-only">All Components</h1>
         <div className="flex flex-col">
           {components.map((component, index) => (
             <TextWithBlur key={component.slug} delay={index * 50}>
               <Link
                 href={component.slug}
-                className={`group block py-5 ${index > 0 ? "border-t" : ""} border-black/10 dark:border-white/10`}
+                className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-black/10 dark:border-white/10`}
                 suppressHydrationWarning
               >
                 <div className="flex items-baseline gap-4 md:gap-6">
-                  <span className="font-mono tabular-nums text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0">
+                  <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                    <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
+                    <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
                       {component.title}
                     </span>
-                    <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                    <span className="text-black/45 dark:text-white/45 font-light group-hover:text-black/70 dark:group-hover:text-white/70 transition-colors duration-300 text-sm">
+                    <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                    <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
                       {component.description}
                     </span>
                   </div>
@@ -61,8 +61,8 @@ export default function AllComponentsPage() {
           <div className="border-t border-black/10 dark:border-white/10" />
 
           <TextWithBlur delay={120}>
-            <div className="pt-8">
-              <p className="text-sm font-light text-black/40 dark:text-white/40">
+            <div className="pt-4">
+              <p className="text-sm leading-6 text-black/45 dark:text-white/55">
                 New components land here as I build them. Each one ships with a
                 live playground and build notes.
               </p>

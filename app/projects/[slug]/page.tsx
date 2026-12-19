@@ -137,23 +137,23 @@ export default async function ProjectPage({ params }: PageProps) {
   const stats = project.stats ? Object.entries(project.stats) : []
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-10 md:pt-28 pb-20 max-w-4xl mx-auto w-full">
+      <div className="section px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-10 max-w-4xl mx-auto w-full">
 
         {/* Breadcrumb Header */}
         <TextWithBlur>
-          <div className="flex items-center gap-2 text-xs md:text-sm text-black/45 dark:text-white/45 mb-10 select-none flex-wrap">
+          <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 mb-5 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
               <div className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
-              <span className="font-light">Tirup Mehta</span>
+              <span className="whitespace-nowrap">Tirup Mehta</span>
             </Link>
             <span className="text-black/20 dark:text-white/20 select-none">›</span>
-            <Link href="/work" className="hover:text-black dark:hover:text-white transition-colors font-light">
+            <Link href="/work" className="hover:text-black dark:hover:text-white transition-colors">
               Work
             </Link>
             <span className="text-black/20 dark:text-white/20 select-none">›</span>
-            <span className="truncate max-w-[200px] sm:max-w-xs font-light text-black/45 dark:text-white/45">{project.title}</span>
+            <span className="truncate max-w-[200px] sm:max-w-xs text-black/45 dark:text-white/50">{project.title}</span>
           </div>
         </TextWithBlur>
 
@@ -161,17 +161,17 @@ export default async function ProjectPage({ params }: PageProps) {
         <div>
             {/* Project label + title */}
             <TextWithBlur delay={50}>
-              <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
                 Project
               </p>
-              <h1 className="text-3xl md:text-4xl font-light tracking-tight text-black dark:text-white mb-6">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-4">
                 {project.title}
               </h1>
             </TextWithBlur>
 
             {/* Links row */}
             <TextWithBlur delay={80}>
-              <div className="flex gap-6 text-sm md:text-base font-light text-black/45 dark:text-white/45 mb-6 border-b border-black/5 dark:border-white/5 pb-4">
+              <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-black/55 dark:text-white/55 mb-4 border-b border-black/5 dark:border-white/5 pb-4">
                 {project.liveUrl && isSafeUrl(project.liveUrl) && (
                   <a
                     href={project.liveUrl}
@@ -179,7 +179,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
                   >
-                    <span className="link-hover pb-0.5">Live Demo</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                    <span className="link-hover pb-0.5">Live Demo</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                   </a>
                 )}
                 {project.github && !project.isPrivate && (() => {
@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps) {
                       rel="noopener noreferrer"
                       className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
                     >
-                      <span className="link-hover pb-0.5">Source Code</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                      <span className="link-hover pb-0.5">Source Code</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                     </a>
                   ) : null
                 })()}
@@ -205,7 +205,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1"
                   >
-                    <span className="link-hover pb-0.5">Docs</span> <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+                    <span className="link-hover pb-0.5">Docs</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                   </a>
                 )}
               </div>
@@ -214,7 +214,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Description */}
         <TextWithBlur delay={100}>
-          <div className="space-y-4 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl mb-6">
+          <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
             <p>{project.fullDescription}</p>
           </div>
         </TextWithBlur>
@@ -235,20 +235,20 @@ export default async function ProjectPage({ params }: PageProps) {
         {stats.length > 0 && (
           <TextWithBlur delay={150}>
             <div
-              className={`grid grid-cols-2 gap-x-8 gap-y-6 border-t border-black/10 dark:border-white/10 py-8 ${
+              className={`grid grid-cols-2 gap-x-8 gap-y-6 border-t border-black/10 dark:border-white/10 py-4 ${
                 stats.length === 4 ? "md:grid-cols-4" : stats.length === 3 || stats.length >= 5 ? "md:grid-cols-3" : ""
               }`}
             >
               {stats.map(([key, value]) => {
                 const isNum = isNumericMetric(String(value))
                 return (
-                  <div key={key}>
-                    <h3 className="text-xs uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-1 select-none">
+                  <div key={key} className="flex flex-col">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">
                       {key.replace(/([A-Z])/g, " $1").trim()}
                     </h3>
                     <p
-                      className={`font-light text-accent leading-snug text-wrap pretty ${
-                        isNum ? "text-2xl md:text-3xl font-mono tabular-nums" : "text-base md:text-lg font-sans tracking-wide"
+                      className={`mt-auto font-medium text-accent leading-snug text-pretty ${
+                        isNum ? "text-2xl font-semibold tabular-nums tracking-[-0.025em]" : "text-base font-sans tracking-[-0.01em]"
                       }`}
                     >
                       {String(value)}
@@ -290,16 +290,16 @@ export default async function ProjectPage({ params }: PageProps) {
         <div className="flex flex-col">
           {project.techStack && (
             <TextWithBlur>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-10 md:py-12">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-4">
                 <div className="col-span-1 flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs text-black/45 dark:text-white/45 select-none">01</span>
-                  <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45">Tech Stack</h2>
+                  <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">01</span>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Tech Stack</h2>
                 </div>
                 <div className="col-span-1 md:col-span-2 flex flex-wrap gap-2">
                   {project.techStack.map((tech: string) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 bg-black/5 dark:bg-white/5 text-xs font-light border border-black/5 dark:border-white/5 text-black/70 dark:text-white/70"
+                      className="px-3 py-1 bg-black/5 dark:bg-white/5 text-xs font-medium leading-5 border border-black/5 dark:border-white/5 text-black/70 dark:text-white/70"
                     >
                       {tech}
                     </span>
@@ -311,13 +311,13 @@ export default async function ProjectPage({ params }: PageProps) {
 
           {project.engine && (
             <TextWithBlur>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-10 md:py-12">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-4">
                 <div className="col-span-1 flex items-baseline gap-2">
-                  <span className="font-mono tabular-nums text-xs text-black/45 dark:text-white/45 select-none">02</span>
-                  <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45">Core Engine</h2>
+                  <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">02</span>
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Core Engine</h2>
                 </div>
                 <div className="col-span-1 md:col-span-2">
-                  <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">{project.engine}</p>
+                  <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">{project.engine}</p>
                 </div>
               </div>
             </TextWithBlur>
@@ -329,13 +329,13 @@ export default async function ProjectPage({ params }: PageProps) {
 
             return (
               <TextWithBlur key={index} delay={index * 40}>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-10 md:py-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-4">
                   <div className="col-span-1 flex items-baseline gap-2">
-                    <span className="font-mono tabular-nums text-xs text-black/45 dark:text-white/45 select-none">{displayIndex}</span>
-                    <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45">{detail.title}</h2>
+                    <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">{displayIndex}</span>
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">{detail.title}</h2>
                   </div>
                   <div className="col-span-1 md:col-span-2">
-                    <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">{detail.content}</p>
+                    <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">{detail.content}</p>
                   </div>
                 </div>
               </TextWithBlur>
@@ -349,27 +349,27 @@ export default async function ProjectPage({ params }: PageProps) {
         {/* Next Project */}
         {nextProject && (
           <TextWithBlur>
-            <div className="pt-16 pb-4">
-              <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-8">
+            <div className="pt-4">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
                 Next
               </h2>
               <Link
                 href={`/projects/${nextSlug}`}
-                className="group block py-5 border-t border-black/10 dark:border-white/10 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
+                className="group block pt-4 pb-0 border-t border-black/10 dark:border-white/10 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
               >
-                {/* Same row as /work: one line, same type, domain on the right */}
+                {/* Same row as /work: one line from lg up, same type, domain on the right */}
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
                   <div className="flex min-w-0 flex-1 items-baseline gap-x-2 leading-relaxed">
-                    <h3 className="shrink-0 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed group-hover:text-accent [transition:color_80ms_ease-out]">
+                    <h3 className="shrink-0 text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
                       {nextProject.title}
                     </h3>
-                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                    <span className="min-w-0 truncate text-xs md:text-sm font-light text-black/55 dark:text-white/55 group-hover:text-black dark:group-hover:text-white [transition:color_80ms_ease-out]">
+                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                    <span className="min-w-0 lg:truncate text-sm leading-6 font-normal text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out]">
                       {nextShort?.description ?? nextProject.description}
                     </span>
                   </div>
                   {nextHost && (
-                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs text-black/40 dark:text-white/55 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs leading-4 text-black/45 dark:text-white/50 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
                       {nextHost}
                     </span>
                   )}

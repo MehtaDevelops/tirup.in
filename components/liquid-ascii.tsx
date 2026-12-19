@@ -217,8 +217,8 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
             alpha = Math.min(0.75, 0.2 + w * 0.4)
           }
           ctx.fillStyle = isDarkNow
-            ? `rgba(244,244,245,${(alpha * (mobile ? 0.42 : 1)).toFixed(3)})`
-            : `rgba(18,19,20,${(alpha * (mobile ? 0.42 : 1)).toFixed(3)})`
+            ? `rgba(245,242,234,${(alpha * (mobile ? 0.42 : 1)).toFixed(3)})`
+            : `rgba(43,43,34,${(alpha * (mobile ? 0.42 : 1)).toFixed(3)})`
           ctx.fillText(GLYPHS[idx], x * cw + cw / 2, y * chh + chh / 2)
         }
       }

@@ -102,13 +102,13 @@ function DetailBlock({
 }) {
   const label = (
     <div className="flex items-baseline gap-2">
-      <span className="font-mono tabular-nums text-xs text-black/45 dark:text-white/45 select-none">{index}</span>
-      <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45">{title}</h2>
+      <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">{index}</span>
+      <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">{title}</h2>
     </div>
   )
   return (
     <TextWithBlur delay={delay}>
-      <div className="border-t border-black/10 dark:border-white/10 py-10 md:py-12">
+      <div className="border-t border-black/10 dark:border-white/10 py-4">
         {wide ? (
           <>
             {label}
@@ -152,57 +152,57 @@ export default function SongBubbleDoc({
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-10 md:pt-28 pb-20 max-w-4xl mx-auto w-full">
+      <div className="section px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-10 max-w-4xl mx-auto w-full">
 
         {/* Breadcrumb: same as project detail pages */}
         <TextWithBlur>
-          <div className="flex items-center gap-2 text-xs md:text-sm text-black/45 dark:text-white/45 mb-10 select-none flex-wrap">
+          <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 mb-5 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
               <div className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
-              <span className="font-light">Tirup Mehta</span>
+              <span className="whitespace-nowrap">Tirup Mehta</span>
             </Link>
             <span className="text-black/20 dark:text-white/20 select-none">›</span>
-            <Link href="/components" className="hover:text-black dark:hover:text-white transition-colors font-light">
+            <Link href="/components" className="hover:text-black dark:hover:text-white transition-colors">
               Components
             </Link>
             <span className="text-black/20 dark:text-white/20 select-none">›</span>
-            <span className="truncate max-w-[200px] sm:max-w-xs font-light text-black/45 dark:text-white/45">Song Bubble</span>
+            <span className="truncate max-w-[200px] sm:max-w-xs text-black/45 dark:text-white/50">Song Bubble</span>
           </div>
         </TextWithBlur>
 
         {/* Label + title: same as project detail pages */}
         <TextWithBlur delay={50}>
-          <p className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
             Component
           </p>
-          <h1 className="text-3xl md:text-4xl font-light tracking-tight text-black dark:text-white mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-6">
             Song Bubble
           </h1>
         </TextWithBlur>
 
         {/* Links row: same treatment as project detail pages */}
         <TextWithBlur delay={80}>
-          <div className="flex flex-wrap gap-6 text-sm md:text-base font-light text-black/45 dark:text-white/45 mb-6 border-b border-black/5 dark:border-white/5 pb-4">
+          <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-black/55 dark:text-white/55 mb-4 border-b border-black/5 dark:border-white/5 pb-4">
             <button
               type="button"
               onClick={copyForAI}
               className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
               <span className="link-hover pb-0.5">{aiCopied ? "Copied" : "Copy for AI"}</span>
-              {aiCopied ? <Check size={12} className="text-emerald-500 dark:text-emerald-400" /> : <Copy size={12} className="opacity-40 group-hover:opacity-100" />}
+              {aiCopied ? <Check size={13} className="text-emerald-500 dark:text-emerald-400" /> : <Copy size={13} className="opacity-40 group-hover:opacity-100" />}
             </button>
             <Link href="/components/docs" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1">
               <span className="link-hover pb-0.5">Install guide</span>
-              <ArrowUpRight size={12} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
+              <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
             </Link>
           </div>
         </TextWithBlur>
 
         {/* Description: same as project detail pages */}
         <TextWithBlur delay={100}>
-          <div className="space-y-4 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl mb-6">
+          <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
             <p>
               A floating Spotify-style mini player: a small cover orb that
               springs into a draggable song card, streaming through a real
@@ -225,7 +225,7 @@ export default function SongBubbleDoc({
               <Play size={13} className="text-emerald-500 dark:text-emerald-400" />
               {open ? "Close the song bubble (esc)" : "Open the song bubble"}
             </button>
-            <p className="mt-3 text-xs font-light text-black/40 dark:text-white/40">
+            <p className="mt-3 text-xs leading-5 text-black/45 dark:text-white/55">
               The card opens docked bottom-left. Drag it anywhere — it parks
               and remembers the spot while you browse.
             </p>
@@ -245,7 +245,7 @@ export default function SongBubbleDoc({
                 { lang: "tsx", code: usageSnippet() },
               ]}
             />
-            <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">
+            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">
               The player lives in your root layout so navigation can&apos;t kill
               it. Read more in the{" "}
               <Link href="/components/docs" className="link-hover hover:text-accent transition-colors">
@@ -257,6 +257,7 @@ export default function SongBubbleDoc({
 
           <DetailBlock index={next()} title="Props" wide>
             <div className="blog-content">
+              <div className="table-wrapper">
               <table>
                 <thead>
                   <tr>
@@ -277,25 +278,26 @@ export default function SongBubbleDoc({
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           </DetailBlock>
 
           {STAGES.map(([title, body], i) => (
             <DetailBlock key={title} index={next()} title={title} delay={i * 40}>
-              <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">
+              <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">
                 {body}
               </p>
             </DetailBlock>
           ))}
 
           <DetailBlock index={next()} title="Metrics">
-            <div className="grid grid-cols-2 gap-6 md:gap-8">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-6">
               {Object.entries(METRICS).map(([key, value]) => (
-                <div key={key}>
-                  <h3 className="text-xs uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-1 select-none">
+                <div key={key} className="flex flex-col">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">
                     {key.replace(/([A-Z])/g, " $1").trim()}
                   </h3>
-                  <p className="font-light text-accent leading-snug text-2xl md:text-3xl font-mono tabular-nums">
+                  <p className="mt-auto font-semibold text-accent leading-snug text-2xl tabular-nums tracking-[-0.025em]">
                     {value}
                   </p>
                 </div>
@@ -304,7 +306,7 @@ export default function SongBubbleDoc({
           </DetailBlock>
 
           <DetailBlock index={next()} title="Honest limits">
-            <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">
+            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">
               One song at a time; the embedded engine is YouTube (and obeys
               their embed rules, ads included). Closing the card forgets the
               song on purpose — the eraser is the point of an easter egg —
@@ -315,7 +317,7 @@ export default function SongBubbleDoc({
           </DetailBlock>
 
           <DetailBlock index={next()} title="Inspiration credit">
-            <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">
+            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">
               Inspired by Atomix, the floating mini player concept. The card,
               the drag engine, and the YouTube wiring here are from scratch.
             </p>
@@ -325,8 +327,8 @@ export default function SongBubbleDoc({
             <div className="space-y-6">
               {faqs.map(({ q, a }) => (
                 <div key={q}>
-                  <h3 className="text-sm font-medium text-black dark:text-white mb-1.5">{q}</h3>
-                  <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 leading-relaxed">{a}</p>
+                  <h3 className="text-base font-medium leading-6 text-black dark:text-white mb-1.5">{q}</h3>
+                  <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white">{a}</p>
                 </div>
               ))}
             </div>
@@ -338,22 +340,22 @@ export default function SongBubbleDoc({
 
         {/* Continue reading: same row system as the project "Next" block */}
         <TextWithBlur>
-          <div className="pt-16 pb-4">
-            <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/45 dark:text-white/45 mb-8">
+          <div className="pt-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
               Continue
             </h2>
             <Link
               href="/components"
-              className="group block py-5 border-t border-black/10 dark:border-white/10"
+              className="group block py-4 border-t border-black/10 dark:border-white/10"
             >
               <div className="flex items-baseline gap-4 md:gap-6">
-                <span className="font-mono text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                  <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
+                  <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
                     Components
                   </span>
-                  <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                  <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/80 dark:group-hover:text-white/80 transition-colors duration-300 text-sm">
+                  <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                  <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
                     browse what&apos;s live
                   </span>
                 </div>
@@ -361,16 +363,16 @@ export default function SongBubbleDoc({
             </Link>
             <Link
               href="/components/docs"
-              className="group block py-5 border-t border-black/10 dark:border-white/10"
+              className="group block pt-4 pb-0 border-t border-black/10 dark:border-white/10"
             >
               <div className="flex items-baseline gap-4 md:gap-6">
-                <span className="font-mono text-xs md:text-sm text-black/45 dark:text-white/45 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                  <span className="font-medium text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
+                  <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
                     Install guide
                   </span>
-                  <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                  <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/80 dark:group-hover:text-white/80 transition-colors duration-300 text-sm">
+                  <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                  <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
                     registry setup, theming, mobile
                   </span>
                 </div>

@@ -81,7 +81,7 @@ export default function Home() {
       {/* Intro/Hero Section */}
       <section className="section px-6 md:px-20 pb-8 max-w-4xl mx-auto w-full">
         {/* Story Description Paragraphs */}
-        <div className="space-y-6 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           <TextWithBlur delay={150}>
             <p>
               I&apos;m a software engineering student in Gujarat who builds small user-facing products, from web interfaces to privacy-focused desktop software. I focus on making them clear to use and dependable underneath.
@@ -103,11 +103,11 @@ export default function Home() {
 
         {/* Connect Links */}
         <TextWithBlur delay={300}>
-          <div className="mt-8 border-t border-black/5 dark:border-white/5 pt-6">
-            <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-6">
+          <div className="mt-4 border-t border-black/5 dark:border-white/5 pt-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
               Connect
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-xs md:text-sm font-light text-black/55 dark:text-white/55">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-black/60 dark:text-white/55">
               <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> GitHub
               </a>
@@ -153,7 +153,7 @@ export default function Home() {
       <footer className="mt-auto">
         <div className="max-w-4xl mx-auto w-full px-6 md:px-20">
           <div className="py-4 text-center border-t border-black/10 dark:border-white/10">
-            <p className="text-xs md:text-sm text-black/40 dark:text-white/40" suppressHydrationWarning>
+            <p className="text-xs text-black/40 dark:text-white/55" suppressHydrationWarning>
               © {currentYear} Tirup Mehta
               <span aria-hidden="true"> · </span>
               <Link href="/about" className="transition-colors hover:text-black dark:hover:text-white">About</Link>

@@ -27,9 +27,9 @@ export function CopyTextButton({ text, label }: { text: string; label: string })
     >
       <span className="link-hover pb-0.5">{copied ? "Copied" : label}</span>
       {copied ? (
-        <Check size={12} className="text-emerald-500 dark:text-emerald-400" />
+        <Check size={13} className="text-emerald-500 dark:text-emerald-400" />
       ) : (
-        <Copy size={12} className="opacity-40 group-hover:opacity-100" />
+        <Copy size={13} className="opacity-40 group-hover:opacity-100" />
       )}
     </button>
   )

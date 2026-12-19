@@ -64,7 +64,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, sho
   if (posts.length === 0) {
     return (
       <div className="py-8">
-        <p className="text-sm font-light text-black/40 dark:text-white/40">No articles published yet.</p>
+        <p className="text-sm leading-6 text-black/40 dark:text-white/55">No articles published yet.</p>
       </div>
     )
   }
@@ -85,7 +85,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, sho
                     "group block",
                     // The first row hugs the intro line: its top padding would
                     // read as dead space under the list introduction.
-                    index === 0 ? "pb-5" : "py-5",
+                    index === 0 ? "pb-4" : index === currentPosts.length - 1 && !showEndBorder ? "pt-4 pb-0" : "py-4",
                     index > 0 ? "border-t border-black/10 dark:border-white/10" : "",
                     // Hover is color-only: the row never shifts or washes, so the
                     // dividers stay perfectly aligned with the text column.
@@ -97,21 +97,21 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, sho
                     {/* Top line: Title and Date */}
                     <div className="flex justify-between items-baseline gap-2 sm:gap-4">
                       {/* Left: Title */}
-                      <div className="flex items-baseline gap-x-2 leading-relaxed min-w-0 flex-1">
-                        <h2 className="text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed group-hover:text-accent [transition:color_80ms_ease-out] break-words">
+                      <div className="flex items-baseline gap-x-2 min-w-0 flex-1">
+                        <h2 className="text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                           {post.title}
                         </h2>
                       </div>
 
                       {/* Right: Date */}
-                      <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out] whitespace-nowrap">
+                      <span className="tabular-nums text-xs leading-4 text-black/45 dark:text-white/50 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out] whitespace-nowrap">
                         {formatDate(post.createdAt)}
                       </span>
                     </div>
 
                     {/* Description / TLDR below title */}
                     {showDescriptions && post.tldr && (
-                      <p className="text-sm text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 font-light leading-relaxed line-clamp-2 [transition:color_80ms_ease-out] pr-2 sm:pr-4 break-words">
+                      <p className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 font-normal line-clamp-2 [transition:color_80ms_ease-out] pr-2 sm:pr-4 break-words">
                         {post.tldr}
                       </p>
                     )}

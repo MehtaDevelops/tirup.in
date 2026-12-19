@@ -14,11 +14,13 @@ import WebMcpTools from "@/components/webmcp-tools"
 import { serializeJsonLd } from "@/lib/json-ld"
 
 // Fonts ship with the site (app/fonts); nothing is requested from Google at build or run time.
-const manrope = localFont({
-  src: "./fonts/Manrope-Variable.woff2",
-  variable: "--font-manrope",
+// Two faces only: Schibsted Grotesk for every piece of reading text, UI and
+// headings; JetBrains Mono strictly for code (blocks, commands, inline code).
+const schibsted = localFont({
+  src: "./fonts/SchibstedGrotesk-Variable.woff2",
+  variable: "--font-schibsted",
   display: "swap",
-  weight: "300 700",
+  weight: "400 900",
 });
 
 const jetbrainsMono = localFont({
@@ -249,7 +251,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth no-transitions" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#fdfdfc] dark:bg-[#0a0a0a] text-[#111111] dark:text-[#fafafa] transition-colors duration-300 relative`} suppressHydrationWarning>
+      <body className={`${schibsted.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#fdfdfc] dark:bg-[#0a0a0a] text-[#2b2b22] dark:text-[#f5f2ea] transition-colors duration-300 relative`} suppressHydrationWarning>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <ThemeSync />
         <ThemedTooltip />

@@ -3,8 +3,8 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
-import TldrPopup from "@/components/tldr-popup"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
+import TldrPopup from "@/components/tldr-popup"
 import { BlogContentRenderer } from "@/components/blog-content-renderer"
 import { ArticleAiToolbar } from "@/components/ui/article-ai-toolbar"
 import { sanitizeHtml } from "@/lib/sanitize"
@@ -284,25 +284,23 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-16 max-w-4xl mx-auto w-full">
-        
+    <main className="relative min-h-dvh flex flex-col text-[#2b2b22] dark:text-[#f5f2ea]">
+            <div className="section flex-1 px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-10 max-w-4xl mx-auto w-full">
+
         {/* Breadcrumb Header + Theme Switcher on the right */}
         <TextWithBlur>
-          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-5 select-none">
-            <div className="flex items-center gap-2 text-xs md:text-sm text-black/40 dark:text-white/55 min-w-0 flex-1 flex-wrap">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 select-none">
+            <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 min-w-0 flex-1 flex-wrap">
               <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors shrink-0">
                 <div className="shrink-0">
                   <ExpressionAvatar size={20} interactive={false} face="laugh" />
                 </div>
-                <span className="font-light whitespace-nowrap">Tirup Mehta</span>
+                <span className="whitespace-nowrap">Tirup Mehta</span>
               </Link>
-              <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-              <Link href="/writing" className="hover:text-black dark:hover:text-white transition-colors font-light shrink-0">
+              <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none shrink-0">›</span>
+              <Link href="/writing" className="hover:text-black dark:hover:text-white transition-colors shrink-0">
                 Writing
               </Link>
-              {/* The article title is the H1 directly below, so repeating it here
-                  only produced a mid-word truncation. */}
             </div>
 
             {/* Right: Theme Switcher */}
@@ -317,21 +315,21 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Title */}
         <TextWithBlur delay={50}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif italic text-black dark:text-white mb-5 leading-[1.15] sm:leading-[1.15] md:leading-[1.15] max-w-3xl font-medium break-words">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-black dark:text-white mb-4 leading-[1.06] max-w-3xl break-words">
             {safeTitle}
           </h1>
         </TextWithBlur>
 
         {/* Article Header info */}
         <TextWithBlur delay={50}>
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs md:text-sm text-black/50 dark:text-white/50 mb-3">
-            <span>{dynamicCategory}</span>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-black/50 dark:text-white/50 mb-3">
+            <span className="font-medium text-black dark:text-white">{dynamicCategory}</span>
             <span className="select-none text-black/25 dark:text-white/25">/</span>
-            <span className="tabular-nums">{formatDate(post.createdAt)}</span>
+            <span className="tabular-nums text-black/50 dark:text-white/50">{formatDate(post.createdAt)}</span>
             {safeReadingTime > 0 && (
               <>
                 <span className="select-none text-black/25 dark:text-white/25">/</span>
-                <span className="tabular-nums">{safeReadingTime} min read</span>
+                <span className="tabular-nums text-black/50 dark:text-white/50">{safeReadingTime} min read</span>
               </>
             )}
           </div>
@@ -339,11 +337,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Separator line */}
         <TextWithBlur delay={80}>
-          <div className="border-b border-black/5 dark:border-white/5 mb-8 sm:mb-10 pb-2 flex justify-between items-center max-w-3xl">
+          <div className="border-b border-black/5 dark:border-white/5 mb-4 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             {safeTags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex min-w-0 flex-wrap gap-2">
                 {safeTags.map((tag) => (
-                  <span key={tag} className="text-xs font-light text-black/55 dark:text-white/55">
+                  <span key={tag} className="min-w-0 text-xs font-medium text-black/60 dark:text-white/55 break-words">
                     #{tag}
                   </span>
                 ))}
@@ -354,7 +352,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={`https://blogs.tirup.in/${encodeURIComponent(slug)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hit-area group text-xs text-black/40 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-0.5"
+              className="hit-area group text-sm leading-6 text-black/45 dark:text-white/50 hover:text-black dark:hover:text-white transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
             >
               <span className="link-hover pb-0.5">View on original site</span> <ArrowUpRight size={13} className="opacity-40 -translate-y-[2.5px]" />
             </a>
@@ -364,11 +362,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* TL;DR inline on mobile only: hidden on desktop */}
         {tldrText && !safeContentHtml.includes("tldr-box") && (
           <TextWithBlur delay={90}>
-            <div className="tldr-box max-w-3xl mb-8 block md:hidden">
+            <div className="tldr-box max-w-3xl mb-6 block md:hidden">
               <div className="tldr-header flex items-center gap-2.5 mb-2">
-                <span className="tldr-label text-xs sm:text-[13px] font-normal text-black dark:text-white">
-                  TL;DR Summary
-                </span>
+                <span className="tldr-label">TL;DR Summary</span>
               </div>
               <p>
                 {tldrText}
@@ -387,8 +383,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Related Reading: identical markup to blogs.tirup.in (links stay inside /writing) */}
         {relatedPosts.length > 0 && (
           <TextWithBlur delay={140}>
-            <nav aria-label="Related articles" className="max-w-3xl mt-8 mb-0 border-t border-black/5 dark:border-white/5 pt-8">
-              <h2 className="text-lg sm:text-xl font-serif italic text-black dark:text-white mb-5">
+            <nav aria-label="Related articles" className="max-w-3xl mt-4 mb-0 border-t border-black/5 dark:border-white/5 pt-4">
+              <h2 className="text-2xl font-[560] tracking-[-0.028em] leading-tight text-black dark:text-white mb-4">
                 Related Reading
               </h2>
               <ul className="flex flex-col gap-4">
@@ -398,10 +394,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                       href={`/writing/${related.slug}`}
                       className="group block active:scale-[0.99] transition-transform"
                     >
-                      <span className="link-hover text-lg text-black/80 dark:text-white/85 group-hover:text-black dark:group-hover:text-white transition-colors">
+                      <span className="link-hover text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white transition-colors">
                         {related.title}
                       </span>
-                      <span className="block mt-1 text-xs md:text-sm text-black/50 dark:text-white/50">
+                      <span className="block mt-1 text-xs leading-5 text-black/50 dark:text-white/50">
                         {formatCategory(related.tags)}
                         <span className="select-none text-black/25 dark:text-white/25"> / </span>
                         <span className="tabular-nums">{formatDate(related.createdAt)}</span>

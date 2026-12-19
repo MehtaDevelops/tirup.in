@@ -8,50 +8,61 @@
      rgb(var() / <alpha-value>), so every opacity modifier (bg-black/70,
      text-black/45, border-black/10, ...) can actually generate CSS.
      Hex values here made all of those utilities silently produce nothing. */
-  --black: 18 19 20;
+  /* Warm ink on warm paper: #2b2b22 carries every neutral step. */
+  --black: 43 43 34;
   --white: 255 255 255;
+  /* One type scale across both sites: 12 / 14 / 16 / 20 / 24 / 30 / 36 / 48.
+     Nothing outside these eight steps is used anywhere. */
+  --fs-meta: 0.75rem;       /* 12px: eyebrows, tags, dates, indices, labels */
+  --fs-base: 0.875rem;      /* 14px: running body, UI, code */
+  --fs-lead: 1rem;          /* 16px: leads, list titles, article prose */
+  --fs-sub: 1.25rem;        /* 20px: article h3 */
+  --fs-section: 1.5rem;     /* 24px: section headings, article h2, stats */
+  --fs-title-sm: 1.875rem;  /* 30px: page title, phone */
+  --fs-title: 2.25rem;      /* 36px: page title, tablet */
+  --fs-title-lg: 3rem;      /* 48px: page title, desktop */
   /* Spring curve: fast start, soft land: matches Benji Taylor / Family style */
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: 0.45s var(--ease-spring);
   --transition-medium: 0.22s var(--ease-spring);
   --transition-fast: 0.14s var(--ease-spring);
-  /* benji.org tokens: warm paper bg, near-black #111 body color.
+  /* Warm paper bg, warm ink #2b2b22 body colour.
      Text ladder runs slightly darker than upstream so light mode keeps
      more punch (muted < secondary < primary, gaps preserved). */
   --bg: #fdfdfc;
-  --fg: #111111;
+  --fg: #2b2b22;
   --border-color: rgba(0, 0, 0, 0.07);
-  --text-muted: rgba(17, 17, 17, 0.6);
-  --text-secondary: rgba(17, 17, 17, 0.82);
-  --text-primary: rgba(17, 17, 17, 0.93);
+  --text-muted: rgba(43, 43, 34, 0.6);
+  --text-secondary: rgba(43, 43, 34, 0.82);
+  --text-primary: rgba(43, 43, 34, 0.93);
   --tldr-accent: var(--accent);
   /* One corner radius for the whole surface: shadcn's lg/md/sm all derive
      from this, and the popups (theme tint picker, player) match it. */
   --radius: 12px;
-  /* Serif accent face. Same stack as blogs.tirup.in so the drop cap and the
-     page titles resolve identically on both surfaces (Rule #1). */
+  /* Reading + display face: one family (Schibsted Grotesk, 400–900) carries
+     every title, heading, label and paragraph of running text on both sites. */
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  /* Manrope carries the running voice: one geometric grotesque instead of
-     the browser-default Inter look. Sizes stay on the existing scale. */
-  --font-body: var(--font-manrope), "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --body-font-weight: 380;
-  --body-letter-spacing: -0.006em;
+  /* Schibsted Grotesk carries the running voice — a sharp contemporary
+     grotesque with real weight range (400–900) for a clear hierarchy. */
+  --font-body: var(--font-schibsted), "Schibsted Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body-font-weight: 400;
+  --body-letter-spacing: -0.004em;
 }
 
 html.dark {
   /* Native controls, scrollbars and form widgets follow the class, not the OS,
      so a forced light/dark choice stays consistent end to end. */
   color-scheme: dark;
-  /* TRY-4 neutral black system */
+  /* Warm charcoal system: same ink family, inverted for dark reading. */
   --bg: #0a0a0a;
-  --fg: #fafafa;
-  --surface: #131316;
-  --surface-deep: #060607;
-  --surface-hover: #1c1c20;
+  --fg: #f5f2ea;
+  --surface: #161614;
+  --surface-deep: #0c0c0b;
+  --surface-hover: #201f1c;
   --border-color: rgba(255, 255, 255, 0.1);
-  --text-muted: rgba(250, 250, 250, 0.44);
-  --text-secondary: rgba(250, 250, 250, 0.66);
-  --text-primary: rgba(250, 250, 250, 0.92);
+  --text-muted: rgba(245, 242, 234, 0.44);
+  --text-secondary: rgba(245, 242, 234, 0.66);
+  --text-primary: rgba(245, 242, 234, 0.92);
   --accent: #818cf8;
   --tldr-accent: var(--accent);
 }
@@ -77,22 +88,22 @@ html.dark {
    exact order — just noticeably darker. Scope is html:not(.dark),
    so dark mode and the tint remaps below are untouched.
 ------------------------------------------------------------------- */
-html:not(.dark) .text-black\/20 { color: rgba(17, 17, 17, 0.34); }
-html:not(.dark) .text-black\/30 { color: rgba(17, 17, 17, 0.46); }
-html:not(.dark) .text-black\/35 { color: rgba(17, 17, 17, 0.51); }
-html:not(.dark) .text-black\/40 { color: rgba(17, 17, 17, 0.6); }
-html:not(.dark) .text-black\/45 { color: rgba(17, 17, 17, 0.64); }
-html:not(.dark) .text-black\/50 { color: rgba(17, 17, 17, 0.7); }
-html:not(.dark) .text-black\/55 { color: rgba(17, 17, 17, 0.74); }
-html:not(.dark) .text-black\/60 { color: rgba(17, 17, 17, 0.78); }
-html:not(.dark) .text-black\/65 { color: rgba(17, 17, 17, 0.82); }
-html:not(.dark) .text-black\/70 { color: rgba(17, 17, 17, 0.86); }
-html:not(.dark) .text-black\/75 { color: rgba(17, 17, 17, 0.9); }
-html:not(.dark) .text-black\/80 { color: rgba(17, 17, 17, 0.92); }
+html:not(.dark) .text-black\/20 { color: rgba(43, 43, 34, 0.34); }
+html:not(.dark) .text-black\/30 { color: rgba(43, 43, 34, 0.46); }
+html:not(.dark) .text-black\/35 { color: rgba(43, 43, 34, 0.51); }
+html:not(.dark) .text-black\/40 { color: rgba(43, 43, 34, 0.6); }
+html:not(.dark) .text-black\/45 { color: rgba(43, 43, 34, 0.64); }
+html:not(.dark) .text-black\/50 { color: rgba(43, 43, 34, 0.7); }
+html:not(.dark) .text-black\/55 { color: rgba(43, 43, 34, 0.74); }
+html:not(.dark) .text-black\/60 { color: rgba(43, 43, 34, 0.78); }
+html:not(.dark) .text-black\/65 { color: rgba(43, 43, 34, 0.82); }
+html:not(.dark) .text-black\/70 { color: rgba(43, 43, 34, 0.86); }
+html:not(.dark) .text-black\/75 { color: rgba(43, 43, 34, 0.9); }
+html:not(.dark) .text-black\/80 { color: rgba(43, 43, 34, 0.92); }
 /* Hover accents ride the same ladder. */
-html:not(.dark) .group:hover .group-hover\:text-black\/60 { color: rgba(17, 17, 17, 0.78); }
-html:not(.dark) .group:hover .group-hover\:text-black\/70 { color: rgba(17, 17, 17, 0.86); }
-html:not(.dark) .group:hover .group-hover\:text-black\/80 { color: rgba(17, 17, 17, 0.92); }
+html:not(.dark) .group:hover .group-hover\:text-black\/60 { color: rgba(43, 43, 34, 0.78); }
+html:not(.dark) .group:hover .group-hover\:text-black\/70 { color: rgba(43, 43, 34, 0.86); }
+html:not(.dark) .group:hover .group-hover\:text-black\/80 { color: rgba(43, 43, 34, 0.92); }
 
 /* ------------------------------------------------------------------
    Red-dot theme tint: one user color re-themes the whole site, always with
@@ -178,12 +189,12 @@ html[data-tint] .tldr-box {
 }
 
 html.dark ::selection {
-  color: #fafafa;
-  background: #27272a;
+  color: #f5f2ea;
+  background: #2e2b24;
 }
 html.dark ::-moz-selection {
-  color: #fafafa;
-  background: #27272a;
+  color: #f5f2ea;
+  background: #2e2b24;
 }
 
 /* Disable transitions on page load to prevent theme flash */
@@ -312,7 +323,9 @@ body {
   color: var(--fg);
   transition: background-color 0s, color 0s;
   font-family: var(--font-body);
-  /* benji.org copy voice: Inter 400 / rgb(17,17,17): sizes untouched */
+  /* Running text: Schibsted Grotesk 400, 14px / 24px, warm ink #2b2b22. */
+  font-size: 14px;
+  line-height: 24px;
   font-weight: var(--body-font-weight);
   letter-spacing: var(--body-letter-spacing);
   text-rendering: optimizeLegibility;
@@ -362,26 +375,25 @@ body {
   top: 1rem;
 }
 
-/* benji.org selection */
+/* Warm ink selection */
 ::selection {
-  color: #111;
-  background: #d4d4d4;
+  color: #2b2b22;
+  background: #e2dfd2;
 }
 ::-moz-selection {
-  color: #111;
-  background: #d4d4d4;
+  color: #2b2b22;
+  background: #e2dfd2;
 }
 
-/* Running text inherits the body Inter voice (family/weight/spacing/color).
-   No per-element overrides here, so bio paragraphs keep inheriting their
-   parent utilities exactly like the rest of the site :
-   one uniform style everywhere. Serif titles (.font-serif) and code
-   (.font-mono) are untouched since they set their own font-family. */
+/* Running text inherits the body Schibsted Grotesk voice (family/weight/
+   spacing/color). No per-element overrides here, so bio paragraphs keep
+   inheriting their parent utilities exactly like the rest of the site:
+   one uniform style everywhere. Code (.font-mono) is untouched since it
+   sets its own font-family. */
 
-/* Middle-ground weight: map Tailwind's light (300) to normal (400) so all
-   body copy: bio, about, project pages: renders one uniform in-between
-   weight. Unlayered author CSS wins over Tailwind's layered utilities, so no
-   !important needed. Medium/semibold headings are untouched. */
+/* Safety net: map any leftover Tailwind light (300) utility to normal (400) so
+   nothing on the site ever renders thinner than its regular cut. Unlayered
+   author CSS wins over Tailwind's layered utilities, so no !important needed. */
 .font-light {
   font-weight: 400;
 }
@@ -404,12 +416,12 @@ body {
   right: 0;
   height: 1px;
   border-radius: 12px;
-  background: #d9d9d9;
+  background: #dad7ca;
   opacity: 1;
   transition: inherit;
 }
 .basic-link:hover::before {
-  background: #666;
+  background: #6b685c;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -418,6 +430,11 @@ h1, h2, h3, h4, h5, h6 {
 
 p {
   text-wrap: pretty;
+}
+
+/* Emphasis sits on the 600 step of the weight ladder everywhere, not browser-bold 700. */
+strong, b {
+  font-weight: 600;
 }
 
 .border-shadow {
@@ -824,27 +841,22 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Blog post typography: Inter 400 voice, original sizes kept */
+/* Blog post typography: Schibsted Grotesk 400 on warm ink. */
 .blog-content {
   font-family: var(--font-body);
-  font-weight: 360;
-  line-height: 1.84;
-  font-size: 16.5px;
-  letter-spacing: -0.00563rem;
-  color: #111111;
+  font-weight: 400;
+  line-height: 1.75;
+  font-size: var(--fs-lead);
+  letter-spacing: -0.004em;
+  color: #2b2b22;
   overflow-wrap: break-word;
   word-break: break-word;
   max-width: 100%;
 }
 .dark .blog-content {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(245, 242, 234, 0.86);
 }
 
-@media (min-width: 768px) {
-  .blog-content {
-    font-size: 17.5px;
-  }
-}
 .blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4 {
   color: var(--fg);
   letter-spacing: -0.022em;
@@ -852,44 +864,49 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   text-wrap: balance;
 }
 .blog-content h1 {
-  font-size: 1.85rem;
-  font-weight: 560;
+  font-size: var(--fs-title-sm);
+  font-weight: 600;
   margin-top: 2.75rem;
   margin-bottom: 1.25rem;
   line-height: 1.25;
 }
 .blog-content h2 {
-  font-size: 1.5rem;
-  font-weight: 560;
+  font-size: var(--fs-section);
+  font-weight: 600;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
   line-height: 1.3;
 }
 .blog-content h3 {
-  font-size: 1.25rem;
-  font-weight: 560;
+  font-size: var(--fs-sub);
+  font-weight: 600;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
   line-height: 1.35;
 }
 .blog-content h4 {
-  font-size: 1.05rem;
-  font-weight: 560;
+  font-size: var(--fs-lead);
+  font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
   line-height: 1.4;
 }
 
+/* The final block carries no trailing margin: the page wrapper owns the\n   space down to the next rule, so both sides of every hairline match. */
+.blog-content > :last-child {
+  margin-bottom: 0;
+}
+
 .blog-content p {
   margin-bottom: 1.65rem;
-  color: #111111;
+  color: #2b2b22;
 }
 .dark .blog-content p {
-  color: rgba(255, 255, 255, 0.84);
+  color: rgba(245, 242, 234, 0.86);
 }
 .blog-content strong {
   color: var(--fg);
-  font-weight: 560;
+  font-weight: 600;
 }
 .blog-content a {
   text-decoration: underline;
@@ -917,10 +934,10 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 .blog-content li {
   margin-bottom: 0.55rem;
   padding-left: 0.25rem;
-  color: #111111;
+  color: #2b2b22;
 }
 .dark .blog-content li {
-  color: rgba(255, 255, 255, 0.83);
+  color: rgba(245, 242, 234, 0.86);
 }
 .blog-content img,
 .blog-content video,
@@ -934,8 +951,8 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 
 .blog-content pre {
   position: relative;
-  background-color: #f7f8fa;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #f6f5f0;
+  border: 1px solid rgba(43, 43, 34, 0.1);
   padding: 2.75rem 1.35rem 1.35rem 1.35rem;
   border-radius: 12px;
   overflow-x: auto;
@@ -944,17 +961,17 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   margin-top: 1.75rem;
   margin-bottom: 2rem;
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: var(--fs-base);
+  line-height: 1.75;
   letter-spacing: -0.01em;
-  color: #111827;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  color: #2b2b22;
+  box-shadow: 0 1px 3px rgba(43, 43, 34, 0.03);
 }
 .dark .blog-content pre {
   background-color: var(--surface);
   border: 1px solid var(--border-color);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  color: #e4e4e7;
+  color: #e8e4d8;
 }
 
 /* Copy code icon button in top right of code box */
@@ -996,7 +1013,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 }
 
 .dark .code-copy-btn {
-  color: rgba(250, 250, 250, 0.5);
+  color: rgba(245, 242, 234, 0.5);
   background-color: color-mix(in srgb, var(--surface) 78%, transparent);
   border-color: var(--border-color);
 }
@@ -1041,7 +1058,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   top: 0.65rem;
   left: 0.95rem;
   font-family: var(--font-jetbrains-mono), monospace;
-  font-size: 0.72rem;
+  font-size: var(--fs-meta);
   font-weight: 500;
   text-transform: lowercase;
   letter-spacing: 0.04em;
@@ -1055,7 +1072,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 
 .blog-content code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.9em;
+  font-size: var(--fs-base);
   background-color: rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(0, 0, 0, 0.06);
   padding: 0.15rem 0.42rem;
@@ -1075,8 +1092,8 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   word-break: normal;
 }
 .dark .blog-content code {
-  background-color: rgba(250, 250, 250, 0.07);
-  border-color: rgba(250, 250, 250, 0.1);
+  background-color: rgba(245, 242, 234, 0.07);
+  border-color: rgba(245, 242, 234, 0.1);
 }
 .blog-content pre code {
   padding: 0;
@@ -1085,6 +1102,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   border-radius: 0;
   color: inherit;
   overflow-wrap: normal;
+  font-size: inherit;
   font-weight: inherit;
 }
 
@@ -1107,7 +1125,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 .blog-content blockquote p {
   margin: 0;
   color: inherit;
-  font-style: italic;
+  font-style: normal;
 }
 .blog-content blockquote strong {
   font-style: normal;
@@ -1145,7 +1163,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   width: 100%;
   min-width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--fs-base);
   text-align: left;
 }
 
@@ -1176,7 +1194,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 .blog-content th {
   padding: 0.75rem 1rem;
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: var(--fs-meta);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--fg);
@@ -1188,7 +1206,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   padding: 0.85rem 1rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   color: rgba(0, 0, 0, 0.85);
-  font-size: 0.875rem;
+  font-size: var(--fs-base);
   line-height: 1.5;
   min-width: 120px;
 }
@@ -1259,8 +1277,10 @@ html.dark .tldr-box {
 }
 
 .tldr-box .tldr-label {
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--fg);
   margin-bottom: 0;
   display: inline-block;
@@ -1268,14 +1288,14 @@ html.dark .tldr-box {
 
 .tldr-box p {
   margin: 0;
-  color: rgba(0, 0, 0, 0.82);
-  font-size: 0.925rem;
-  line-height: 1.65;
-  font-weight: 350;
+  color: #2b2b22;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  font-weight: 400;
 }
 
 html.dark .tldr-box p {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(245, 242, 234, 0.86);
 }
 
 /* Compact TL;DR on small screens: tighter padding, smaller type */
@@ -1290,11 +1310,7 @@ html.dark .tldr-box p {
     gap: 0.4rem;
     margin-bottom: 0.5rem;
   }
-  .tldr-box .tldr-label {
-    font-size: 0.78rem;
-  }
   .tldr-box p {
-    font-size: 0.85rem;
     line-height: 1.6;
   }
 }
@@ -1306,48 +1322,8 @@ html.dark .tldr-box p {
   }
 }
 
-/* Editorial drop cap on the first paragraph of an article. The float box is
-   sized to exactly two text lines so the glyph fills that block. Sizing from
-   cap height alone (initial-letter: 2) reads as ~1.5 lines, because article
-   prose runs on a loose 1.84 line-height. */
-.blog-content > p:first-of-type::first-letter,
-.blog-content > .tldr-box + p::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 64px;
-  line-height: 56px;
-  margin: 3px 12px 0 0;
-  color: var(--fg);
-}
-
-@media (min-width: 768px) {
-  .blog-content > p:first-of-type::first-letter,
-  .blog-content > .tldr-box + p::first-letter {
-    font-size: 68px;
-    line-height: 60px;
-  }
-}
-
-/* Reset drop-cap for any paragraph inside TL;DR boxes, callouts, or nested containers */
-.blog-content div p::first-letter,
-.blog-content blockquote p::first-letter,
-.blog-content table p::first-letter,
-.blog-content ul p::first-letter,
-.blog-content ol p::first-letter,
-.tldr-box p::first-letter,
-.blog-content .tldr-box p::first-letter {
-  float: none !important;
-  -webkit-initial-letter: normal !important;
-  initial-letter: normal !important;
-  font-family: inherit !important;
-  font-size: inherit !important;
-  line-height: inherit !important;
-  margin: 0 !important;
-  font-weight: inherit !important;
-  color: inherit !important;
-}
+/* No drop cap: every article starts on the same clean sentence case as the rest
+   of the prose, one typeface and one first-line rhythm everywhere. */
 
 /* Clean and professional slide up and down animations for TL;DR card entrance/exit */
 @keyframes slideUp {
@@ -1799,7 +1775,7 @@ html.dark .tldr-box p {
 }
 
 .dot-hint-body {
-  color: rgba(17, 17, 17, 0.45);
+  color: rgba(43, 43, 34, 0.45);
 }
 
 .dot-hint-caret {
@@ -1814,7 +1790,7 @@ html.dark .tldr-box p {
 }
 
 .dark .dot-hint-body {
-  color: rgba(250, 250, 250, 0.45);
+  color: rgba(245, 242, 234, 0.45);
 }
 
 .dark .dot-hint-caret {
@@ -1830,7 +1806,7 @@ html[data-tint] .dot-hint-card {
 }
 
 html[data-tint] .dot-hint-body {
-  color: rgba(17, 17, 17, 0.45) !important;
+  color: rgba(43, 43, 34, 0.45) !important;
 }
 
 html[data-tint] .dot-hint-caret {
@@ -1885,7 +1861,7 @@ html[data-tint] .dot-hint-caret {
   border: 1px solid rgba(0, 0, 0, 0.07);
   background-color: rgba(255, 255, 255, 0.95);
   color: #111111;
-  font-size: 11.5px;
+  font-size: var(--fs-meta);
   font-weight: 500;
   line-height: 1.3;
   letter-spacing: 0.005em;

@@ -139,7 +139,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 data-slug={project.slug}
                 className={[
                   "group block",
-                  index === 0 ? "pb-5" : "py-5",
+                  index === 0 ? "pb-4" : index === projects.length - 1 ? "pt-4 pb-0" : "py-4",
                   index > 0 ? "border-t border-black/10 dark:border-white/10" : "",
                   // Press feedback is transform-only: no background wash on
                   // hover, ever (ADR-0002). Hover is spoken through the
@@ -150,17 +150,19 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 suppressHydrationWarning
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
-                  <div className="flex min-w-0 flex-1 items-baseline gap-x-2 leading-relaxed">
-                    <h2 className="shrink-0 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed group-hover:text-accent [transition:color_80ms_ease-out]">
+                  <div className="flex min-w-0 flex-1 items-baseline gap-x-2">
+                    <h2 className="shrink-0 text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
-                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                    <span className="min-w-0 truncate text-xs md:text-sm font-light text-black/55 dark:text-white/55 group-hover:text-black dark:group-hover:text-white [transition:color_80ms_ease-out]">
+                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                    {/* Truncate only on desktop (lg+). Below that the description
+                        wraps in place of being chopped mid-sentence. */}
+                    <span className="min-w-0 lg:truncate text-sm leading-6 font-normal text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out]">
                       {project.description}
                     </span>
                   </div>
                   {host && (
-                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs text-black/40 dark:text-white/55 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs leading-4 text-black/45 dark:text-white/50 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
                       {host}
                     </span>
                   )}

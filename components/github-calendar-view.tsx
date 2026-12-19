@@ -326,7 +326,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
   return (
     <div className="w-full pt-0">
       {/* Intro Narrative Section */}
-      <div className="space-y-6 text-base md:text-lg font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl mb-7">
+      <div className="space-y-6 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-7">
         <TextWithBlur delay={50}>
           <p>
             Engineering activity across my GitHub accounts. My primary profile is{" "}
@@ -357,12 +357,12 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
       <div className="flex items-center justify-between gap-3 pt-0.5 pb-2.5">
         <p
           aria-live="polite"
-          className={`text-[11px] font-light tabular-nums leading-normal transition-colors duration-500 ${
+          className={`text-xs font-normal tabular-nums leading-5 transition-colors duration-500 ${
             refreshError
               ? "text-amber-600/90 dark:text-amber-400/80"
               : justSynced
               ? "text-accent"
-              : "text-black/40 dark:text-white/40"
+              : "text-black/40 dark:text-white/55"
           }`}
         >
           {syncLabel}
@@ -372,7 +372,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
           onClick={handleRefresh}
           disabled={refreshing}
           aria-label="Refresh GitHub activity"
-          className="group/refresh inline-flex items-center gap-1.5 shrink-0 rounded-full border border-black/10 dark:border-white/15 px-3 sm:px-2.5 min-h-[32px] sm:min-h-0 py-1 text-[11px] font-light text-black/55 dark:text-white/55 cursor-pointer transition-colors duration-200 hover:text-black dark:hover:text-white hover:border-black/25 dark:hover:border-white/30 disabled:cursor-default disabled:opacity-70"
+          className="group/refresh inline-flex items-center gap-1.5 shrink-0 rounded-full border border-black/10 dark:border-white/15 px-3 sm:px-2.5 min-h-[32px] sm:min-h-0 py-1 text-xs font-medium text-black/60 dark:text-white/55 cursor-pointer transition-colors duration-200 hover:text-black dark:hover:text-white hover:border-black/25 dark:hover:border-white/30 disabled:cursor-default disabled:opacity-70"
         >
           <RefreshCw
             size={11}
@@ -388,32 +388,32 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
       {/* Metrics Row */}
       <TextWithBlur delay={100}>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 py-6 border-t border-black/10 dark:border-white/10">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-3 py-6 border-t border-black/10 dark:border-white/10">
           <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] text-black/50 dark:text-white/50 font-light">Total Commits</span>
-            <span className="text-2xl sm:text-3xl tabular-nums font-light text-black dark:text-white">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Total Commits</span>
+            <span className="text-2xl tabular-nums font-medium tracking-[-0.02em] text-black dark:text-white">
               {activeData.total}
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] text-black/50 dark:text-white/50 font-light">Current Streak</span>
-            <span className="text-2xl sm:text-3xl tabular-nums font-light text-black dark:text-white">
-              {data.combined.currentStreak} <span className="text-sm font-normal text-black/40 dark:text-white/40">days</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Current Streak</span>
+            <span className="text-2xl tabular-nums font-medium tracking-[-0.02em] text-black dark:text-white">
+              {data.combined.currentStreak} <span className="text-sm font-normal text-black/40 dark:text-white/55">days</span>
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] text-black/50 dark:text-white/50 font-light">Longest Streak</span>
-            <span className="text-2xl sm:text-3xl tabular-nums font-light text-black dark:text-white">
-              {data.combined.longestStreak} <span className="text-sm font-normal text-black/40 dark:text-white/40">days</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Longest Streak</span>
+            <span className="text-2xl tabular-nums font-medium tracking-[-0.02em] text-black dark:text-white">
+              {data.combined.longestStreak} <span className="text-sm font-normal text-black/40 dark:text-white/55">days</span>
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] text-black/50 dark:text-white/50 font-light">Peak Day</span>
-            <span className="text-2xl sm:text-3xl tabular-nums font-light text-black dark:text-white">
-              {data.combined.maxDayCount} <span className="text-sm font-normal text-black/40 dark:text-white/40">commits</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Peak Day</span>
+            <span className="text-2xl tabular-nums font-medium tracking-[-0.02em] text-black dark:text-white">
+              {data.combined.maxDayCount} <span className="text-sm font-normal text-black/40 dark:text-white/55">commits</span>
             </span>
           </div>
         </div>
@@ -421,7 +421,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
       {/* Account Switcher: Mobile Segmented Bar / Desktop Minimal Inline Tabs */}
       <TextWithBlur delay={150}>
-        <div className="py-4 border-t border-black/10 dark:border-white/10 select-none">
+        <div className="py-6 border-t border-black/10 dark:border-white/10 select-none">
           {/* Mobile Segmented Control */}
           <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-black/[0.03] dark:bg-white/[0.04] sm:hidden">
             <button
@@ -436,7 +436,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               }`}
             >
               <span className="text-xs font-medium">Combined</span>
-              <span className="text-[10px] opacity-60 tabular-nums">({data.combined.total})</span>
+              <span className="text-xs opacity-60 tabular-nums">({data.combined.total})</span>
             </button>
             <button
               onClick={() => {
@@ -450,7 +450,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               }`}
             >
               <span className="text-xs font-medium">@TirupMehta</span>
-              <span className="text-[10px] opacity-60">Main Profile</span>
+              <span className="text-xs opacity-60">Main Profile</span>
             </button>
             <button
               onClick={() => {
@@ -464,7 +464,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               }`}
             >
               <span className="text-xs font-medium">@MehtaDev</span>
-              <span className="text-[10px] opacity-60 tabular-nums">({data.mehtaDevelops.total})</span>
+              <span className="text-xs opacity-60 tabular-nums">({data.mehtaDevelops.total})</span>
             </button>
           </div>
 
@@ -476,7 +476,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                   setActiveTab("combined")
                   setSelectedDay(null)
                 }}
-                className={`px-3.5 py-1.5 text-[13px] font-light rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] ${
+                className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] ${
                   activeTab === "combined"
                     ? "text-black dark:text-white bg-black/[0.05] dark:bg-white/[0.09]"
                     : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -489,21 +489,21 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                   setActiveTab("tirupMehta")
                   setSelectedDay(null)
                 }}
-                className={`px-3.5 py-1.5 text-[13px] font-light rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] inline-flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] inline-flex items-center gap-1.5 ${
                   activeTab === "tirupMehta"
                     ? "text-black dark:text-white bg-black/[0.05] dark:bg-white/[0.09]"
                     : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
                 }`}
               >
                 <span>@TirupMehta</span>
-                <span className="text-[11px] px-1.5 py-0.2 rounded-md bg-black/5 dark:bg-white/10 font-normal">Main</span>
+                <span className="text-xs px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 font-medium">Main</span>
               </button>
               <button
                 onClick={() => {
                   setActiveTab("mehtaDevelops")
                   setSelectedDay(null)
                 }}
-                className={`px-3.5 py-1.5 text-[13px] font-light rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] ${
+                className={`px-3.5 py-1.5 text-sm font-medium rounded-md transition-colors duration-150 cursor-pointer active:scale-[0.97] ${
                   activeTab === "mehtaDevelops"
                     ? "text-black dark:text-white bg-black/[0.05] dark:bg-white/[0.09]"
                     : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -513,7 +513,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               </button>
             </div>
 
-            <div className="text-[13px] text-black/50 dark:text-white/50 tabular-nums font-light shrink-0">
+            <div className="text-sm text-black/50 dark:text-white/50 tabular-nums shrink-0">
               {activeData.label}: <span className="text-black dark:text-white font-normal">{activeData.total} commits</span>
             </div>
           </div>
@@ -524,22 +524,22 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
       <TextWithBlur delay={200}>
         <div className="flex flex-col gap-3.5 pt-6 pb-3 border-t border-black/10 dark:border-white/10">
           {/* Active Hover / Tap Readout */}
-          <div className="min-h-[26px] flex items-center justify-between text-xs sm:text-sm text-black/70 dark:text-white/70 font-light" aria-live="polite">
+          <div className="min-h-[26px] flex items-center justify-between text-sm text-black/70 dark:text-white/70" aria-live="polite">
             {activeInspectedDay ? (
               <div key={activeInspectedDay.date} className="animate-[fadeIn_90ms_ease-out] flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span className="tabular-nums text-black dark:text-white font-normal">
                   {activeInspectedDay.count} {activeInspectedDay.count === 1 ? "contribution" : "contributions"}
                 </span>
-                <span className="text-black/40 dark:text-white/40">on</span>
+                <span className="text-black/40 dark:text-white/55">on</span>
                 <span className="tabular-nums text-black dark:text-white">{formatTooltipDate(activeInspectedDay.date)}</span>
                 {activeInspectedDay.details && (
-                  <span className="text-[11px] sm:text-xs text-black/50 dark:text-white/50">
+                  <span className="text-xs text-black/45 dark:text-white/55">
                     (TirupMehta: {activeInspectedDay.details.tirupMehta}, MehtaDevelops: {activeInspectedDay.details.mehtaDevelops})
                   </span>
                 )}
               </div>
             ) : (
-              <span className="text-black/40 dark:text-white/40 text-xs">
+              <span className="text-black/40 dark:text-white/55 text-xs">
                 {view === "top"
                   ? "Hover or tap days to inspect contribution volume."
                   : "Hover a bar or tap one to inspect contribution volume."}
@@ -551,10 +551,10 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
           <div className="w-full select-none">
             <div className="flex items-end justify-between gap-3 pb-3">
               <div className="min-w-0">
-                <h3 className="text-sm md:text-base font-medium text-black dark:text-white leading-snug">
+                <h3 className="text-base font-semibold tracking-[-0.015em] text-black dark:text-white leading-snug">
                   The shape of your {timeRange === "1y" ? "year" : timeRange === "6m" ? "half-year" : "quarter"}
                 </h3>
-                <p className="text-[11px] sm:text-xs text-black/40 dark:text-white/40 font-light tabular-nums">
+                <p className="text-xs text-black/40 dark:text-white/55 tabular-nums">
                   {rangeSummary}
                 </p>
               </div>
@@ -573,7 +573,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                     key={id}
                     onClick={() => setView(id)}
                     aria-pressed={view === id}
-                    className={`px-2.5 py-1 text-[11px] rounded-c-2 transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 text-xs rounded-c-2 transition-colors cursor-pointer ${
                       view === id
                         ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                         : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -598,7 +598,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                     }`}
                   >
                     {/* Weekday indicators on the left */}
-                    <div className="flex flex-col justify-between pt-5 pb-0.5 text-[9px] text-black/40 dark:text-white/40 font-mono select-none pr-0.5 shrink-0">
+                    <div className="flex flex-col justify-between pt-5 pb-0.5 text-xs leading-none text-black/45 dark:text-white/55 tabular-nums select-none pr-0.5 shrink-0">
                       <span className="opacity-0">Sun</span>
                       <span>Mon</span>
                       <span className="opacity-0">Tue</span>
@@ -611,7 +611,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                     {/* Columns & Month Headers */}
                     <div className="flex-1 flex flex-col">
                       {/* Month Labels positioned proportionally across columns */}
-                      <div className="relative w-full h-5 mb-1.5 text-[11px] text-black/40 dark:text-white/40 font-light">
+                      <div className="relative w-full h-5 mb-1.5 text-xs text-black/45 dark:text-white/55">
                         {monthLabels.map(({ month, colIndex }) => (
                           <span
                             key={`${month}-${colIndex}`}
@@ -668,7 +668,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                 </div>
 
                 {/* Legend & Minimalist Range Switcher */}
-                <div className="flex items-center justify-between gap-2 pt-3 text-xs text-black/50 dark:text-white/50 font-light select-none">
+                <div className="flex items-center justify-between gap-2 pt-3 text-xs text-black/45 dark:text-white/55 select-none">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs">Range:</span>
                     <div className="flex items-center gap-0.5 bg-black/[0.04] dark:bg-white/[0.06] p-0.5 rounded-md">
@@ -679,7 +679,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                             setTimeRange(r)
                             setSelectedDay(null)
                           }}
-                          className={`px-1.5 py-0.5 text-[11px] rounded-c-2 transition-colors uppercase cursor-pointer ${
+                          className={`px-1.5 py-0.5 text-xs rounded-c-2 transition-colors uppercase cursor-pointer ${
                             timeRange === r
                               ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                               : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -692,13 +692,13 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                   </div>
 
                   <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                    <span className="text-[11px] sm:text-xs">Less</span>
+                    <span className="text-xs">Less</span>
                     <div className="w-2.5 h-2.5 rounded-[1px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/10 dark:border-white/10" />
                     <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/25 border border-emerald-500/35" />
                     <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/50 border border-emerald-500/60" />
                     <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/75 border border-emerald-500/80" />
                     <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500 border border-emerald-400" />
-                    <span className="text-[11px] sm:text-xs">More</span>
+                    <span className="text-xs">More</span>
                   </div>
                 </div>
               </>
@@ -718,15 +718,15 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
                   <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-t border-black/10 dark:border-white/10">
                     <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                      <span className="text-[11px] sm:text-xs font-light text-black/50 dark:text-white/50">Less</span>
+                      <span className="text-xs text-black/50 dark:text-white/50">Less</span>
                       <div className="w-2.5 h-2.5 rounded-[1px] bg-[#e3e4e0] dark:bg-white/[0.04] border border-black/10 dark:border-white/10" />
                       <div className="w-2.5 h-2.5 rounded-[1px] bg-[#86e3b8] dark:bg-[#0e4429] border border-black/10 dark:border-white/10" />
                       <div className="w-2.5 h-2.5 rounded-[1px] bg-[#34d399] dark:bg-[#006d32] border border-black/10 dark:border-white/10" />
                       <div className="w-2.5 h-2.5 rounded-[1px] bg-[#10b981] dark:bg-[#26a641] border border-black/10 dark:border-white/10" />
                       <div className="w-2.5 h-2.5 rounded-[1px] bg-[#047857] dark:bg-[#39d353] border border-black/10 dark:border-white/10" />
-                      <span className="text-[11px] sm:text-xs font-light text-black/50 dark:text-white/50">More</span>
+                      <span className="text-xs text-black/50 dark:text-white/50">More</span>
                     </div>
-                    <p className="text-[11px] text-black/35 dark:text-white/35 font-light text-right">
+                    <p className="text-xs leading-5 text-black/40 dark:text-white/45 text-right">
                       <span className="hidden sm:inline">Drag to orbit · Scroll to zoom · Right-drag to pan · Click a bar to fly in</span>
                       <span className="sm:hidden">Drag to orbit · Pinch to zoom · Tap a bar</span>
                     </p>
@@ -734,7 +734,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                 </div>
 
                 {/* Range Switcher */}
-                <div className="flex items-center gap-2 pt-3 text-xs text-black/50 dark:text-white/50 font-light select-none">
+                <div className="flex items-center gap-2 pt-3 text-xs text-black/45 dark:text-white/55 select-none">
                   <div className="flex items-center gap-1.5">
                     <span className="text-xs">Range:</span>
                     <div className="flex items-center gap-0.5 bg-black/[0.04] dark:bg-white/[0.06] p-0.5 rounded-md">
@@ -745,7 +745,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                             setTimeRange(r)
                             setSelectedDay(null)
                           }}
-                          className={`px-1.5 py-0.5 text-[11px] rounded-c-2 transition-colors uppercase cursor-pointer ${
+                          className={`px-1.5 py-0.5 text-xs rounded-c-2 transition-colors uppercase cursor-pointer ${
                             timeRange === r
                               ? "bg-black/[0.08] dark:bg-white/[0.15] text-black dark:text-white font-medium"
                               : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
@@ -764,7 +764,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
       </TextWithBlur>
 
       {/* Dual Account Directory List (Exact 100% match with Work page .list-hover-group) */}
-      <ListSpotlight className="flex flex-col list-hover-group border-t border-black/10 dark:border-white/10 pt-2">
+      <ListSpotlight className="flex flex-col list-hover-group mt-1.5 border-t border-black/10 dark:border-white/10">
         {/* TirupMehta Row (Main Account) */}
         <TextWithBlur delay={250}>
           <a
@@ -774,17 +774,17 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
             className="group block py-5 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6">
                 <span className="font-medium text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out] inline-flex items-center gap-1.5">
                   @TirupMehta
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-black/5 dark:bg-white/10 font-normal text-black/70 dark:text-white/70">Main Profile</span>
+                  <span className="text-xs px-1.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 font-medium text-black/70 dark:text-white/70">Main Profile</span>
                 </span>
-                <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/70 dark:group-hover:text-white/70 [transition:color_80ms_ease-out] text-sm">
+                <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                <span className="text-sm text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out] text-sm">
                   Primary profile: systems security research, cryptographic tools, and technical essays.
                 </span>
               </div>
-              <span className="font-mono tabular-nums text-xs md:text-sm text-black/40 dark:text-white/40 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+              <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
                 {data.tirupMehta.total} commits ↗
               </span>
             </div>
@@ -797,25 +797,24 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
             href="https://github.com/MehtaDevelops"
             target="_blank"
             rel="noopener noreferrer"
-            className="group block py-5 border-t border-black/10 dark:border-white/10 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
+            className="group block pt-5 pb-0 border-t border-black/10 dark:border-white/10 [transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)] active:scale-[0.99]"
           >
             <div className="flex items-baseline justify-between gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm md:text-base leading-relaxed">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6">
                 <span className="font-medium text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
                   @MehtaDevelops
                 </span>
-                <span className="text-black/20 dark:text-white/20 select-none font-extralight">/</span>
-                <span className="text-black/50 dark:text-white/50 font-light group-hover:text-black/70 dark:group-hover:text-white/70 [transition:color_80ms_ease-out] text-sm">
+                <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                <span className="text-sm text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out] text-sm">
                   Development organization: open-source libraries, trace utilities, and client systems.
                 </span>
               </div>
-              <span className="font-mono tabular-nums text-xs md:text-sm text-black/40 dark:text-white/40 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+              <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none shrink-0 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
                 {data.mehtaDevelops.total} commits ↗
               </span>
             </div>
           </a>
         </TextWithBlur>
-        <div className="border-t border-black/10 dark:border-white/10" />
       </ListSpotlight>
     </div>
   )

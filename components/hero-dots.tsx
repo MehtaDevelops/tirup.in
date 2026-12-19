@@ -53,8 +53,8 @@ function DotHint({ hint, visible }: { hint: HintId; visible: boolean }) {
       }`}
     >
       <div className="dot-hint-card relative flex items-center gap-2 whitespace-nowrap rounded-lg border px-2.5 py-1.5 shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)] backdrop-blur-md">
-        <span className="text-[11px] font-medium leading-none">{kicker}</span>
-        <span className="dot-hint-body text-[11px] font-light leading-none">{body}</span>
+        <span className="text-xs font-medium leading-none">{kicker}</span>
+        <span className="dot-hint-body text-xs leading-5">{body}</span>
       </div>
       {/* Caret: rotated square showing only the two outward edges. */}
       <span

@@ -780,24 +780,24 @@ export default function UtmBuilderPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
         {/* Title & Top Metadata */}
         <TextWithBlur delay={50}>
           <div className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div className="flex items-center gap-2 text-xs font-mono tracking-wider text-accent uppercase font-medium">
+              <div className="flex items-center gap-2 text-xs tracking-[0.12em] text-accent uppercase font-medium">
                 <Sparkles size={14} /> Developer Utility & Attribution Studio
               </div>
-              <div className="flex items-center gap-2 text-xs font-mono text-black/50 dark:text-white/50">
+              <div className="flex items-center gap-2 text-xs text-black/50 dark:text-white/50">
                 <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 GA4 Standard Compliant
               </div>
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-serif italic font-medium text-black dark:text-white mb-2">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-2">
               GA4 Campaign URL Builder
             </h1>
-            <p className="text-sm md:text-base font-light text-black/70 dark:text-white/70 max-w-2xl leading-relaxed">
+            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-2xl">
               Generate standardized UTM links for social distribution, email campaigns, and developer launches. Eliminate{" "}
               <span className="font-normal text-black dark:text-white">(direct) / (none)</span> traffic leakage in Google Analytics 4.
             </p>
@@ -857,7 +857,7 @@ export default function UtmBuilderPage() {
             {activeTab === "single" && (
               <button
                 onClick={resetForm}
-                className="text-xs font-mono text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white transition-colors flex items-center gap-1"
+                className="text-xs text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white transition-colors flex items-center gap-1"
                 title="Reset all inputs to defaults"
               >
                 <RotateCcw size={12} /> Reset
@@ -876,12 +876,12 @@ export default function UtmBuilderPage() {
             <TextWithBlur delay={100}>
               <div className="space-y-3 pb-5 border-b border-black/10 dark:border-white/10">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50 font-medium flex items-center gap-1.5">
+                  <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 font-medium flex items-center gap-1.5">
                     <Tag size={13} className="text-accent" /> Channel Presets:
                   </span>
                   
                   {/* Category Filter Chips */}
-                  <div className="flex items-center gap-1 text-xs font-mono">
+                  <div className="flex items-center gap-1 text-xs">
                     {["All", "Social", "Email", "Developer", "Paid Ads"].map((cat) => (
                       <button
                         key={cat}
@@ -926,7 +926,7 @@ export default function UtmBuilderPage() {
                 {/* Domain & Path */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2">
-                    <label htmlFor={baseUrlInputId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 font-medium">
+                    <label htmlFor={baseUrlInputId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-2">
                       Target Website Domain <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -935,13 +935,13 @@ export default function UtmBuilderPage() {
                       placeholder="https://tirup.in or https://yourdomain.com"
                       value={baseUrl}
                       onChange={(e) => setBaseUrl(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor={customPathId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 font-medium">
-                      Path <span className="text-[10px] opacity-60">(optional)</span>
+                    <label htmlFor={customPathId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-2">
+                      Path <span className="normal-case tracking-normal font-normal opacity-70">(optional)</span>
                     </label>
                     <input
                       id={customPathId}
@@ -949,7 +949,7 @@ export default function UtmBuilderPage() {
                       placeholder="/work or /writing/post-slug"
                       value={customPath}
                       onChange={(e) => setCustomPath(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -957,7 +957,7 @@ export default function UtmBuilderPage() {
                 {/* Core Parameters */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
                   <div>
-                    <label htmlFor={utmSourceId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 font-medium">
+                    <label htmlFor={utmSourceId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-2">
                       utm_source <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -966,13 +966,13 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. linkedin, newsletter, twitter"
                       value={source}
                       onChange={(e) => setSource(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Referrer platform or origin</span>
                   </div>
 
                   <div>
-                    <label htmlFor={utmMediumId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 font-medium">
+                    <label htmlFor={utmMediumId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-2">
                       utm_medium <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -981,13 +981,13 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. social, email, referral, cpc"
                       value={medium}
                       onChange={(e) => setMedium(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Marketing channel type</span>
                   </div>
 
                   <div>
-                    <label htmlFor={utmCampaignId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 font-medium">
+                    <label htmlFor={utmCampaignId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-2">
                       utm_campaign <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -996,7 +996,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. community_outreach, launch_v1"
                       value={campaign}
                       onChange={(e) => setCampaign(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     <span className="text-xs text-black/50 dark:text-white/50 mt-1 block">Campaign theme, product or launch</span>
                   </div>
@@ -1005,8 +1005,8 @@ export default function UtmBuilderPage() {
                 {/* Optional Parameters */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-black/5 dark:border-white/5">
                   <div>
-                    <label htmlFor={utmContentId} className="block text-xs font-mono uppercase tracking-wider text-black/60 dark:text-white/60 mb-1.5 font-medium">
-                      utm_content <span className="text-[10px] opacity-60">(A/B test or link position)</span>
+                    <label htmlFor={utmContentId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-1.5">
+                      utm_content <span className="normal-case tracking-normal font-normal opacity-70">(A/B test or link position)</span>
                     </label>
                     <input
                       id={utmContentId}
@@ -1014,13 +1014,13 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. hero_cta, footer_link, variant_b"
                       value={content}
                       onChange={(e) => setContent(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor={utmTermId} className="block text-xs font-mono uppercase tracking-wider text-black/60 dark:text-white/60 mb-1.5 font-medium">
-                      utm_term <span className="text-[10px] opacity-60">(Keyword targeting / audience)</span>
+                    <label htmlFor={utmTermId} className="block text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55 mb-1.5">
+                      utm_term <span className="normal-case tracking-normal font-normal opacity-70">(Keyword targeting / audience)</span>
                     </label>
                     <input
                       id={utmTermId}
@@ -1028,14 +1028,14 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. web_security, react_developers"
                       value={term}
                       onChange={(e) => setTerm(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
 
                 {/* Smart Normalizer Controls */}
-                <div className="pt-3 border-t border-black/5 dark:border-white/5 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-                  <div className="flex items-center gap-4">
+                <div className="pt-3 border-t border-black/5 dark:border-white/5 flex flex-wrap items-center justify-between gap-4 text-xs">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                     <label className="flex items-center gap-1.5 cursor-pointer text-black/70 dark:text-white/70 select-none">
                       <input
                         type="checkbox"
@@ -1046,7 +1046,7 @@ export default function UtmBuilderPage() {
                       <span>Auto-Lowercase Parameters</span>
                     </label>
 
-                    <div className="flex items-center gap-1.5 text-black/70 dark:text-white/70">
+                    <div className="flex flex-wrap items-center gap-1.5 text-black/70 dark:text-white/70">
                       <span>Space Separator:</span>
                       <select
                         value={spaceSeparator}
@@ -1084,7 +1084,7 @@ export default function UtmBuilderPage() {
                 {/* Custom Dynamic Parameters List */}
                 {customParams.length > 0 && (
                   <div className="space-y-2 pt-2 border-t border-black/5 dark:border-white/5">
-                    <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50 block font-medium">
+                    <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 block font-medium">
                       Custom Query Parameters:
                     </span>
                     {customParams.map((p) => (
@@ -1094,14 +1094,14 @@ export default function UtmBuilderPage() {
                           placeholder="Key (e.g. ref, affiliate_id)"
                           value={p.key}
                           onChange={(e) => updateCustomParam(p.id, e.target.value, p.value)}
-                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white font-mono"
+                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
                         />
                         <input
                           type="text"
                           placeholder="Value"
                           value={p.value}
                           onChange={(e) => updateCustomParam(p.id, p.key, e.target.value)}
-                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white font-mono"
+                          className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white"
                         />
                         <button
                           type="button"
@@ -1123,22 +1123,22 @@ export default function UtmBuilderPage() {
               <div className="p-4 rounded-none bg-black/[0.02] dark:bg-white/[0.02] border border-black/10 dark:border-white/10 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50 font-medium">
+                    <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 font-medium">
                       GA4 Default Channel Group:
                     </span>
-                    <span className="px-2.5 py-0.5 font-mono text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
+                    <span className="px-2.5 py-0.5 text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
                       {ga4ChannelPrediction.group}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-black/60 dark:text-white/60">
+                  <div className="flex items-center gap-1.5 text-xs text-black/60 dark:text-white/60">
                     <Info size={13} className="text-accent" />
                     <span>{ga4ChannelPrediction.reason}</span>
                   </div>
                 </div>
 
                 {/* Audit Checklist */}
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-xs font-mono">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-black/5 dark:border-white/5 text-xs">
                   {auditChecks.map((check, idx) => (
                     <span
                       key={idx}
@@ -1164,18 +1164,18 @@ export default function UtmBuilderPage() {
             <TextWithBlur delay={160}>
               <div className="p-6 md:p-8 rounded-none bg-zinc-950 text-white border border-zinc-800 shadow-2xl space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-xs uppercase tracking-wider text-zinc-400 font-mono flex items-center gap-1.5 font-medium">
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 flex items-center gap-1.5">
                     <LinkIcon size={14} className="text-accent" /> Tagged URL Output
                   </span>
 
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setShowInlineQr(!showInlineQr)}
-                      className="text-xs px-3 py-1 rounded-none bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors flex items-center gap-1 font-mono cursor-pointer"
+                      className="text-xs px-3 py-1 rounded-none bg-zinc-800 hover:bg-zinc-700 text-zinc-300 transition-colors flex items-center gap-1 cursor-pointer"
                     >
                       <QrCode size={13} /> {showInlineQr ? "Hide QR" : "Show QR"}
                     </button>
-                    <span className="text-xs font-mono text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-none border border-emerald-800">
+                    <span className="text-xs text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded-none border border-emerald-800">
                       Ready
                     </span>
                   </div>
@@ -1186,7 +1186,7 @@ export default function UtmBuilderPage() {
                   {source && (
                     <button
                       onClick={() => focusInput(utmSourceId)}
-                      className="text-xs font-mono px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_source"
                     >
                       utm_source: <span className="font-semibold text-white">{formatParamValue(source)}</span>
@@ -1195,7 +1195,7 @@ export default function UtmBuilderPage() {
                   {medium && (
                     <button
                       onClick={() => focusInput(utmMediumId)}
-                      className="text-xs font-mono px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_medium"
                     >
                       utm_medium: <span className="font-semibold text-white">{formatParamValue(medium)}</span>
@@ -1204,7 +1204,7 @@ export default function UtmBuilderPage() {
                   {campaign && (
                     <button
                       onClick={() => focusInput(utmCampaignId)}
-                      className="text-xs font-mono px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-emerald-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                       title="Click to edit utm_campaign"
                     >
                       utm_campaign: <span className="font-semibold text-white">{formatParamValue(campaign)}</span>
@@ -1213,7 +1213,7 @@ export default function UtmBuilderPage() {
                   {content && (
                     <button
                       onClick={() => focusInput(utmContentId)}
-                      className="text-xs font-mono px-2.5 py-1 rounded-none bg-zinc-900 text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
+                      className="text-xs px-2.5 py-1 rounded-none bg-zinc-900 text-zinc-300 hover:bg-zinc-800 transition-colors cursor-pointer border border-zinc-800"
                     >
                       utm_content: <span className="font-semibold text-white">{formatParamValue(content)}</span>
                     </button>
@@ -1221,7 +1221,7 @@ export default function UtmBuilderPage() {
                 </div>
 
                 {/* Monospace Code Output */}
-                <div className="p-4 md:p-5 rounded-none bg-black/90 font-mono text-sm md:text-base text-emerald-400 break-all select-all border border-zinc-800 leading-relaxed shadow-inner">
+                <div className="p-4 md:p-5 rounded-none bg-black/90 text-sm md:text-base text-emerald-400 break-all select-all border border-zinc-800 leading-relaxed shadow-inner">
                   {singleFinalUrl}
                 </div>
 
@@ -1231,8 +1231,8 @@ export default function UtmBuilderPage() {
                     <img src={inlineQrDataUrl} alt="Campaign QR Code" className="w-44 h-44 bg-white p-2.5 rounded-none shrink-0" />
                     <div className="space-y-3 text-center sm:text-left flex-1">
                       <div>
-                        <p className="text-sm text-zinc-200 font-mono font-medium">Vector Campaign QR Code</p>
-                        <p className="text-xs text-zinc-400 font-light mt-0.5">Scannable attribution link for print, posters, and keynotes.</p>
+                        <p className="text-sm text-zinc-200 font-medium">Vector Campaign QR Code</p>
+                        <p className="text-xs leading-5 text-zinc-400 mt-0.5">Scannable attribution link for print, posters, and keynotes.</p>
                       </div>
 
                       <div className="flex flex-wrap gap-2 pt-1">
@@ -1270,7 +1270,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("markdown")}
-                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 font-mono cursor-pointer"
+                    className="flex-1 min-w-[140px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedFormat === "markdown" ? <Check size={14} className="text-emerald-400" /> : <FileCode size={14} />}
                     {copiedFormat === "markdown" ? "Copied Markdown!" : "Copy Markdown"}
@@ -1279,7 +1279,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("html")}
-                    className="flex-1 min-w-[130px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 font-mono cursor-pointer"
+                    className="flex-1 min-w-[130px] px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     {copiedFormat === "html" ? <Check size={14} className="text-emerald-400" /> : <Code size={14} />}
                     {copiedFormat === "html" ? "Copied HTML!" : "Copy HTML"}
@@ -1288,7 +1288,7 @@ export default function UtmBuilderPage() {
                   <button
                     type="button"
                     onClick={() => copyFormat("json")}
-                    className="px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 font-mono cursor-pointer"
+                    className="px-4 py-2.5 rounded-none bg-zinc-800 text-zinc-200 hover:text-white font-medium text-sm hover:bg-zinc-700 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     title="Copy payload as structured JSON object"
                   >
                     {copiedFormat === "json" ? <Check size={14} className="text-emerald-400" /> : <FileJson size={14} />}
@@ -1306,7 +1306,7 @@ export default function UtmBuilderPage() {
                 </div>
 
                 <div className="pt-2 text-right">
-                  <span className="text-[11px] font-mono text-zinc-500">
+                  <span className="text-xs text-zinc-500">
                     Protip: Press <kbd className="px-1.5 py-0.5 rounded-none bg-zinc-800 text-zinc-300 border border-zinc-700">⌘ + Enter</kbd> or <kbd className="px-1.5 py-0.5 rounded-none bg-zinc-800 text-zinc-300 border border-zinc-700">Ctrl + Enter</kbd> to copy link instantly.
                   </span>
                 </div>
@@ -1324,7 +1324,7 @@ export default function UtmBuilderPage() {
               <div className="space-y-5 pb-6 border-b border-black/10 dark:border-white/10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor={bulkBaseUrlId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-1.5 flex items-center gap-1 font-medium">
+                    <label htmlFor={bulkBaseUrlId} className="block text-xs uppercase tracking-[0.12em] text-black/70 dark:text-white/70 mb-1.5 flex items-center gap-1 font-medium">
                       <Globe size={13} /> Target Base URL <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -1333,12 +1333,12 @@ export default function UtmBuilderPage() {
                       placeholder="https://tirup.in/work"
                       value={bulkBaseUrl}
                       onChange={(e) => setBulkBaseUrl(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor={bulkCampaignId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-1.5 font-medium">
+                    <label htmlFor={bulkCampaignId} className="block text-xs uppercase tracking-[0.12em] text-black/70 dark:text-white/70 mb-1.5 font-medium">
                       Campaign Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -1347,7 +1347,7 @@ export default function UtmBuilderPage() {
                       placeholder="e.g. summer_launch_2026"
                       value={bulkCampaign}
                       onChange={(e) => setBulkCampaign(e.target.value)}
-                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                   </div>
                 </div>
@@ -1355,10 +1355,10 @@ export default function UtmBuilderPage() {
                 {/* Channel Quick Selectors */}
                 <div className="pt-2 border-t border-black/5 dark:border-white/5 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50 font-medium">
+                    <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 font-medium">
                       Select Channels ({selectedChannels.length}/{BULK_CHANNELS.length}):
                     </span>
-                    <div className="flex items-center gap-2 text-xs font-mono">
+                    <div className="flex items-center gap-2 text-xs">
                       <button onClick={selectAllBulk} className="text-accent hover:underline">Select All</button>
                       <span className="opacity-30">•</span>
                       <button onClick={selectSocialBulk} className="text-accent hover:underline">Only Social</button>
@@ -1392,21 +1392,21 @@ export default function UtmBuilderPage() {
                 <div className="flex flex-wrap gap-2 justify-end pt-3 border-t border-black/5 dark:border-white/5">
                   <button
                     onClick={exportBulkMarkdown}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5 font-mono"
+                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileCode size={13} /> Copy Markdown Table
                   </button>
 
                   <button
                     onClick={exportBulkGoogleSheetsTsv}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5 font-mono"
+                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileSpreadsheet size={13} /> Copy for Sheets / Excel
                   </button>
 
                   <button
                     onClick={exportBulkJson}
-                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5 font-mono"
+                    className="px-3.5 py-2 rounded-none border border-black/10 dark:border-white/10 font-medium text-xs hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1.5"
                   >
                     <FileJson size={13} /> Copy JSON
                   </button>
@@ -1420,7 +1420,7 @@ export default function UtmBuilderPage() {
                 </div>
 
                 {bulkExportMessage && (
-                  <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs font-mono text-center animate-in fade-in">
+                  <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-xs text-center animate-in fade-in">
                     {bulkExportMessage}
                   </div>
                 )}
@@ -1439,15 +1439,15 @@ export default function UtmBuilderPage() {
                     >
                       <div className="space-y-1 flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-medium text-sm text-black dark:text-white font-mono">{b.channel.name}</span>
-                          <span className="text-xs font-mono opacity-50">
+                          <span className="font-medium text-sm text-black dark:text-white">{b.channel.name}</span>
+                          <span className="text-xs opacity-50">
                             ({b.channel.source} / {b.channel.medium})
                           </span>
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70">
+                          <span className="text-xs px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70">
                             {ga4Grouping.group}
                           </span>
                         </div>
-                        <p className="font-mono text-sm text-emerald-600 dark:text-emerald-400 truncate select-all">
+                        <p className="text-sm text-emerald-600 dark:text-emerald-400 truncate select-all">
                           {b.url}
                         </p>
                       </div>
@@ -1466,7 +1466,7 @@ export default function UtmBuilderPage() {
                         </button>
                         <button
                           onClick={() => handleCopyBulkSingle(b.channel.id, b.url)}
-                          className="px-3.5 py-1.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-medium text-black dark:text-white transition-colors flex items-center gap-1.5 font-mono"
+                          className="px-3.5 py-1.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-medium text-black dark:text-white transition-colors flex items-center gap-1.5"
                         >
                           {copiedBulkId === b.channel.id ? <Check size={13} className="text-emerald-500" /> : <Copy size={13} />}
                           {copiedBulkId === b.channel.id ? "Copied" : "Copy"}
@@ -1488,7 +1488,7 @@ export default function UtmBuilderPage() {
             <TextWithBlur delay={100}>
               <div className="pb-6 border-b border-black/10 dark:border-white/10 space-y-4">
                 <div>
-                  <label htmlFor={inspectInputId} className="block text-xs font-mono uppercase tracking-wider text-black/70 dark:text-white/70 mb-2 flex items-center gap-1.5 font-medium">
+                  <label htmlFor={inspectInputId} className="block text-xs uppercase tracking-[0.12em] text-black/70 dark:text-white/70 mb-2 flex items-center gap-1.5 font-medium">
                     <Search size={14} /> Paste Any URL to Inspect, Validate & Sanitize
                   </label>
                   <div className="flex flex-col sm:flex-row gap-2">
@@ -1498,7 +1498,7 @@ export default function UtmBuilderPage() {
                       placeholder="https://example.com/page?utm_source=Linkedin&utm_medium=social&utm_campaign=launch&fbclid=IwAR123&_ga=GA1.2.3"
                       value={inspectUrl}
                       onChange={(e) => handleInspect(e.target.value)}
-                      className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent font-mono"
+                      className="flex-1 text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none focus:border-accent"
                     />
                     {inspectUrl.trim() && (
                       <button
@@ -1518,46 +1518,46 @@ export default function UtmBuilderPage() {
               <TextWithBlur delay={150}>
                 <div className="flex flex-col border-t border-black/10 dark:border-white/10">
                   <div className="py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
-                    <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50 flex items-center gap-1.5 font-medium">
+                    <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50 flex items-center gap-1.5 font-medium">
                       <ShieldCheck size={15} className="text-accent" /> Parameter Diagnostic Breakdown
                     </span>
                     <button
                       onClick={sendInspectedToStudio}
-                      className="text-xs px-3.5 py-1.5 rounded-none border border-black/10 dark:border-white/10 text-black dark:text-white font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1 font-mono"
+                      className="text-xs px-3.5 py-1.5 rounded-none border border-black/10 dark:border-white/10 text-black dark:text-white font-medium hover:bg-black/5 dark:hover:bg-white/5 transition-colors flex items-center gap-1"
                     >
                       Open in Single Studio <ArrowRight size={13} />
                     </button>
                   </div>
 
-                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                     <span className="text-black/50 dark:text-white/50 uppercase text-xs">Target Host & Path</span>
                     <span className="text-black dark:text-white break-all font-medium text-right">{inspectedData.baseUrl}{inspectedData.path}</span>
                   </div>
 
-                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                     <span className="text-black/50 dark:text-white/50 uppercase text-xs">utm_source</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{inspectedData.source || "(none)"}</span>
                   </div>
 
-                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                     <span className="text-black/50 dark:text-white/50 uppercase text-xs">utm_medium</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{inspectedData.medium || "(none)"}</span>
                   </div>
 
-                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                  <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                     <span className="text-black/50 dark:text-white/50 uppercase text-xs">utm_campaign</span>
                     <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{inspectedData.campaign || "(none)"}</span>
                   </div>
 
                   {inspectedData.content && (
-                    <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                    <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                       <span className="text-black/50 dark:text-white/50 uppercase text-xs">utm_content</span>
                       <span className="text-black dark:text-white">{inspectedData.content}</span>
                     </div>
                   )}
 
                   {inspectedData.term && (
-                    <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 font-mono text-sm">
+                    <div className="py-3.5 border-b border-black/10 dark:border-white/10 flex justify-between items-baseline gap-4 text-sm">
                       <span className="text-black/50 dark:text-white/50 uppercase text-xs">utm_term</span>
                       <span className="text-black dark:text-white">{inspectedData.term}</span>
                     </div>
@@ -1566,11 +1566,11 @@ export default function UtmBuilderPage() {
                   {/* Detected Tracking Junk Warning */}
                   {Object.keys(inspectedData.junkParams).length > 0 && (
                     <div className="py-4 border-b border-black/10 dark:border-white/10 space-y-2">
-                      <div className="flex items-center gap-1.5 text-xs font-mono text-amber-600 dark:text-amber-400">
+                      <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400">
                         <AlertCircle size={14} />
                         <span>Detected {Object.keys(inspectedData.junkParams).length} third-party tracking junk parameters:</span>
                       </div>
-                      <div className="flex flex-wrap gap-2 font-mono text-xs">
+                      <div className="flex flex-wrap gap-2 text-xs">
                         {Object.entries(inspectedData.junkParams).map(([k, v]) => (
                           <span key={k} className="px-2 py-1 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">
                             {k}={v}
@@ -1582,17 +1582,17 @@ export default function UtmBuilderPage() {
 
                   {/* Predicted GA4 Channel */}
                   <div className="py-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
-                    <span className="text-xs uppercase font-mono tracking-wider text-black/50 dark:text-white/50">
+                    <span className="text-xs uppercase tracking-[0.12em] text-black/50 dark:text-white/50">
                       Predicted GA4 Default Channel Group
                     </span>
-                    <span className="px-2.5 py-1 font-mono text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
+                    <span className="px-2.5 py-1 text-xs font-medium rounded-none bg-black dark:bg-white text-white dark:text-black">
                       {predictGa4ChannelGroup(inspectedData.source, inspectedData.medium).group}
                     </span>
                   </div>
                 </div>
               </TextWithBlur>
             ) : inspectUrl.trim() ? (
-              <div className="py-4 border-b border-black/10 dark:border-white/10 text-red-500 text-sm font-mono">
+              <div className="py-4 border-b border-black/10 dark:border-white/10 text-red-500 text-sm">
                 Invalid URL format. Please paste a valid URL string starting with http:// or https://
               </div>
             ) : null}
@@ -1607,16 +1607,16 @@ export default function UtmBuilderPage() {
             <TextWithBlur delay={100}>
               <div className="pb-4 border-b border-black/10 dark:border-white/10 flex items-center justify-between">
                 <div>
-                  <h2 className="text-xs uppercase font-mono tracking-wider text-black/70 dark:text-white/70 font-medium">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/50 dark:text-white/55">
                     Your Reusable Attribution Templates
                   </h2>
-                  <p className="text-xs text-black/50 dark:text-white/50 font-light mt-0.5">
+                  <p className="text-xs leading-5 text-black/50 dark:text-white/55 mt-0.5">
                     Save time by pre-configuring source, medium, and campaign patterns for your recurring distributions.
                   </p>
                 </div>
                 <button
                   onClick={() => setShowSaveTemplateModal(true)}
-                  className="px-3.5 py-2 rounded-none bg-black text-white dark:bg-white dark:text-black text-xs font-medium font-mono flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 rounded-none bg-black text-white dark:bg-white dark:text-black text-xs font-medium flex items-center gap-1.5 shadow-sm"
                 >
                   <Plus size={13} /> New Template
                 </button>
@@ -1631,7 +1631,7 @@ export default function UtmBuilderPage() {
                     className="p-5 rounded-none border border-black/10 dark:border-white/10 bg-white/60 dark:bg-zinc-900/60 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <h3 className="font-medium text-sm text-black dark:text-white font-mono">{t.name}</h3>
+                      <h3 className="font-medium text-sm text-black dark:text-white">{t.name}</h3>
                       <button
                         onClick={() => deleteTemplate(t.id)}
                         className="text-black/40 hover:text-red-500 transition-colors p-1"
@@ -1641,7 +1641,7 @@ export default function UtmBuilderPage() {
                       </button>
                     </div>
 
-                    <div className="space-y-1 font-mono text-xs text-black/70 dark:text-white/70">
+                    <div className="space-y-1 text-xs text-black/70 dark:text-white/70">
                       <div>source: <span className="text-accent font-semibold">{t.source}</span></div>
                       <div>medium: <span className="text-accent font-semibold">{t.medium}</span></div>
                       <div>campaign: <span className="text-accent font-semibold">{t.campaign}</span></div>
@@ -1652,7 +1652,7 @@ export default function UtmBuilderPage() {
                         applyPreset(t)
                         setActiveTab("single")
                       }}
-                      className="w-full py-2 rounded-none border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-xs font-mono font-medium transition-colors flex items-center justify-center gap-1"
+                      className="w-full py-2 rounded-none border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 text-xs font-medium transition-colors flex items-center justify-center gap-1"
                     >
                       Load into Studio <ArrowRight size={12} />
                     </button>
@@ -1662,8 +1662,8 @@ export default function UtmBuilderPage() {
             ) : (
               <div className="py-12 text-center border border-dashed border-black/10 dark:border-white/10 space-y-2">
                 <BookmarkPlus size={24} className="mx-auto text-black/30 dark:text-white/30" />
-                <p className="text-sm font-light text-black/60 dark:text-white/60">No custom templates saved yet.</p>
-                <p className="text-xs font-mono text-black/40 dark:text-white/40">
+                <p className="text-sm leading-6 text-black/60 dark:text-white/55">No custom templates saved yet.</p>
+                <p className="text-xs text-black/40 dark:text-white/40">
                   Configure parameters in the Single Studio and click &quot;Save as Template&quot;.
                 </p>
               </div>
@@ -1680,7 +1680,7 @@ export default function UtmBuilderPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <History size={14} className="text-accent" />
-                  <h2 className="text-xs uppercase font-mono tracking-wider text-black/60 dark:text-white/60 font-medium">
+                  <h2 className="text-xs uppercase tracking-[0.12em] text-black/60 dark:text-white/60 font-medium">
                     Recent Generated Campaign Links ({history.length})
                   </h2>
                 </div>
@@ -1692,14 +1692,14 @@ export default function UtmBuilderPage() {
                       placeholder="Search history..."
                       value={historySearch}
                       onChange={(e) => setHistorySearch(e.target.value)}
-                      className="text-xs px-3 py-1.5 pl-7 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none font-mono"
+                      className="text-xs px-3 py-1.5 pl-7 rounded-none border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none"
                     />
                     <Search size={12} className="absolute left-2.5 top-2.5 text-black/40 dark:text-white/40" />
                   </div>
 
                   <button
                     onClick={clearHistory}
-                    className="text-xs font-mono text-red-500 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-red-500 hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Trash2 size={12} /> Clear
                   </button>
@@ -1708,7 +1708,7 @@ export default function UtmBuilderPage() {
 
               <div className="flex flex-col border-t border-black/10 dark:border-white/10">
                 {filteredHistory.map((url, i) => (
-                  <div key={i} className="py-3 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3 text-xs font-mono">
+                  <div key={i} className="py-3 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3 text-xs">
                     <span className="truncate text-black/70 dark:text-white/70 flex-1 select-all">{url}</span>
                     <div className="flex items-center gap-2 shrink-0">
                       <button
@@ -1754,12 +1754,12 @@ export default function UtmBuilderPage() {
       {showSaveTemplateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="relative w-full max-w-md p-6 bg-white dark:bg-zinc-950 rounded-none border border-black/10 dark:border-white/10 shadow-2xl space-y-4">
-            <h3 className="text-sm uppercase font-mono tracking-wider text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
+            <h3 className="text-sm uppercase tracking-[0.12em] text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
               <BookmarkPlus size={15} className="text-accent" /> Save Attribution Template
             </h3>
 
             <div>
-              <label htmlFor={templateNameId} className="block text-xs font-mono uppercase text-black/60 dark:text-white/60 mb-1.5">
+              <label htmlFor={templateNameId} className="block text-xs uppercase text-black/60 dark:text-white/60 mb-1.5">
                 Template Name
               </label>
               <input
@@ -1768,12 +1768,12 @@ export default function UtmBuilderPage() {
                 placeholder="e.g. Weekly Substack Issue, Podcast Sponsor"
                 value={newTemplateName}
                 onChange={(e) => setNewTemplateName(e.target.value)}
-                className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-black dark:text-white font-mono focus:outline-none focus:border-accent"
+                className="w-full text-base px-4 py-2.5 rounded-none border border-black/10 dark:border-white/10 bg-white/80 dark:bg-zinc-900/80 text-black dark:text-white focus:outline-none focus:border-accent"
                 autoFocus
               />
             </div>
 
-            <div className="p-3 bg-black/5 dark:bg-white/5 font-mono text-xs space-y-1">
+            <div className="p-3 bg-black/5 dark:bg-white/5 text-xs space-y-1">
               <div>source: {source}</div>
               <div>medium: {medium}</div>
               <div>campaign: {campaign}</div>
@@ -1783,14 +1783,14 @@ export default function UtmBuilderPage() {
               <button
                 type="button"
                 onClick={() => setShowSaveTemplateModal(false)}
-                className="px-4 py-2 text-xs font-mono border border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5"
+                className="px-4 py-2 text-xs border border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:bg-black/5 dark:hover:bg-white/5"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSaveTemplate}
-                className="px-4 py-2 text-xs font-mono font-medium bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-sm"
+                className="px-4 py-2 text-xs font-medium bg-black text-white dark:bg-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-sm"
               >
                 Save Template
               </button>
@@ -1807,9 +1807,9 @@ export default function UtmBuilderPage() {
         title={qrModalTitle || "Campaign URL QR Code"}
       />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-20">
-        <h2 className="text-xs md:text-sm uppercase tracking-[0.2em] text-black/40 dark:text-white/40 mb-3">About this tool</h2>
-        <p className="text-base font-light text-black/70 dark:text-white/70 leading-relaxed max-w-3xl">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">About this tool</h2>
+        <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
           The UTM Builder creates GA4-ready campaign links, checks them against GA4 channel
           grouping as you type, fixes casing inconsistencies, and exports all twelve channels
           at once. Everything runs client side in your browser. The{" "}
