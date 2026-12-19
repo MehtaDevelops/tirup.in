@@ -264,34 +264,6 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
     return labels
   }, [weeks])
 
-  // Classic flat-matrix color scale: emerald opacities on site border tokens.
-  const getCellColor = (level: number, isSelected: boolean) => {
-    let base = ""
-    switch (level) {
-      case 1:
-        base = "bg-emerald-500/25 border-emerald-500/35"
-        break
-      case 2:
-        base = "bg-emerald-500/50 border-emerald-500/60"
-        break
-      case 3:
-        base = "bg-emerald-500/75 border-emerald-500/80"
-        break
-      case 4:
-        base = "bg-emerald-500 border-emerald-400"
-        break
-      default:
-        base = "bg-black/[0.025] dark:bg-white/[0.025] border-black/10 dark:border-white/10"
-    }
-
-    if (isSelected) {
-      return `${base} ring-2 ring-accent ring-offset-1 ring-offset-white dark:ring-offset-black scale-125 z-10`
-    }
-
-    return base
-  }
-
-
   // Range subtitle for the 3D header: volume + covered span.
   const rangeSummary = useMemo(() => {
     if (filteredDays.length === 0) return ""
@@ -325,33 +297,6 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
   return (
     <div className="w-full pt-0">
-      {/* Intro Narrative Section */}
-      <div className="space-y-6 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-7">
-        <TextWithBlur delay={50}>
-          <p>
-            Engineering activity across my GitHub accounts. My primary profile is{" "}
-            <a
-              href="https://github.com/TirupMehta"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-hover hover:text-accent transition-colors font-normal text-black dark:text-white"
-            >
-              @TirupMehta
-            </a>{" "}
-            for systems research, security experiments, and technical essays. Open-source utilities, developer tooling, and client architectures are published under{" "}
-            <a
-              href="https://github.com/MehtaDevelops"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="link-hover hover:text-accent transition-colors font-normal text-black dark:text-white"
-            >
-              @MehtaDevelops
-            </a>
-            .
-          </p>
-        </TextWithBlur>
-      </div>
-
       {/* Freshness + manual refresh: the page payload is ISR-cached for an
           hour, so this row is where a visitor can ask for live data. */}
       <div className="flex items-center justify-between gap-3 pt-0.5 pb-2.5">
@@ -627,41 +572,27 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
                       {/* Matrix Columns */}
                       <div className="flex gap-[2.5px] sm:gap-[3px] w-full items-stretch">
-                        {weeks.map((week, colIdx) => {
-                          const isFirstCol = colIdx === 0
-                          const isLastCol = colIdx === weeks.length - 1
-                          const originClass = isLastCol
-                            ? "hover:origin-right"
-                            : isFirstCol
-                            ? "hover:origin-left"
-                            : "hover:origin-center"
+                        {weeks.map((week, colIdx) => (
+                          <div key={colIdx} className="flex flex-col gap-[2.5px] sm:gap-[3px] flex-1">
+                            {week.map((day, rowIdx) => {
+                              if (!day.date) {
+                                return <div key={rowIdx} className="w-full aspect-square opacity-0 pointer-events-none" />
+                              }
 
-                          return (
-                            <div key={colIdx} className="flex flex-col gap-[2.5px] sm:gap-[3px] flex-1">
-                              {week.map((day, rowIdx) => {
-                                if (!day.date) {
-                                  return <div key={rowIdx} className="w-full aspect-square opacity-0 pointer-events-none" />
-                                }
-
-                                const isSelected = selectedDay?.date === day.date
-
-                                return (
-                                  <div
-                                    key={day.date}
-                                    onMouseEnter={() => setHoveredDay(day)}
-                                    onMouseLeave={() => setHoveredDay(null)}
-                                    onClick={() => setSelectedDay((prev) => (prev?.date === day.date ? null : day))}
-                                    className={`w-full aspect-square rounded-[2px] border transition-transform duration-100 cursor-pointer ${originClass} ${getCellColor(
-                                      day.level,
-                                      isSelected
-                                    )} hover:scale-[1.35] hover:z-20`}
-                                    title={`${day.count} contributions on ${formatTooltipDate(day.date)}`}
-                                  />
-                                )
-                              })}
-                            </div>
-                          )
-                        })}
+                              return (
+                                <div
+                                  key={day.date}
+                                  data-level={day.level}
+                                  onMouseEnter={() => setHoveredDay(day)}
+                                  onMouseLeave={() => setHoveredDay(null)}
+                                  onClick={() => setSelectedDay((prev) => (prev?.date === day.date ? null : day))}
+                                  className="gh-cell w-full aspect-square rounded-[2px] cursor-pointer"
+                                  title={`${day.count} contributions on ${formatTooltipDate(day.date)}`}
+                                />
+                              )
+                            })}
+                          </div>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -693,11 +624,9 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
 
                   <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                     <span className="text-xs">Less</span>
-                    <div className="w-2.5 h-2.5 rounded-[1px] bg-black/[0.025] dark:bg-white/[0.025] border border-black/10 dark:border-white/10" />
-                    <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/25 border border-emerald-500/35" />
-                    <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/50 border border-emerald-500/60" />
-                    <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500/75 border border-emerald-500/80" />
-                    <div className="w-2.5 h-2.5 rounded-[1px] bg-emerald-500 border border-emerald-400" />
+                    {[0, 1, 2, 3, 4].map((level) => (
+                      <span key={level} className="gh-swatch w-2.5 h-2.5 rounded-[2px]" data-level={level} />
+                    ))}
                     <span className="text-xs">More</span>
                   </div>
                 </div>
@@ -719,11 +648,11 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
                   <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-3.5 border-t border-black/10 dark:border-white/10">
                     <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                       <span className="text-xs text-black/50 dark:text-white/50">Less</span>
-                      <div className="w-2.5 h-2.5 rounded-[1px] bg-[#e3e4e0] dark:bg-white/[0.04] border border-black/10 dark:border-white/10" />
-                      <div className="w-2.5 h-2.5 rounded-[1px] bg-[#86e3b8] dark:bg-[#0e4429] border border-black/10 dark:border-white/10" />
-                      <div className="w-2.5 h-2.5 rounded-[1px] bg-[#34d399] dark:bg-[#006d32] border border-black/10 dark:border-white/10" />
-                      <div className="w-2.5 h-2.5 rounded-[1px] bg-[#10b981] dark:bg-[#26a641] border border-black/10 dark:border-white/10" />
-                      <div className="w-2.5 h-2.5 rounded-[1px] bg-[#047857] dark:bg-[#39d353] border border-black/10 dark:border-white/10" />
+                      <div className="w-2.5 h-2.5 rounded-[2px] bg-[#eff2f5] dark:bg-[#151b23]" />
+                      <div className="w-2.5 h-2.5 rounded-[2px] bg-[#aceebb] dark:bg-[#033a16]" />
+                      <div className="w-2.5 h-2.5 rounded-[2px] bg-[#4ac26b] dark:bg-[#196c2e]" />
+                      <div className="w-2.5 h-2.5 rounded-[2px] bg-[#2da44e] dark:bg-[#2ea043]" />
+                      <div className="w-2.5 h-2.5 rounded-[2px] bg-[#116329] dark:bg-[#56d364]" />
                       <span className="text-xs text-black/50 dark:text-white/50">More</span>
                     </div>
                     <p className="text-xs leading-5 text-black/40 dark:text-white/45 text-right">

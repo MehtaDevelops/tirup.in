@@ -24,10 +24,10 @@ const SLAB = 0.12 // flat height for zero-contribution days
 const TOP_H = 3.0 // tallest bar in world units
 const ROWS = 7
 const RECENT_COLS = 16 // ~3.5 months: the 3D view opens framed here, zoom out for the full range
-// Bar ramp follows the card theme: soft emeralds on the light card,
-// GitHub dark-mode greens on the dark card.
-const LIGHT_BARS = ["", "#86e3b8", "#34d399", "#10b981", "#047857"]
-const DARK_BARS = ["", "#0e4429", "#006d32", "#26a641", "#39d353"]
+// Bar ramp follows the card theme: GitHub's exact contribution greens in
+// light mode and GitHub's dark-mode greens on the dark card.
+const LIGHT_BARS = ["", "#aceebb", "#4ac26b", "#2da44e", "#116329"]
+const DARK_BARS = ["", "#033a16", "#196c2e", "#2ea043", "#56d364"]
 const HOVER_LIFT = 0.1 // lightness added to hovered / selected bars
 
 const easeInOutCubic = (t: number) =>
@@ -522,7 +522,7 @@ export default function GithubActivity3D({
     api.mesh = mesh
     api.scene.add(mesh)
 
-    const slab = new THREE.Color(dark ? "#161b22" : "#e3e4e0")
+    const slab = new THREE.Color(dark ? "#151b23" : "#eff2f5")
     const ramp = dark ? DARK_BARS : LIGHT_BARS
     api.dayByInstance = new Array(count).fill(null)
     api.baseColors = new Array(count)
