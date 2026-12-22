@@ -114,7 +114,7 @@ export default function Header() {
         </div>
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
-      <div className="masthead max-w-4xl mx-auto w-full px-6 md:px-20 pt-6 md:pt-16 pb-0">
+      <div className="masthead max-w-4xl mx-auto w-full px-6 md:px-20 pb-0">
         <div className="flex items-center justify-between gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <ExpressionAvatar size={56} />

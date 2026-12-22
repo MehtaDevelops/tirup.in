@@ -2081,6 +2081,16 @@ html[data-tint] {
     line-height: 1.875rem;
   }
 }
+.masthead {
+  padding-top: clamp(1.5rem, 5vh, 2.25rem);
+}
+
+@media (min-width: 768px) {
+  .masthead {
+    padding-top: clamp(4rem, 10vh, 5.5rem);
+  }
+}
+
 /* The masthead holds still while the page under it cross-fades. The theme
    switch needs one flat root snapshot, so it opts out. */
 html:not([data-magicui-theme-vt]) .masthead {
