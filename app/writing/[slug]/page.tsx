@@ -284,21 +284,21 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <main className="relative min-h-dvh flex flex-col text-[#2b2b22] dark:text-[#f5f2ea]">
-            <div className="section flex-1 px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-10 max-w-4xl mx-auto w-full">
+    <main className={`relative min-h-dvh flex flex-col text-[#2b2b22] dark:text-[#f5f2ea] ${tldrText ? "has-tldr-popup" : ""}`}>
+            <div className="section flex-1 px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
 
         {/* Breadcrumb Header + Theme Switcher on the right */}
         <TextWithBlur>
-          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 select-none">
-            <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 min-w-0 flex-1 flex-wrap">
-              <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors shrink-0">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 select-none">
+            <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
+              <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0">
                 <div className="shrink-0">
                   <ExpressionAvatar size={20} interactive={false} face="laugh" />
                 </div>
                 <span className="whitespace-nowrap">Tirup Mehta</span>
               </Link>
-              <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none shrink-0">›</span>
-              <Link href="/writing" className="hover:text-black dark:hover:text-white transition-colors shrink-0">
+              <span aria-hidden="true" className="text-ink-4 select-none shrink-0">›</span>
+              <Link href="/writing" className="hover:text-ink transition-colors shrink-0">
                 Writing
               </Link>
             </div>
@@ -307,7 +307,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div className="flex items-center h-5 shrink-0">
               <AnimatedThemeToggler
                 variant="circle"
-                className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 border border-black/5 dark:border-white/5 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
+                className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
               />
             </div>
           </div>
@@ -315,21 +315,21 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Title */}
         <TextWithBlur delay={50}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-black dark:text-white mb-4 leading-[1.06] max-w-3xl break-words">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
             {safeTitle}
           </h1>
         </TextWithBlur>
 
         {/* Article Header info */}
         <TextWithBlur delay={50}>
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-black/50 dark:text-white/50 mb-3">
-            <span className="font-medium text-black dark:text-white">{dynamicCategory}</span>
-            <span className="select-none text-black/25 dark:text-white/25">/</span>
-            <span className="tabular-nums text-black/50 dark:text-white/50">{formatDate(post.createdAt)}</span>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-ink-3 mb-1">
+            <span className="font-medium text-ink">{dynamicCategory}</span>
+            <span className="select-none text-ink-4">/</span>
+            <span className="text-ink-3">{formatDate(post.createdAt)}</span>
             {safeReadingTime > 0 && (
               <>
-                <span className="select-none text-black/25 dark:text-white/25">/</span>
-                <span className="tabular-nums text-black/50 dark:text-white/50">{safeReadingTime} min read</span>
+                <span className="select-none text-ink-4">/</span>
+                <span className="text-ink-3">{safeReadingTime} min read</span>
               </>
             )}
           </div>
@@ -337,11 +337,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Separator line */}
         <TextWithBlur delay={80}>
-          <div className="border-b border-black/5 dark:border-white/5 mb-4 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
+          <div className="border-b border-line-1 mb-6 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             {safeTags.length > 0 && (
               <div className="flex min-w-0 flex-wrap gap-2">
                 {safeTags.map((tag) => (
-                  <span key={tag} className="min-w-0 text-xs font-medium text-black/60 dark:text-white/55 break-words">
+                  <span key={tag} className="min-w-0 text-xs font-medium text-ink-3 break-words">
                     #{tag}
                   </span>
                 ))}
@@ -352,7 +352,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={`https://blogs.tirup.in/${encodeURIComponent(slug)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hit-area group text-sm leading-6 text-black/45 dark:text-white/50 hover:text-black dark:hover:text-white transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
+              className="hit-area group text-sm leading-6 text-ink-3 hover:text-ink transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
             >
               <span className="link-hover pb-0.5">View on original site</span> <ArrowUpRight size={13} className="opacity-40 -translate-y-[2.5px]" />
             </a>
@@ -364,7 +364,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <TextWithBlur delay={90}>
             <div className="tldr-box max-w-3xl mb-6 block md:hidden">
               <div className="tldr-header flex items-center gap-2.5 mb-2">
-                <span className="tldr-label">TL;DR Summary</span>
+                <span className="tldr-label">TL;DR</span>
               </div>
               <p>
                 {tldrText}
@@ -383,28 +383,28 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Related Reading: identical markup to blogs.tirup.in (links stay inside /writing) */}
         {relatedPosts.length > 0 && (
           <TextWithBlur delay={140}>
-            <nav aria-label="Related articles" className="max-w-3xl mt-4 mb-0 border-t border-black/5 dark:border-white/5 pt-4">
-              <h2 className="text-2xl font-[560] tracking-[-0.028em] leading-tight text-black dark:text-white mb-4">
+            <nav aria-label="Related articles" className="max-w-3xl mt-8 mb-0 border-t border-line-1 pt-5">
+              <h2 className="text-xl font-[560] tracking-[-0.022em] leading-tight text-ink mb-1">
                 Related Reading
               </h2>
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col divide-y divide-line-2">
                 {relatedPosts.map((related) => (
-                  <li key={related.slug}>
+                  <li key={related.slug} className="py-4 last:pb-0">
                     <Link
                       href={`/writing/${related.slug}`}
-                      className="group block active:scale-[0.99] transition-transform"
+                      className="group block"
                     >
-                      <span className="link-hover text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white transition-colors">
+                      <span className="link-hover text-base font-medium leading-6 tracking-[-0.012em] text-ink transition-colors">
                         {related.title}
                       </span>
-                      <span className="block mt-1 text-xs leading-5 text-black/50 dark:text-white/50">
+                      <span className="block mt-1 text-xs leading-5 text-ink-3">
                         {formatCategory(related.tags)}
-                        <span className="select-none text-black/25 dark:text-white/25"> / </span>
-                        <span className="tabular-nums">{formatDate(related.createdAt)}</span>
+                        <span className="select-none text-ink-4"> / </span>
+                        <span>{formatDate(related.createdAt)}</span>
                         {related.readingTime > 0 && (
                           <>
-                            <span className="select-none text-black/25 dark:text-white/25"> / </span>
-                            <span className="tabular-nums">{related.readingTime} min read</span>
+                            <span className="select-none text-ink-4"> / </span>
+                            <span>{related.readingTime} min read</span>
                           </>
                         )}
                       </span>
@@ -420,9 +420,9 @@ export default async function BlogPostPage({ params }: PageProps) {
       <SiteFooter />
 
       {/* TL;DR Animated Summary Popup: rendered as direct child of main to align on viewport edge on desktop.
-          Suppressed when the body already carries a tldr-box, otherwise desktop
-          readers see the same summary twice (AGENTS.md §1.3). */}
-      {tldrText && !safeContentHtml.includes("tldr-box") && <TldrPopup safeTldrHtml={tldrText} />}
+          Desktop shows this popup; a tldr-box in the body is hidden there by CSS
+          and stays as the phone version. */}
+      {tldrText && <TldrPopup safeTldrHtml={tldrText} />}
     </main>
   )
 }

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --accent: #7c88e8;
+  --accent: #5b64b0;
   /* Channel triplets, not hex: the Tailwind config wraps these with
      rgb(var() / <alpha-value>), so every opacity modifier (bg-black/70,
      text-black/45, border-black/10, ...) can actually generate CSS.
@@ -15,7 +15,8 @@
      Nothing outside these eight steps is used anywhere. */
   --fs-meta: 0.75rem;       /* 12px: eyebrows, tags, dates, indices, labels */
   --fs-base: 0.875rem;      /* 14px: running body, UI, code */
-  --fs-lead: 1rem;          /* 16px: leads, list titles, article prose */
+  --fs-lead: 1rem;
+  --fs-intro: 1.125rem;     /* 18px: opening paragraph */          /* 16px: leads, list titles, article prose */
   --fs-sub: 1.25rem;        /* 20px: article h3 */
   --fs-section: 1.5rem;     /* 24px: section headings, article h2, stats */
   --fs-title-sm: 1.875rem;  /* 30px: page title, phone */
@@ -32,8 +33,6 @@
   --bg: #fdfdfc;
   --fg: #2b2b22;
   --border-color: rgba(0, 0, 0, 0.07);
-  --text-muted: rgba(43, 43, 34, 0.6);
-  --text-secondary: rgba(43, 43, 34, 0.82);
   --text-primary: rgba(43, 43, 34, 0.93);
   --tldr-accent: var(--accent);
   /* One corner radius for the whole surface: shadcn's lg/md/sm all derive
@@ -47,6 +46,15 @@
   --font-body: var(--font-schibsted), "Schibsted Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --body-font-weight: 400;
   --body-letter-spacing: -0.004em;
+  /* Four inks, two lines. Everything that is text or a rule uses these. */
+  --ink-1: var(--fg);
+  --ink-2: color-mix(in srgb, var(--fg) 78%, transparent);
+  --ink-3: color-mix(in srgb, var(--fg) 70%, transparent);
+  --ink-4: color-mix(in srgb, var(--fg) 34%, transparent);
+  --line-1: color-mix(in srgb, var(--fg) 14%, transparent);
+  --line-2: color-mix(in srgb, var(--fg) 8%, transparent);
+  --text-muted: var(--ink-3);
+  --text-secondary: var(--ink-2);
 }
 
 html.dark {
@@ -60,11 +68,17 @@ html.dark {
   --surface-deep: #0c0c0b;
   --surface-hover: #201f1c;
   --border-color: rgba(255, 255, 255, 0.1);
-  --text-muted: rgba(245, 242, 234, 0.44);
-  --text-secondary: rgba(245, 242, 234, 0.66);
   --text-primary: rgba(245, 242, 234, 0.92);
   --accent: #818cf8;
   --tldr-accent: var(--accent);
+  --ink-1: var(--fg);
+  --ink-2: color-mix(in srgb, var(--fg) 72%, transparent);
+  --ink-3: color-mix(in srgb, var(--fg) 58%, transparent);
+  --ink-4: color-mix(in srgb, var(--fg) 28%, transparent);
+  --line-1: color-mix(in srgb, var(--fg) 12%, transparent);
+  --line-2: color-mix(in srgb, var(--fg) 7%, transparent);
+  --text-muted: var(--ink-3);
+  --text-secondary: var(--ink-2);
 }
 
 /* Dark surface warming: remaps cool zinc surfaces to the warm charcoal
@@ -82,36 +96,18 @@ html.dark {
 .dark .dark\:border-zinc-900 { border-color: var(--border-color); }
 
 /* ------------------------------------------------------------------
-   Light-mode text ladder, one step darker. Few fonts on the paper
-   ground read thin/washed; every text-black/N shade gains ~12 points
-   of opacity (capped at the top) so the whole hierarchy keeps its
-   exact order — just noticeably darker. Scope is html:not(.dark),
-   so dark mode and the tint remaps below are untouched.
-------------------------------------------------------------------- */
-html:not(.dark) .text-black\/20 { color: rgba(43, 43, 34, 0.34); }
-html:not(.dark) .text-black\/30 { color: rgba(43, 43, 34, 0.46); }
-html:not(.dark) .text-black\/35 { color: rgba(43, 43, 34, 0.51); }
-html:not(.dark) .text-black\/40 { color: rgba(43, 43, 34, 0.6); }
-html:not(.dark) .text-black\/45 { color: rgba(43, 43, 34, 0.64); }
-html:not(.dark) .text-black\/50 { color: rgba(43, 43, 34, 0.7); }
-html:not(.dark) .text-black\/55 { color: rgba(43, 43, 34, 0.74); }
-html:not(.dark) .text-black\/60 { color: rgba(43, 43, 34, 0.78); }
-html:not(.dark) .text-black\/65 { color: rgba(43, 43, 34, 0.82); }
-html:not(.dark) .text-black\/70 { color: rgba(43, 43, 34, 0.86); }
-html:not(.dark) .text-black\/75 { color: rgba(43, 43, 34, 0.9); }
-html:not(.dark) .text-black\/80 { color: rgba(43, 43, 34, 0.92); }
-/* Hover accents ride the same ladder. */
-html:not(.dark) .group:hover .group-hover\:text-black\/60 { color: rgba(43, 43, 34, 0.78); }
-html:not(.dark) .group:hover .group-hover\:text-black\/70 { color: rgba(43, 43, 34, 0.86); }
-html:not(.dark) .group:hover .group-hover\:text-black\/80 { color: rgba(43, 43, 34, 0.92); }
-
-/* ------------------------------------------------------------------
    Red-dot theme tint: one user color re-themes the whole site, always with
    the light treatment (even from dark mode: picking a tint switches to it,
    Reset restores). JS paints the full palette; the color-mix rules below are
    the pre-hydration fallback only.
 ------------------------------------------------------------------- */
 html[data-tint] {
+  --ink-1: var(--fg);
+  --ink-2: var(--text-secondary);
+  --ink-3: var(--text-muted);
+  --ink-4: color-mix(in srgb, var(--fg) 40%, transparent);
+  --line-1: var(--border-color);
+  --line-2: var(--border-color);
   --accent: var(--user);
   --tldr-accent: var(--user);
   --bg: color-mix(in srgb, var(--user) 45%, #fdfdfc);
@@ -399,30 +395,6 @@ body {
 }
 
 /* benji.org basic-link: hairline underline, darkens on hover */
-.basic-link {
-  position: relative;
-  display: inline;
-  color: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  transition: all 0.2s ease;
-}
-.basic-link::before {
-  pointer-events: none;
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  border-radius: 12px;
-  background: #dad7ca;
-  opacity: 1;
-  transition: inherit;
-}
-.basic-link:hover::before {
-  background: #6b685c;
-}
 
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
@@ -435,20 +407,6 @@ p {
 /* Emphasis sits on the 600 step of the weight ladder everywhere, not browser-bold 700. */
 strong, b {
   font-weight: 600;
-}
-
-.border-shadow {
-  box-shadow:
-    0px 0px 0px 1px rgba(0, 0, 0, 0.06),
-    0px 1px 2px -1px rgba(0, 0, 0, 0.06),
-    0px 2px 4px 0px rgba(0, 0, 0, 0.04);
-}
-
-.dark .border-shadow {
-  box-shadow:
-    0px 0px 0px 1px rgba(255, 255, 255, 0.06),
-    0px 1px 2px -1px rgba(255, 255, 255, 0.06),
-    0px 2px 4px 0px rgba(255, 255, 255, 0.04);
 }
 
 /* Dark mode overrides */
@@ -469,7 +427,6 @@ strong, b {
 
 /* Social buttons dark */
 .dark .border-black\/10 { border-color: var(--border-color) !important; }
-.dark .social-button .text-black\/70 { color: var(--text-secondary) !important; }
 
 /* Section */
 .section {
@@ -480,35 +437,6 @@ strong, b {
 .image-container {
   overflow: hidden;
   position: relative;
-}
-
-.image-parallax {
-  transition: transform var(--transition-medium);
-}
-
-.text-interactive {
-  transition: filter var(--transition-medium);
-}
-
-.image-zoom {
-  transition: transform var(--transition-medium);
-}
-
-.image-zoom:hover {
-  transform: scale(1.05);
-}
-
-.lazy-image {
-  opacity: 0;
-  transition: opacity var(--transition-medium);
-}
-
-.lazy-image.loaded {
-  opacity: 1;
-}
-
-.subtle-shadow {
-  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.05);
 }
 
 @keyframes square-appear {
@@ -549,9 +477,11 @@ strong, b {
   slow animation) never stares at an empty page; the fade-up only runs when
   the theme-init script has marked <html> with .js.
 */
-html.js .reveal-in {
-  animation: revealIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  animation-delay: var(--reveal-delay, 0ms);
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal-in {
+    animation: revealIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
 }
 
 .reveal-in {
@@ -587,6 +517,7 @@ html.js .reveal-in {
 }
 
 .list-hover-group .group-hover\:text-accent,
+.list-hover-group .group-hover\:text-ink-2,
 .list-hover-group .group-hover\:text-black\/60,
 .list-hover-group .group-hover\:text-black\/70,
 .list-hover-group .group-hover\:text-black\/80,
@@ -650,6 +581,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 @media (prefers-reduced-motion: reduce) {
   .list-hover-group > *,
   .list-hover-group .group-hover\:text-accent,
+.list-hover-group .group-hover\:text-ink-2,
   .list-hover-group .group-hover\:text-black\/60,
   .list-hover-group .group-hover\:text-black\/70,
   .list-hover-group .group-hover\:text-black\/80,
@@ -660,39 +592,12 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   }
 }
 
-@media (max-width: 767px) {
-  .reveal-in {
-    animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-in {
-    animation: none;
-  }
-
-}
-
-/* Mobile route transitions: the old page settles away while the destination
-   enters from the opposite side. Desktop keeps the browser's normal navigation. */
-@media (max-width: 767px) {
-  ::view-transition-old(root) {
-    animation: routeOldPage 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    transform-origin: 0 50%;
-  }
-
-  ::view-transition-new(root) {
-    animation: routeNewPage 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    transform-origin: 100% 50%;
-  }
-}
-
 /*
   Desktop: subtle cross-fade + 4px vertical settle.
   Nothing moves laterally: the content just breathes in.
   Duration is short (180ms) so it never feels sluggish.
 */
-@media (min-width: 768px) {
+@media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root) {
     animation: desktopOldPage 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -709,28 +614,6 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 @keyframes desktopNewPage {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes routeOldPage {
-  from {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
-  to {
-    opacity: 0.72;
-    transform: translateX(-3%) scale(0.985);
-  }
-}
-
-@keyframes routeNewPage {
-  from {
-    opacity: 0.72;
-    transform: translateX(3%) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1);
-  }
 }
 
 /* Contextual ArrowUpRight micro-interaction class */
@@ -760,28 +643,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   background-size: 100% 1px;
 }
 
-.card-hover {
-  transition: box-shadow var(--transition-medium), background-color var(--transition-medium);
-}
-
-.card-hover:hover {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.dark .card-hover:hover {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
 /* Social media button animations */
-@keyframes pulse-subtle {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
-}
-
-.social-button:hover {
-  animation: pulse-subtle 1s infinite;
-}
 
 /* Dark mode border for social buttons */
 .dark .border-black\/10.rounded-full {
@@ -790,35 +652,17 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 }
 
 /* Theme toggle button */
-.theme-toggle-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.theme-toggle-btn:hover {
-  background: var(--border-color);
-  color: var(--fg);
-}
-
-.theme-toggle-btn svg {
-  width: 16px;
-  height: 16px;
-}
 
 /* MagicUI View Transition CSS */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: none;
   mix-blend-mode: normal;
+}
+
+/* The theme switch animates a clip-path itself, so it opts out of the route fade. */
+[data-magicui-theme-vt="active"]::view-transition-old(root),
+[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation: none;
 }
 
 [data-magicui-theme-vt="active"]::view-transition-new(root) {
@@ -845,7 +689,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 .blog-content {
   font-family: var(--font-body);
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.7;
   font-size: var(--fs-lead);
   letter-spacing: -0.004em;
   color: #2b2b22;
@@ -1062,21 +906,17 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   font-weight: 500;
   text-transform: lowercase;
   letter-spacing: 0.04em;
-  color: rgba(0, 0, 0, 0.4);
+  color: var(--ink-3);
   user-select: none;
   pointer-events: none;
-}
-.dark .code-lang-label {
-  color: rgba(255, 255, 255, 0.4);
 }
 
 .blog-content code {
   font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: var(--fs-base);
+  font-size: 0.875em;
   background-color: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  padding: 0.15rem 0.42rem;
-  border-radius: 12px;
+  padding: 1px 5px;
+  border-radius: 5px;
   color: var(--fg);
   overflow-wrap: break-word;
   font-weight: 400;
@@ -1093,9 +933,9 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 }
 .dark .blog-content code {
   background-color: rgba(245, 242, 234, 0.07);
-  border-color: rgba(245, 242, 234, 0.1);
 }
-.blog-content pre code {
+.blog-content pre code,
+.dark .blog-content pre code {
   padding: 0;
   background-color: transparent;
   border: none;
@@ -1136,6 +976,94 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 /* Takeaway closing box: slight breathing room under the title */
 .blog-content .findings-title {
   margin-bottom: 0.4rem;
+}
+
+/* Code captions: a header bar joined to the block that follows it. */
+.blog-content .code-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 10px 16px;
+  margin-top: 1.75rem;
+  background-color: #f6f5f0;
+  border: 1px solid rgba(43, 43, 34, 0.1);
+  border-radius: 12px 12px 0 0;
+  font-size: var(--fs-meta);
+  line-height: 20px;
+}
+.dark .blog-content .code-header {
+  background-color: var(--surface);
+  border-color: var(--border-color);
+}
+.blog-content .code-header + pre {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-top: 0;
+}
+.blog-content .code-path {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.blog-content .code-tag {
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.blog-content .code-tag.patch { color: #15724a; }
+.blog-content .code-tag.flaw { color: #b4323c; }
+.dark .blog-content .code-tag.patch { color: #5fd3a0; }
+.dark .blog-content .code-tag.flaw { color: #ff8a92; }
+
+/* Takeaway: the closing counterpart of the TL;DR card. */
+.blog-content .key-findings {
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  border: 1px solid var(--line-1);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  margin-top: 2.5rem;
+}
+.dark .blog-content .key-findings {
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  border-color: var(--line-1);
+}
+.blog-content .key-findings .findings-title {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: 0.65rem;
+}
+.blog-content .key-findings > :last-child,
+.blog-content .key-findings li:last-child {
+  margin-bottom: 0;
+}
+
+/* Reading rhythm: a comfortable measure for text, full width for code and tables. */
+@media (min-width: 768px) {
+  .blog-content {
+    font-size: 1.0625rem;
+  }
+}
+.blog-content > :is(p, ul, ol, h1, h2, h3, h4, blockquote) {
+  max-width: 42rem;
+}
+.blog-content p,
+.blog-content ul,
+.blog-content ol {
+  margin-bottom: 1.4rem;
+}
+.blog-content h2 {
+  font-size: 1.625rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+}
+.blog-content h3 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.625rem;
 }
 
 /* Tables: Responsive, Spaced, Professional Layout */
@@ -1253,20 +1181,20 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   background: rgba(128, 128, 128, 0.45);
 }
 
-/* Mobile TL;DR Card: Sleek Ambient Box with Pulse Glow */
+/* TL;DR card inside the article */
 .tldr-box {
   position: relative;
-  background: color-mix(in srgb, var(--accent) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  border: 1px solid var(--line-1);
   border-radius: 12px;
   padding: 1.25rem 1.35rem;
   margin-top: 1.5rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.5rem;
 }
 
 html.dark .tldr-box {
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  border-color: var(--line-1);
 }
 
 .tldr-box .tldr-header {
@@ -1298,27 +1226,33 @@ html.dark .tldr-box p {
   color: rgba(245, 242, 234, 0.86);
 }
 
-/* Compact TL;DR on small screens: tighter padding, smaller type */
+/* Phone TL;DR: the same quiet card as the desktop popup. */
 @media (max-width: 767px) {
-  .tldr-box {
-    padding: 0.9rem 1rem;
-    margin-top: 1.25rem;
-    margin-bottom: 1.75rem;
+  html body .tldr-box {
+    padding: 0.75rem 1rem 0.875rem;
+    margin-top: 0;
+    margin-bottom: 1.25rem;
     border-radius: 12px;
   }
-  .tldr-box .tldr-header {
-    gap: 0.4rem;
-    margin-bottom: 0.5rem;
+  html body .tldr-box .tldr-header {
+    margin-bottom: 0.25rem;
   }
-  .tldr-box p {
-    line-height: 1.6;
+  html body .tldr-box .tldr-label {
+    color: var(--ink-3);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  html body .tldr-box p {
+    margin: 0;
+    color: var(--ink-2);
+    line-height: 1.375rem;
   }
 }
 
-/* Hide embedded TL;DR cards inside blog HTML on desktop so only the popup displays it */
+/* Desktop: the corner popup carries the summary, so the in-article box steps aside. */
 @media (min-width: 768px) {
-  .blog-content .tldr-box {
-    display: none !important;
+  .has-tldr-popup .blog-content .tldr-box {
+    display: none;
   }
 }
 
@@ -2113,4 +2047,34 @@ html[data-tint] {
 .gh-cell[data-level="4"],
 .gh-swatch[data-level="4"] {
   background-color: var(--gh-cell-4);
+}
+
+/* ------------------------------------------------------------------
+   Shared type roles. Identical in tirup.in and blogs.tirup.in.
+------------------------------------------------------------------- */
+.eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+/* The opening paragraph of a page: the one step above body text. */
+.lede {
+  font-size: 1.0625rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.011em;
+  color: var(--ink-1);
+}
+@media (min-width: 768px) {
+  .lede {
+    font-size: var(--fs-intro);
+    line-height: 1.875rem;
+  }
+}
+/* The masthead holds still while the page under it cross-fades. The theme
+   switch needs one flat root snapshot, so it opts out. */
+html:not([data-magicui-theme-vt]) .masthead {
+  view-transition-name: masthead;
 }

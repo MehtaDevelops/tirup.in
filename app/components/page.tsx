@@ -80,11 +80,11 @@ export default function ComponentsPage() {
       />
       <Header />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
         <h1 className="sr-only">React components with live playgrounds</h1>
 
         {/* Intro: same voice and rhythm as the homepage hero */}
-        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
+        <div className="space-y-4 lede max-w-3xl">
           <TextWithBlur delay={100}>
             <p>
               React components I build and post here. Each one ships as a
@@ -104,8 +104,8 @@ export default function ComponentsPage() {
 
         {/* Index: identical row treatment to the tools page */}
         <TextWithBlur delay={220}>
-          <div className="mt-4 border-t border-black/5 dark:border-white/5 pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+          <div className="mt-4 border-t border-line-2 pt-4">
+            <h2 className="eyebrow mb-4">
               Components
             </h2>
             <div className="flex flex-col">
@@ -113,26 +113,26 @@ export default function ComponentsPage() {
                 <Link
                   key={component.slug}
                   href={component.slug}
-                  className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-black/10 dark:border-white/10`}
+                  className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-line-2`}
                   suppressHydrationWarning
                 >
                   <div className="flex items-baseline gap-4 md:gap-6">
-                    <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0">
+                    <span className="tabular-nums text-xs text-ink-3 select-none w-6 shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                      <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                      <span className="text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
                         {component.title}
                       </span>
-                      <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
-                      <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
+                      <span className="text-ink-4 select-none font-normal">/</span>
+                      <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">
                         {component.description}
                       </span>
                     </div>
                   </div>
                 </Link>
               ))}
-              <div className="border-t border-black/10 dark:border-white/10" />
+              <div className="border-t border-line-2" />
             </div>
           </div>
         </TextWithBlur>
@@ -140,7 +140,7 @@ export default function ComponentsPage() {
         {/* Where new components land: quiet note, list-page style */}
         <TextWithBlur delay={320}>
           <div className="pt-4">
-            <p className="text-sm leading-6 text-black/45 dark:text-white/55">
+            <p className="text-sm leading-6 text-ink-3">
               New components land here as I build them. Everything is MIT
               licensed.
             </p>

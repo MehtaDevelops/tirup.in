@@ -62,12 +62,12 @@ export default function ContactPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      <section className="section px-6 md:px-20 pb-10 max-w-4xl mx-auto w-full">
+      <section className="section px-6 md:px-20 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
         <h1 className="sr-only">Contact Tirup Mehta</h1>
 
         {/* Intro */}
         <TextWithBlur delay={50}>
-          <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
+          <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               Open to well-scoped freelance work, technical collaboration, and conversations
               about frontend architecture, web security, and cryptographic system design.
@@ -86,31 +86,31 @@ export default function ContactPage() {
                   href={ch.href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="group block py-4 border-t border-black/10 dark:border-white/10"
+                  className="group block py-4 border-t border-line-2"
                 >
                   <div className="flex gap-4 md:gap-6">
                     {/* Index */}
-                    <span className="tabular-nums text-xs leading-6 text-black/40 dark:text-white/55 select-none w-6 shrink-0">
+                    <span className="tabular-nums text-xs leading-6 text-ink-3 select-none w-6 shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <div className="min-w-0 flex-1">
                       {/* Title / handle */}
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <span className="text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
+                        <span className="text-base font-medium leading-6 tracking-[-0.012em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
                           {ch.name}
                         </span>
-                        <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none font-normal">
+                        <span aria-hidden="true" className="text-ink-4 select-none font-normal">
                           /
                         </span>
-                        <span className="min-w-0 break-words text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out]">
+                        <span className="min-w-0 break-words text-sm leading-6 text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                           {ch.handle}
                         </span>
                       </div>
 
                       {/* Note */}
                       {ch.note && (
-                        <p className="mt-0.5 max-w-2xl text-sm leading-6 text-black/45 dark:text-white/45 text-pretty">
+                        <p className="mt-0.5 max-w-2xl text-sm leading-6 text-ink-3 text-pretty">
                           {ch.note}
                         </p>
                       )}
@@ -124,11 +124,11 @@ export default function ContactPage() {
 
         {/* Available for */}
         <TextWithBlur delay={150}>
-          <div className="border-t border-black/10 dark:border-white/10 pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+          <div className="border-t border-line-1 mt-6 pt-2">
+            <h2 className="eyebrow mb-4">
               Available for
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 text-sm leading-6 text-black/60 dark:text-white/55">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2 text-sm leading-6 text-ink-2">
               {availableFor.map((item) => (
                 <li key={item}>{item}</li>
               ))}

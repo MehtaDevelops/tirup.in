@@ -662,8 +662,8 @@ export default function GithubActivity3D({
 
   if (failed) {
     return (
-      <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-black/10 dark:border-white/10 px-6 text-center">
-        <p className="max-w-sm text-sm leading-6 text-black/55 dark:text-white/55">
+      <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-line-2 px-6 text-center">
+        <p className="max-w-sm text-sm leading-6 text-ink-3">
           The 3D graph needs WebGL, which this device or browser has disabled. Your activity
           totals above are unaffected.
         </p>
@@ -672,8 +672,8 @@ export default function GithubActivity3D({
   }
   if (weeks.length === 0) {
     return (
-      <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-black/10 dark:border-white/10 px-6 text-center">
-        <p className="text-sm leading-6 text-black/55 dark:text-white/55">No activity data to shape yet.</p>
+      <div className="flex h-[340px] sm:h-[420px] w-full items-center justify-center rounded-lg border border-line-2 px-6 text-center">
+        <p className="text-sm leading-6 text-ink-3">No activity data to shape yet.</p>
       </div>
     )
   }

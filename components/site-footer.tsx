@@ -24,10 +24,10 @@ const FOOTER_LINKS: ReadonlyArray<{ label: string; href: string; external?: bool
 ]
 
 const linkClass =
-  "w-fit text-sm leading-6 text-black/60 transition-colors hover:text-black dark:text-white/55 dark:hover:text-white"
+  "w-fit text-sm leading-6 text-ink-2 transition-colors hover:text-ink"
 
 const metaLinkClass =
-  "transition-colors hover:text-black dark:hover:text-white"
+  "transition-colors hover:text-ink"
 
 export default function SiteFooter({ note }: SiteFooterProps) {
   const currentYear = new Date().getFullYear()
@@ -35,19 +35,19 @@ export default function SiteFooter({ note }: SiteFooterProps) {
   return (
     <footer>
       <div className="mx-auto w-full max-w-4xl px-6 md:px-20">
-        <div className="border-t border-black/10 py-10 dark:border-white/10">
+        <div className="border-t border-line-1 py-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">
-            <p className="text-sm font-semibold leading-6 tracking-[-0.01em] text-black dark:text-white">Tirup Mehta</p>
-            <p className="max-w-sm text-sm leading-6 text-black/60 dark:text-white/55">
+            <p className="text-sm font-semibold leading-6 tracking-[-0.01em] text-ink">Tirup Mehta</p>
+            <p className="max-w-sm text-sm leading-6 text-ink-2">
               Software engineer building secure, fast interfaces.
             </p>
             <CopyEmail
               email="contact@tirup.in"
-              className="inline-block cursor-pointer text-sm leading-6 text-black/60 underline decoration-black/20 underline-offset-4 transition-colors hover:text-black hover:decoration-black/40 dark:text-white/55 dark:decoration-white/20 dark:hover:text-white dark:hover:decoration-white/40"
+              className="inline-block cursor-pointer text-sm leading-6 text-ink-2 underline decoration-ink-4 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink-3"
             />
             {note ? (
-              <div className="pt-2 text-xs leading-5 text-black/40 dark:text-white/45 text-pretty">
+              <div className="pt-2 text-xs leading-5 text-ink-3 text-pretty">
                 {note}
               </div>
             ) : null}
@@ -74,7 +74,7 @@ export default function SiteFooter({ note }: SiteFooterProps) {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-black/5 pt-4 text-xs text-black/40 dark:border-white/5 dark:text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line-2 pt-4 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>© {currentYear} Tirup Mehta</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/privacy" className={metaLinkClass}>Privacy</Link>

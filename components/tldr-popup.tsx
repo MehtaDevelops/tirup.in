@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { X } from "lucide-react"
 
 interface TldrPopupProps {
   safeTldrHtml: string
@@ -51,33 +52,26 @@ export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
     <div
       role="dialog"
       aria-label="TL;DR summary"
-      className={`fixed bottom-6 right-6 z-50 max-w-[340px] w-[calc(100vw-3rem)] hidden md:block ${
+      className={`fixed bottom-6 right-6 z-50 max-w-[320px] w-[calc(100vw-3rem)] hidden md:block ${
         isClosing ? "animate-spring-slide-down" : "animate-spring-slide-up"
       }`}
     >
       <div
-        className="border border-black/10 dark:border-white/[0.12] rounded-xl p-[18px] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.25)] dark:shadow-[0_16px_50px_-20px_rgba(0,0,0,0.8)]"
-        style={{
-          // Token surface: dark uses --surface, light/tint fall back to the
-          // paper bg, so a tinted page gives the popup a matching ground
-          // (raw bg-white/85 stayed plain white on tinted pages).
-          backgroundColor: "color-mix(in srgb, var(--surface, var(--bg)) 96%, transparent)",
-        }}
+        className="border border-line-1 rounded-xl px-4 pt-2.5 pb-3.5 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.18)] dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)]"
+        style={{ backgroundColor: "var(--surface, var(--bg))" }}
       >
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-black/60 dark:text-white/60">
-            TL;DR Summary
-          </span>
+        <div className="flex items-center justify-between gap-2 mb-1">
+          <span className="text-xs font-medium uppercase tracking-[0.08em] text-ink-3">TL;DR</span>
           <button
             onClick={handleDismiss}
             aria-label="Dismiss summary"
-            className="text-xs text-black/40 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors p-1 -mr-1 cursor-pointer leading-none"
+            className="flex h-6 w-6 -mr-1.5 items-center justify-center rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
           >
-            <span aria-hidden="true">✕</span>
+            <X size={14} aria-hidden="true" />
           </button>
         </div>
-        {/* Render as plain text — tldr is never HTML (identical to blogs.tirup.in) */}
-        <p className="text-sm leading-6 text-black/80 dark:text-white/75 whitespace-pre-line">
+        {/* Render as plain text — tldr is never HTML (stored XSS fix) */}
+        <p className="text-sm font-normal leading-[22px] text-ink-2 whitespace-pre-line">
           {safeTldrHtml}
         </p>
       </div>

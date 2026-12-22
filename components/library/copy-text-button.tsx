@@ -23,7 +23,7 @@ export function CopyTextButton({ text, label }: { text: string; label: string })
         setCopied(true)
         window.setTimeout(() => setCopied(false), 1600)
       }}
-      className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
+      className="group hover:text-ink transition-colors inline-flex items-center gap-1 cursor-pointer"
     >
       <span className="link-hover pb-0.5">{copied ? "Copied" : label}</span>
       {copied ? (

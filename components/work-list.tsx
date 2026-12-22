@@ -140,29 +140,27 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 className={[
                   "group block",
                   index === 0 ? "pb-4" : index === projects.length - 1 ? "pt-4 pb-0" : "py-4",
-                  index > 0 ? "border-t border-black/10 dark:border-white/10" : "",
+                  index > 0 ? "border-t border-line-2" : "",
                   // Press feedback is transform-only: no background wash on
                   // hover, ever (ADR-0002). Hover is spoken through the
                   // group-hover text colors inside the row.
-                  "[transition:transform_100ms_cubic-bezier(0.16,1,0.3,1)]",
-                  "active:scale-[0.99]",
                 ].join(" ")}
                 suppressHydrationWarning
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
-                  <div className="flex min-w-0 flex-1 items-baseline gap-x-2">
-                    <h2 className="shrink-0 text-base font-medium leading-6 tracking-[-0.012em] text-black dark:text-white group-hover:text-accent [transition:color_80ms_ease-out]">
+                  <div className="flex min-w-0 flex-1 flex-col gap-y-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
+                    <h2 className="shrink-0 text-base font-medium leading-6 tracking-[-0.012em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
-                    <span className="shrink-0 text-black/20 dark:text-white/20 select-none font-normal">/</span>
+                    <span aria-hidden="true" className="hidden sm:inline shrink-0 text-ink-4 select-none font-normal">/</span>
                     {/* Truncate only on desktop (lg+). Below that the description
                         wraps in place of being chopped mid-sentence. */}
-                    <span className="min-w-0 lg:truncate text-sm leading-6 font-normal text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 [transition:color_80ms_ease-out]">
+                    <span className="min-w-0 lg:truncate text-sm leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                       {project.description}
                     </span>
                   </div>
                   {host && (
-                    <span className="hidden sm:block shrink-0 whitespace-nowrap tabular-nums text-xs leading-4 text-black/45 dark:text-white/50 group-hover:text-black/60 dark:group-hover:text-white/60 [transition:color_80ms_ease-out]">
+                    <span className="hidden sm:block shrink-0 whitespace-nowrap text-xs leading-4 text-ink-3 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                       {host}
                     </span>
                   )}
@@ -184,7 +182,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
           style={{ width: CARD_W, height: CARD_H }}
         >
           <div
-            className="relative h-full w-full overflow-hidden rounded border border-black/20 bg-white dark:border-white/20 dark:bg-neutral-900"
+            className="relative h-full w-full overflow-hidden rounded border border-line-1 bg-white dark:bg-neutral-900"
             style={{
               opacity: active ? 1 : 0,
               transform: active ? "scale(1)" : "scale(0.94)",

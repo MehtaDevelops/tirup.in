@@ -463,7 +463,7 @@ export default function ExpressionAvatar({
     >
       <div
         style={{ width: size, height: size }}
-        className="rounded-full overflow-hidden border border-black/10 dark:border-white/10 bg-[var(--bg)] dark:bg-zinc-900 aspect-square"
+        className="rounded-full overflow-hidden border border-line-2 bg-[var(--bg)] dark:bg-zinc-900 aspect-square"
       >
         <div className={nudged ? "h-full w-full scale-[1.09] translate-y-[2px]" : "h-full w-full"}>
         {/* No key on purpose: the same <img> element swaps src, so the old

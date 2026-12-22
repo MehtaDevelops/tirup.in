@@ -77,20 +77,20 @@ export default function ThemeTintPicker({
       role="dialog"
       aria-label="Site theme colors"
       onKeyDown={onRootKey}
-      className="max-h-[calc(100dvh-16px)] w-[248px] max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-black/10 bg-white p-3 shadow-lg dark:border-white/10 dark:bg-zinc-900"
+      className="max-h-[calc(100dvh-16px)] w-[248px] max-w-[calc(100vw-16px)] overflow-y-auto rounded-xl border border-line-2 bg-white p-3 shadow-lg dark:bg-zinc-900"
     >
       {/* Preview row */}
       <div className="mb-2.5 flex items-center gap-2.5">
         <span
           aria-hidden="true"
-          className="h-9 w-9 shrink-0 rounded-full border border-black/10 dark:border-white/15"
+          className="h-9 w-9 shrink-0 rounded-full border border-line-2"
           style={{ backgroundColor: value }}
         />
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-xs font-medium text-black dark:text-white">
+          <p className="text-xs font-medium text-ink">
             Theme color
           </p>
-          <p className="font-mono text-[11px] uppercase text-black/50 dark:text-white/50">
+          <p className="font-mono text-[11px] uppercase text-ink-3">
             {value}
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function ThemeTintPicker({
               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border shadow-sm outline-none transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/60 ${
                 selected
                   ? "border-black/60 ring-2 ring-black/30 dark:border-white/80 dark:ring-white/30"
-                  : "border-black/10 bg-white dark:border-white/25 dark:bg-white/10"
+                  : "border-line-2 bg-white dark:bg-white/10"
               }`}
             >
               <span
@@ -131,13 +131,13 @@ export default function ThemeTintPicker({
       {/* Appearance: light/dark mode. Removed while a theme color is set
           (the look is frozen then); a hint explains where it went. */}
       {tintActive ? (
-        <p className="mt-2.5 border-t border-black/5 pt-2.5 text-[11px] font-light text-black/40 dark:border-white/10 dark:text-white/40">
+        <p className="mt-2.5 border-t border-line-2 pt-2.5 text-[11px] font-light text-ink-3">
           Light/Dark is paused while a theme color is set. Reset brings it back.
         </p>
       ) : (
-      <div className="mt-2.5 border-t border-black/5 pt-2.5 dark:border-white/10">
+      <div className="mt-2.5 border-t border-line-2 pt-2.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium text-black/50 dark:text-white/50">Appearance</span>
+        <span className="text-[11px] font-medium text-ink-3">Appearance</span>
         <div className="flex items-center gap-0.5 rounded-md bg-black/[0.04] p-0.5 dark:bg-white/[0.06]" role="group" aria-label="Light or dark mode">
           {(
             [
@@ -152,8 +152,8 @@ export default function ThemeTintPicker({
               aria-pressed={isDark === id}
               className={`inline-flex items-center gap-1 rounded-c-2 px-2.5 py-1.5 text-[11px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black/40 dark:focus-visible:ring-white/60 ${
                 isDark === id
-                  ? "bg-black/[0.08] text-black dark:bg-white/[0.15] dark:text-white"
-                  : "text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+                  ? "bg-black/[0.08] text-ink dark:bg-white/[0.15]"
+                  : "text-ink-3 hover:text-ink"
               }`}
             >
               <Icon size={12} />
@@ -166,11 +166,11 @@ export default function ThemeTintPicker({
       )}
 
       {/* Footer */}
-      <div className="mt-3 flex items-center justify-between border-t border-black/5 pt-2.5 dark:border-white/10">
+      <div className="mt-3 flex items-center justify-between border-t border-line-2 pt-2.5">
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium text-black/50 transition-colors hover:bg-black/5 hover:text-black dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white"
+          className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[11px] font-medium text-ink-3 transition-colors hover:bg-black/5 hover:text-ink dark:hover:bg-white/10"
         >
           <RotateCcw size={12} /> Reset
         </button>

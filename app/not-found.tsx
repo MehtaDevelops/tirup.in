@@ -3,10 +3,11 @@ import { ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <main className="min-h-dvh flex flex-col items-center justify-center px-6 text-[#2b2b22] dark:text-[#f5f2ea]">
-      <div className="max-w-xl w-full text-center reveal-in">
+    <main className="min-h-dvh flex flex-col max-w-4xl mx-auto w-full px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 text-[#2b2b22] dark:text-[#f5f2ea]">
+      <Link href="/" className="hit-area w-fit text-sm leading-6 text-ink-3 hover:text-ink transition-colors">Tirup Mehta</Link>
+      <div className="max-w-xl w-full mt-12 md:mt-16 reveal-in">
         {/* Error Code Tag */}
-        <span className="text-xs font-semibold tracking-[0.12em] uppercase text-black/40 dark:text-white/55">
+        <span className="eyebrow">
           Error 404
         </span>
 
@@ -16,7 +17,7 @@ export default function NotFound() {
         </h1>
 
         {/* Minimal Description */}
-        <p className="mt-6 text-sm md:text-base leading-relaxed text-black/60 dark:text-white/55 max-w-md mx-auto">
+        <p className="mt-6 text-sm md:text-base leading-relaxed text-ink-2 max-w-md">
           The link you followed went dark, or this destination is restricted. Let&apos;s establish a secure handshake back home.
         </p>
 
@@ -24,7 +25,7 @@ export default function NotFound() {
         <div className="mt-6 pt-4">
           <Link
             href="/"
-            className="hit-area inline-flex items-center gap-2 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] border border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-black/[0.05] dark:hover:bg-white/[0.05] rounded-full text-black/65 dark:text-white/65 hover:text-black dark:hover:text-white transition-all duration-150 active:scale-[0.97] cursor-pointer"
+            className="hit-area inline-flex items-center gap-2 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] border border-line-2 hover:border-ink-4 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-black/[0.05] dark:hover:bg-white/[0.05] rounded-full text-ink-2 hover:text-ink transition-all duration-150 active:scale-[0.97] cursor-pointer"
           >
             <ArrowLeft size={12} />
             <span>Return to Grid</span>

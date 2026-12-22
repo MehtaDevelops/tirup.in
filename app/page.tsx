@@ -81,7 +81,7 @@ export default function Home() {
       {/* Intro/Hero Section */}
       <section className="section px-6 md:px-20 pb-8 max-w-4xl mx-auto w-full">
         {/* Story Description Paragraphs */}
-        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
+        <div className="space-y-4 lede max-w-3xl">
           <TextWithBlur delay={150}>
             <p>
               I&apos;m a software engineering student in Gujarat who builds small user-facing products, from web interfaces to privacy-focused desktop software. I focus on making them clear to use and dependable underneath.
@@ -103,42 +103,42 @@ export default function Home() {
 
         {/* Connect Links */}
         <TextWithBlur delay={300}>
-          <div className="mt-4 border-t border-black/5 dark:border-white/5 pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+          <div className="mt-8 border-t border-line-1 pt-5">
+            <h2 className="eyebrow mb-4">
               Connect
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-black/60 dark:text-white/55">
-              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
+              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> GitHub
               </a>
-              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> LinkedIn
               </a>
-              <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Peerlist
               </a>
-              <a href="https://happenstance.ai/u/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://happenstance.ai/u/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Happenstance
               </a>
-              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> X (Twitter)
               </a>
-              <a href="https://www.kaggle.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://www.kaggle.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Kaggle
               </a>
-              <a href="https://g.dev/Tirup" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://g.dev/Tirup" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Google Dev
               </a>
-              <a href="https://www.cloudskillsboost.google/public_profiles/5de29c1c-84d0-46a5-a4eb-5fa999499184" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://www.cloudskillsboost.google/public_profiles/5de29c1c-84d0-46a5-a4eb-5fa999499184" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Google Cloud
               </a>
-              <a href="https://medium.com/@TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://medium.com/@TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Medium
               </a>
-              <a href="https://instagram.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://instagram.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Instagram
               </a>
-              <a href="https://youtube.com/@TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1 w-fit">
+              <a href="https://youtube.com/@TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> YouTube
               </a>
             </div>
@@ -152,11 +152,11 @@ export default function Home() {
       {/* Footer (original landing footer, restored) */}
       <footer className="mt-auto">
         <div className="max-w-4xl mx-auto w-full px-6 md:px-20">
-          <div className="py-4 text-center border-t border-black/10 dark:border-white/10">
-            <p className="text-xs text-black/40 dark:text-white/55" suppressHydrationWarning>
+          <div className="py-4 text-center border-t border-line-2">
+            <p className="text-xs text-ink-3" suppressHydrationWarning>
               © {currentYear} Tirup Mehta
               <span aria-hidden="true"> · </span>
-              <Link href="/about" className="transition-colors hover:text-black dark:hover:text-white">About</Link>
+              <Link href="/about" className="transition-colors hover:text-ink">About</Link>
             </p>
           </div>
         </div>

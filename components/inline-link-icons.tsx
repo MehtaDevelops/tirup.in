@@ -93,7 +93,7 @@ interface InlineIconLinkProps {
 }
 
 const linkClass =
-  "group underline decoration-black/25 dark:decoration-white/25 underline-offset-4 hover:decoration-accent hover:text-accent transition-colors"
+  "group underline decoration-ink-4 underline-offset-4 hover:decoration-accent hover:text-accent transition-colors"
 
 /** An inline text link with an icon before it. */
 export function InlineIconLink({ href, icon, children, external }: InlineIconLinkProps) {

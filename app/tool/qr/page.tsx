@@ -807,7 +807,7 @@ export default function QrStudioPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
         {/* Header Title */}
         <TextWithBlur delay={50}>
           <div className="mb-6 md:mb-8">
@@ -815,16 +815,16 @@ export default function QrStudioPage() {
               <div className="flex items-center gap-2 text-xs text-accent font-medium">
                 <Sparkles size={14} /> Developer Utility & Vector Studio
               </div>
-              <div className="flex items-center gap-2 text-xs text-black/50 dark:text-white/50">
+              <div className="flex items-center gap-2 text-xs text-ink-3">
                 <ShieldCheck size={13} className="text-emerald-500" />
                 100% Client-Side Privacy
               </div>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-2">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-2">
               Pro QR Code & Vector Studio
             </h1>
-            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-2xl">
+            <p className="text-base leading-7 tracking-[-0.008em] text-ink max-w-2xl">
               Generate print-ready vector SVGs, Wi-Fi credentials, vCards, custom module shapes, frames, and high-resolution QR codes with zero tracking.
             </p>
           </div>
@@ -838,7 +838,7 @@ export default function QrStudioPage() {
             {/* 1. Clean Text Navigation Bar for Data Types */}
             <TextWithBlur delay={75}>
               <div className="space-y-2">
-                <nav className="flex items-center gap-x-5 gap-y-2.5 flex-wrap border-b border-black/5 dark:border-white/5 pb-2.5">
+                <nav className="flex items-center gap-x-5 gap-y-2.5 flex-wrap border-b border-line-2 pb-2.5">
                   {DATA_TYPES.map(({ type, label }) => {
                     const isSelected = payloadType === type
                     return (
@@ -847,8 +847,8 @@ export default function QrStudioPage() {
                         onClick={() => setPayloadType(type)}
                         className={`text-sm sm:text-base transition-all duration-200 cursor-pointer select-none ${
                           isSelected
-                            ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                            : "text-black/40 dark:text-white/55 hover:text-black dark:hover:text-white"
+                            ? "text-ink font-medium border-b border-black dark:border-white pb-0.5"
+                            : "text-ink-3 hover:text-ink"
                         }`}
                       >
                         {label}
@@ -861,12 +861,12 @@ export default function QrStudioPage() {
 
             {/* 2. Dynamic Payload Configuration Form */}
             <TextWithBlur delay={90}>
-              <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-black/10 dark:border-white/10 space-y-4">
-                <div className="flex items-center justify-between border-b border-black/5 dark:border-white/5 pb-3">
-                  <span className="text-xs text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
+              <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-line-2 space-y-4">
+                <div className="flex items-center justify-between border-b border-line-2 pb-3">
+                  <span className="text-xs text-ink-2 font-medium flex items-center gap-1.5">
                     <Sliders size={13} className="text-accent" /> Data Configuration ({payloadTitle})
                   </span>
-                  <span className="text-xs text-black/40 dark:text-white/40">
+                  <span className="text-xs text-ink-3">
                     {rawPayload.length} characters
                   </span>
                 </div>
@@ -874,7 +874,7 @@ export default function QrStudioPage() {
                 {/* ── MODE: URL ── */}
                 {payloadType === "url" && (
                   <div className="space-y-2">
-                    <label htmlFor={urlInputId} className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <label htmlFor={urlInputId} className="block text-xs text-ink-2 font-medium">
                       Target Website Link <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -883,9 +883,9 @@ export default function QrStudioPage() {
                       placeholder="https://tirup.in or https://yourdomain.com/page"
                       value={url}
                       onChange={(e) => setUrl(e.target.value)}
-                      className="rounded w-full text-base px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="rounded w-full text-base px-4 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                     />
-                    <p className="text-xs leading-5 text-black/50 dark:text-white/50">
+                    <p className="text-xs leading-5 text-ink-3">
                       Mobile cameras will immediately prompt visitors to open this link in their browser.
                     </p>
                   </div>
@@ -894,7 +894,7 @@ export default function QrStudioPage() {
                 {/* ── MODE: PLAIN TEXT ── */}
                 {payloadType === "text" && (
                   <div className="space-y-2">
-                    <label htmlFor={textInputId} className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <label htmlFor={textInputId} className="block text-xs text-ink-2 font-medium">
                       Plain Text or Secret Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -903,7 +903,7 @@ export default function QrStudioPage() {
                       placeholder="Enter raw text, notes, serial numbers, or markdown..."
                       value={plainText}
                       onChange={(e) => setPlainText(e.target.value)}
-                      className="rounded w-full text-base px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                      className="rounded w-full text-base px-4 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                     />
                   </div>
                 )}
@@ -912,7 +912,7 @@ export default function QrStudioPage() {
                 {payloadType === "wifi" && (
                   <div className="space-y-4">
                     <div>
-                      <label htmlFor={wifiSsidId} className="block text-xs text-black/70 dark:text-white/70 mb-1 font-medium">
+                      <label htmlFor={wifiSsidId} className="block text-xs text-ink-2 mb-1 font-medium">
                         Network Name (SSID) <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -921,13 +921,13 @@ export default function QrStudioPage() {
                         placeholder="e.g. Office_5G_HighSpeed"
                         value={wifiSsid}
                         onChange={(e) => setWifiSsid(e.target.value)}
-                        className="rounded w-full text-base px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-base px-4 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label htmlFor={wifiPassId} className="block text-xs text-black/70 dark:text-white/70 mb-1 font-medium">
+                        <label htmlFor={wifiPassId} className="block text-xs text-ink-2 mb-1 font-medium">
                           Password
                         </label>
                         <input
@@ -936,18 +936,18 @@ export default function QrStudioPage() {
                           placeholder="Wi-Fi Password"
                           value={wifiPassword}
                           onChange={(e) => setWifiPassword(e.target.value)}
-                          className="rounded w-full text-base px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-base px-4 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs text-black/70 dark:text-white/70 mb-1 font-medium">
+                        <label className="block text-xs text-ink-2 mb-1 font-medium">
                           Security Protocol
                         </label>
                         <select
                           value={wifiAuth}
                           onChange={(e) => setWifiAuth(e.target.value as "WPA" | "WEP" | "nopass")}
-                          className="rounded w-full text-sm px-4 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none cursor-pointer"
+                          className="rounded w-full text-sm px-4 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none cursor-pointer"
                         >
                           <option value="WPA">WPA / WPA2 / WPA3 (Default)</option>
                           <option value="WEP">WEP</option>
@@ -956,7 +956,7 @@ export default function QrStudioPage() {
                       </div>
                     </div>
 
-                    <label className="flex items-center gap-2 text-xs text-black/70 dark:text-white/70 cursor-pointer select-none">
+                    <label className="flex items-center gap-2 text-xs text-ink-2 cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={wifiHidden}
@@ -973,7 +973,7 @@ export default function QrStudioPage() {
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label htmlFor={vcardFirstId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardFirstId} className="block text-xs text-ink-2 mb-1">
                           First Name
                         </label>
                         <input
@@ -981,11 +981,11 @@ export default function QrStudioPage() {
                           type="text"
                           value={vcardFirst}
                           onChange={(e) => setVcardFirst(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                       <div>
-                        <label htmlFor={vcardLastId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardLastId} className="block text-xs text-ink-2 mb-1">
                           Last Name
                         </label>
                         <input
@@ -993,14 +993,14 @@ export default function QrStudioPage() {
                           type="text"
                           value={vcardLast}
                           onChange={(e) => setVcardLast(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label htmlFor={vcardOrgId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardOrgId} className="block text-xs text-ink-2 mb-1">
                           Organization / Bio
                         </label>
                         <input
@@ -1008,11 +1008,11 @@ export default function QrStudioPage() {
                           type="text"
                           value={vcardOrg}
                           onChange={(e) => setVcardOrg(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                       <div>
-                        <label htmlFor={vcardPhoneId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardPhoneId} className="block text-xs text-ink-2 mb-1">
                           Phone Number
                         </label>
                         <input
@@ -1020,14 +1020,14 @@ export default function QrStudioPage() {
                           type="tel"
                           value={vcardPhone}
                           onChange={(e) => setVcardPhone(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label htmlFor={vcardEmailId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardEmailId} className="block text-xs text-ink-2 mb-1">
                           Email Address
                         </label>
                         <input
@@ -1035,11 +1035,11 @@ export default function QrStudioPage() {
                           type="email"
                           value={vcardEmail}
                           onChange={(e) => setVcardEmail(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                       <div>
-                        <label htmlFor={vcardSiteId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={vcardSiteId} className="block text-xs text-ink-2 mb-1">
                           Website URL
                         </label>
                         <input
@@ -1047,7 +1047,7 @@ export default function QrStudioPage() {
                           type="url"
                           value={vcardUrl}
                           onChange={(e) => setVcardUrl(e.target.value)}
-                          className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                          className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         />
                       </div>
                     </div>
@@ -1058,7 +1058,7 @@ export default function QrStudioPage() {
                 {payloadType === "email" && (
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor={emailToId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={emailToId} className="block text-xs text-ink-2 mb-1">
                         Recipient Email <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1067,11 +1067,11 @@ export default function QrStudioPage() {
                         placeholder="recipient@example.com"
                         value={emailTo}
                         onChange={(e) => setEmailTo(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                     <div>
-                      <label htmlFor={emailSubId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={emailSubId} className="block text-xs text-ink-2 mb-1">
                         Subject Line
                       </label>
                       <input
@@ -1079,11 +1079,11 @@ export default function QrStudioPage() {
                         type="text"
                         value={emailSubject}
                         onChange={(e) => setEmailSubject(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                     <div>
-                      <label htmlFor={emailBodyId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={emailBodyId} className="block text-xs text-ink-2 mb-1">
                         Email Body
                       </label>
                       <textarea
@@ -1091,7 +1091,7 @@ export default function QrStudioPage() {
                         rows={6}
                         value={emailBody}
                         onChange={(e) => setEmailBody(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                         placeholder="Write your email body or draft message..."
                       />
                     </div>
@@ -1102,7 +1102,7 @@ export default function QrStudioPage() {
                 {payloadType === "sms" && (
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor={smsPhoneId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={smsPhoneId} className="block text-xs text-ink-2 mb-1">
                         Recipient Phone Number <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1111,11 +1111,11 @@ export default function QrStudioPage() {
                         placeholder="+1 555 019 2834"
                         value={smsPhone}
                         onChange={(e) => setSmsPhone(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                     <div>
-                      <label htmlFor={smsMsgId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={smsMsgId} className="block text-xs text-ink-2 mb-1">
                         Pre-filled SMS Text
                       </label>
                       <textarea
@@ -1123,7 +1123,7 @@ export default function QrStudioPage() {
                         rows={4}
                         value={smsMessage}
                         onChange={(e) => setSmsMessage(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                   </div>
@@ -1133,7 +1133,7 @@ export default function QrStudioPage() {
                 {payloadType === "whatsapp" && (
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor={waPhoneId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={waPhoneId} className="block text-xs text-ink-2 mb-1">
                         WhatsApp Number (with country code) <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1142,11 +1142,11 @@ export default function QrStudioPage() {
                         placeholder="e.g. 15551234567"
                         value={waPhone}
                         onChange={(e) => setWaPhone(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                     <div>
-                      <label htmlFor={waMsgId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={waMsgId} className="block text-xs text-ink-2 mb-1">
                         Pre-filled Greeting Message
                       </label>
                       <textarea
@@ -1154,7 +1154,7 @@ export default function QrStudioPage() {
                         rows={4}
                         value={waMessage}
                         onChange={(e) => setWaMessage(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none focus:border-accent"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none focus:border-accent"
                       />
                     </div>
                   </div>
@@ -1164,7 +1164,7 @@ export default function QrStudioPage() {
                 {payloadType === "calendar" && (
                   <div className="space-y-3">
                     <div>
-                      <label htmlFor={calTitleId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={calTitleId} className="block text-xs text-ink-2 mb-1">
                         Event Title <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1172,11 +1172,11 @@ export default function QrStudioPage() {
                         type="text"
                         value={calTitle}
                         onChange={(e) => setCalTitle(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink"
                       />
                     </div>
                     <div>
-                      <label htmlFor={calLocId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={calLocId} className="block text-xs text-ink-2 mb-1">
                         Location
                       </label>
                       <input
@@ -1184,12 +1184,12 @@ export default function QrStudioPage() {
                         type="text"
                         value={calLocation}
                         onChange={(e) => setCalLocation(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white"
+                        className="rounded w-full text-sm px-3.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label htmlFor={calStartId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={calStartId} className="block text-xs text-ink-2 mb-1">
                           Start Time
                         </label>
                         <input
@@ -1197,11 +1197,11 @@ export default function QrStudioPage() {
                           type="datetime-local"
                           value={calStart}
                           onChange={(e) => setCalStart(e.target.value)}
-                          className="rounded w-full text-xs px-2.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white"
+                          className="rounded w-full text-xs px-2.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink"
                         />
                       </div>
                       <div>
-                        <label htmlFor={calEndId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                        <label htmlFor={calEndId} className="block text-xs text-ink-2 mb-1">
                           End Time
                         </label>
                         <input
@@ -1209,7 +1209,7 @@ export default function QrStudioPage() {
                           type="datetime-local"
                           value={calEnd}
                           onChange={(e) => setCalEnd(e.target.value)}
-                          className="rounded w-full text-xs px-2.5 py-2.5 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white"
+                          className="rounded w-full text-xs px-2.5 py-2.5 border border-line-2 bg-white dark:bg-zinc-950 text-ink"
                         />
                       </div>
                     </div>
@@ -1220,16 +1220,16 @@ export default function QrStudioPage() {
 
             {/* 3. Visual Shapes, Logo, Frame & Color Studio */}
             <TextWithBlur delay={110}>
-              <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-black/10 dark:border-white/10 space-y-6">
-                <div className="border-b border-black/5 dark:border-white/5 pb-3">
-                  <span className="text-xs text-black/70 dark:text-white/70 font-medium flex items-center gap-1.5">
+              <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-line-2 space-y-6">
+                <div className="border-b border-line-2 pb-3">
+                  <span className="text-xs text-ink-2 font-medium flex items-center gap-1.5">
                     <Palette size={13} className="text-accent" /> Vector Shapes & Styling
                   </span>
                 </div>
 
                 {/* Module Pattern - Distinct, Spacious Row */}
                 <div className="space-y-2">
-                  <span className="text-xs text-black/60 dark:text-white/60 block font-medium">
+                  <span className="text-xs text-ink-2 block font-medium">
                     Module Pattern:
                   </span>
                   <div className="flex items-center gap-6 text-sm text-zinc-500 dark:text-zinc-400 flex-wrap">
@@ -1244,8 +1244,8 @@ export default function QrStudioPage() {
                         onClick={() => setModuleShape(m.id)}
                         className={`cursor-pointer transition-colors ${
                           moduleShape === m.id
-                            ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                            : "hover:text-black dark:hover:text-white"
+                            ? "text-ink font-medium border-b border-black dark:border-white pb-0.5"
+                            : "hover:text-ink"
                         }`}
                       >
                         {m.label}
@@ -1255,8 +1255,8 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Corner Finder Eyes - Distinct, Spacious Row */}
-                <div className="space-y-2 pt-3 border-t border-black/5 dark:border-white/5">
-                  <span className="text-xs text-black/60 dark:text-white/60 block font-medium">
+                <div className="space-y-2 pt-3 border-t border-line-2">
+                  <span className="text-xs text-ink-2 block font-medium">
                     Corner Finder Eyes:
                   </span>
                   <div className="flex items-center gap-6 text-sm text-zinc-500 dark:text-zinc-400 flex-wrap">
@@ -1271,8 +1271,8 @@ export default function QrStudioPage() {
                         onClick={() => setEyeShape(e.id)}
                         className={`cursor-pointer transition-colors ${
                           eyeShape === e.id
-                            ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                            : "hover:text-black dark:hover:text-white"
+                            ? "text-ink font-medium border-b border-black dark:border-white pb-0.5"
+                            : "hover:text-ink"
                         }`}
                       >
                         {e.label}
@@ -1282,8 +1282,8 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Curated Color Palettes */}
-                <div className="space-y-2.5 pt-3 border-t border-black/5 dark:border-white/5">
-                  <span className="text-xs text-black/60 dark:text-white/60 block font-medium">
+                <div className="space-y-2.5 pt-3 border-t border-line-2">
+                  <span className="text-xs text-ink-2 block font-medium">
                     Color Schemes:
                   </span>
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -1296,11 +1296,11 @@ export default function QrStudioPage() {
                           onClick={() => applyColorPreset(p)}
                           className={`rounded px-3 py-1.5 border text-xs flex items-center gap-2 transition-all cursor-pointer ${
                             isSelected
-                              ? "border-black dark:border-white bg-black/5 dark:bg-white/10 font-medium text-black dark:text-white"
-                              : "border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30 text-zinc-600 dark:text-zinc-400"
+                              ? "border-black dark:border-white bg-black/5 dark:bg-white/10 font-medium text-ink"
+                              : "border-line-2 hover:border-ink-4 text-zinc-600 dark:text-zinc-400"
                           }`}
                         >
-                          <span className="w-2.5 h-2.5 rounded-full border border-black/20" style={{ backgroundColor: p.fg }} />
+                          <span className="w-2.5 h-2.5 rounded-full border border-line-1" style={{ backgroundColor: p.fg }} />
                           <span>{p.name}</span>
                         </button>
                       )
@@ -1309,11 +1309,11 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Clean 2-Row Color & ECC Form */}
-                <div className="pt-3 border-t border-black/5 dark:border-white/5 space-y-4">
+                <div className="pt-3 border-t border-line-2 space-y-4">
                   {/* Row 1: Foreground & Background Pickers */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded p-3.5 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-zinc-950/50 space-y-2">
-                      <label className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <div className="rounded p-3.5 border border-line-2 bg-white/50 dark:bg-zinc-950/50 space-y-2">
+                      <label className="block text-xs text-ink-2 font-medium">
                         Foreground Color
                       </label>
                       <div className="flex items-center gap-2.5">
@@ -1321,21 +1321,21 @@ export default function QrStudioPage() {
                           type="color"
                           value={fgColor === "transparent" ? "#000000" : fgColor}
                           onChange={(e) => handleFgColorChange(e.target.value)}
-                          className="rounded w-8 h-8 border border-black/20 dark:border-white/20 cursor-pointer p-0 bg-transparent shrink-0"
+                          className="rounded w-8 h-8 border border-line-1 cursor-pointer p-0 bg-transparent shrink-0"
                           title="Pick color"
                         />
                         <input
                           type="text"
                           value={fgColor}
                           onChange={(e) => handleFgColorChange(e.target.value)}
-                          className="rounded w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none"
+                          className="rounded w-full text-xs px-3 py-2 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none"
                           placeholder="#000000"
                         />
                       </div>
                     </div>
 
-                    <div className="rounded p-3.5 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-zinc-950/50 space-y-2">
-                      <label className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <div className="rounded p-3.5 border border-line-2 bg-white/50 dark:bg-zinc-950/50 space-y-2">
+                      <label className="block text-xs text-ink-2 font-medium">
                         Background Color
                       </label>
                       <div className="flex items-center gap-2.5">
@@ -1343,14 +1343,14 @@ export default function QrStudioPage() {
                           type="color"
                           value={bgColor === "transparent" ? "#FFFFFF" : bgColor}
                           onChange={(e) => handleBgColorChange(e.target.value)}
-                          className="rounded w-8 h-8 border border-black/20 dark:border-white/20 cursor-pointer p-0 bg-transparent shrink-0"
+                          className="rounded w-8 h-8 border border-line-1 cursor-pointer p-0 bg-transparent shrink-0"
                           title="Pick color"
                         />
                         <input
                           type="text"
                           value={bgColor}
                           onChange={(e) => handleBgColorChange(e.target.value)}
-                          className="rounded w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none"
+                          className="rounded w-full text-xs px-3 py-2 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none"
                           placeholder="#FFFFFF or transparent"
                         />
                       </div>
@@ -1359,14 +1359,14 @@ export default function QrStudioPage() {
 
                   {/* Row 2: Error Correction & Margin */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="rounded p-3.5 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-zinc-950/50 space-y-2">
-                      <label className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <div className="rounded p-3.5 border border-line-2 bg-white/50 dark:bg-zinc-950/50 space-y-2">
+                      <label className="block text-xs text-ink-2 font-medium">
                         Error Correction (ECC)
                       </label>
                       <select
                         value={eccLevel}
                         onChange={(e) => setEccLevel(e.target.value as ErrorCorrectionLevel)}
-                        className="rounded w-full text-xs px-3 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white focus:outline-none cursor-pointer"
+                        className="rounded w-full text-xs px-3 py-2 border border-line-2 bg-white dark:bg-zinc-950 text-ink focus:outline-none cursor-pointer"
                       >
                         <option value="H">H (30% Redundancy - Best for Logos)</option>
                         <option value="Q">Q (25% High Reliability)</option>
@@ -1375,8 +1375,8 @@ export default function QrStudioPage() {
                       </select>
                     </div>
 
-                    <div className="rounded p-3.5 border border-black/10 dark:border-white/10 bg-white/50 dark:bg-zinc-950/50 space-y-2">
-                      <label className="block text-xs text-black/70 dark:text-white/70 font-medium">
+                    <div className="rounded p-3.5 border border-line-2 bg-white/50 dark:bg-zinc-950/50 space-y-2">
+                      <label className="block text-xs text-ink-2 font-medium">
                         Quiet Zone Margin
                       </label>
                       <div className="flex items-center gap-4 text-xs text-zinc-500 dark:text-zinc-400 pt-1">
@@ -1392,8 +1392,8 @@ export default function QrStudioPage() {
                             onClick={() => setMarginBlocks(m.val)}
                             className={`cursor-pointer transition-colors ${
                               marginBlocks === m.val
-                                ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                                : "hover:text-black dark:hover:text-white"
+                                ? "text-ink font-medium border-b border-black dark:border-white pb-0.5"
+                                : "hover:text-ink"
                             }`}
                           >
                             {m.label}
@@ -1405,11 +1405,11 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Center Emblem / Brand Logo Upload (Naturally Placed Inside Styling) */}
-                <div className="pt-3 border-t border-black/5 dark:border-white/5 space-y-3">
+                <div className="pt-3 border-t border-line-2 space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <ImageIcon size={14} className="text-accent" />
-                      <span className="text-xs font-medium text-black dark:text-white">
+                      <span className="text-xs font-medium text-ink">
                         Center Logo / Brand Emblem
                       </span>
                     </div>
@@ -1434,7 +1434,7 @@ export default function QrStudioPage() {
                     />
                     <label
                       htmlFor="custom-logo-upload"
-                      className="rounded px-3.5 py-2 border border-dashed border-black/20 dark:border-white/20 text-xs text-black/80 dark:text-white/80 hover:border-black dark:hover:border-white transition-colors cursor-pointer flex items-center gap-1.5 font-medium"
+                      className="rounded px-3.5 py-2 border border-dashed border-line-1 text-xs text-ink-2 hover:border-black dark:hover:border-white transition-colors cursor-pointer flex items-center gap-1.5 font-medium"
                     >
                       <Upload size={13} /> {customLogoDataUrl ? "Change Logo Image..." : "Upload Logo (PNG, SVG, JPG)..."}
                     </label>
@@ -1444,7 +1444,7 @@ export default function QrStudioPage() {
                         <img
                           src={customLogoDataUrl}
                           alt="Logo Preview"
-                          className="w-7 h-7 object-contain bg-white p-0.5 border border-black/10 rounded"
+                          className="w-7 h-7 object-contain bg-white p-0.5 border border-line-2 rounded"
                         />
                         <span className="text-xs text-emerald-600 dark:text-emerald-400">ECC Level H enabled</span>
                       </div>
@@ -1453,8 +1453,8 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Call-to-Action Frame Style */}
-                <div className="pt-3 border-t border-black/5 dark:border-white/5 space-y-3">
-                  <span className="text-xs text-black/60 dark:text-white/60 font-medium block">
+                <div className="pt-3 border-t border-line-2 space-y-3">
+                  <span className="text-xs text-ink-2 font-medium block">
                     Call-to-Action Frame:
                   </span>
                   <div className="flex items-center gap-5 text-sm text-zinc-500 dark:text-zinc-400 flex-wrap">
@@ -1465,8 +1465,8 @@ export default function QrStudioPage() {
                         onClick={() => setFrameStyle(f.id as FrameStyle)}
                         className={`cursor-pointer transition-colors ${
                           frameStyle === f.id
-                            ? "text-black dark:text-white font-medium border-b border-black dark:border-white pb-0.5"
-                            : "hover:text-black dark:hover:text-white"
+                            ? "text-ink font-medium border-b border-black dark:border-white pb-0.5"
+                            : "hover:text-ink"
                         }`}
                       >
                         {f.label}
@@ -1476,7 +1476,7 @@ export default function QrStudioPage() {
 
                   {frameStyle !== "none" && (
                     <div className="pt-1">
-                      <label htmlFor={frameTextId} className="block text-xs text-black/60 dark:text-white/60 mb-1">
+                      <label htmlFor={frameTextId} className="block text-xs text-ink-2 mb-1">
                         Frame Text
                       </label>
                       <input
@@ -1485,7 +1485,7 @@ export default function QrStudioPage() {
                         placeholder="e.g. Scan Me, Scan for Wi-Fi, Visit Website"
                         value={frameText}
                         onChange={(e) => setFrameText(e.target.value)}
-                        className="rounded w-full text-sm px-3.5 py-2 border border-black/10 dark:border-white/10 bg-white dark:bg-zinc-950 text-black dark:text-white"
+                        className="rounded w-full text-sm px-3.5 py-2 border border-line-2 bg-white dark:bg-zinc-950 text-ink"
                       />
                     </div>
                   )}
@@ -1497,9 +1497,9 @@ export default function QrStudioPage() {
           {/* ── RIGHT COLUMN: LARGE LIVE CANVAS & EXPORTS (5 COLS) ── */}
           <div className="lg:col-span-5 space-y-6">
             <TextWithBlur delay={130}>
-              <div className="rounded p-5 sm:p-6 bg-white dark:bg-zinc-950 text-black dark:text-white border border-black/10 dark:border-zinc-800 space-y-4">
-                <div className="flex items-center justify-between border-b border-black/10 dark:border-zinc-800 pb-3">
-                  <span className="text-xs text-black/70 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
+              <div className="rounded p-5 sm:p-6 bg-white dark:bg-zinc-950 text-ink border border-line-2 dark:border-zinc-800 space-y-4">
+                <div className="flex items-center justify-between border-b border-line-2 dark:border-zinc-800 pb-3">
+                  <span className="text-xs text-ink-2 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
                     <Sparkles size={14} className="text-accent" /> Live Vector Preview
                   </span>
                   <span className="rounded text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 border border-emerald-200 dark:border-emerald-800">
@@ -1509,7 +1509,7 @@ export default function QrStudioPage() {
 
                 {/* Rendered Canvas Preview - Generous, Bold, High QR Area Ratio */}
                 <div
-                  className={`rounded p-3 sm:p-4 border border-black/10 dark:border-zinc-800 flex items-center justify-center transition-colors ${
+                  className={`rounded p-3 sm:p-4 border border-line-2 dark:border-zinc-800 flex items-center justify-center transition-colors ${
                     bgColor === "transparent"
                       ? fgColor.toLowerCase() === "#ffffff"
                         ? "bg-zinc-900" // If white QR on clear, dark backdrop so white QR pops
@@ -1534,7 +1534,7 @@ export default function QrStudioPage() {
                       className="w-full max-w-full h-auto object-contain select-none"
                     />
                   ) : (
-                    <div className="text-xs text-black/40 dark:text-zinc-500 py-20">Rendering vector...</div>
+                    <div className="text-xs text-ink-3 dark:text-zinc-500 py-20">Rendering vector...</div>
                   )}
                 </div>
 
@@ -1553,7 +1553,7 @@ export default function QrStudioPage() {
                     <button
                       type="button"
                       onClick={() => downloadPng(2048)}
-                      className="rounded w-full py-2.5 px-3 border border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30 text-black dark:text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="rounded w-full py-2.5 px-3 border border-line-2 hover:border-ink-4 text-ink text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Download size={13} /> Download PNG (2K)
                     </button>
@@ -1561,31 +1561,31 @@ export default function QrStudioPage() {
                     <button
                       type="button"
                       onClick={downloadSvg}
-                      className="rounded w-full py-2.5 px-3 border border-black/10 dark:border-white/10 hover:border-black/30 dark:hover:border-white/30 text-black dark:text-white text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="rounded w-full py-2.5 px-3 border border-line-2 hover:border-ink-4 text-ink text-xs font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <FileCode size={13} /> Download SVG (Vector)
                     </button>
                   </div>
 
                   {/* Clean Text Actions Row (like Header Links) */}
-                  <div className="flex items-center justify-center gap-3 text-xs text-zinc-500 dark:text-zinc-400 pt-2.5 border-t border-black/5 dark:border-zinc-800 select-none">
+                  <div className="flex items-center justify-center gap-3 text-xs text-zinc-500 dark:text-zinc-400 pt-2.5 border-t border-line-2 dark:border-zinc-800 select-none">
                     <button
                       onClick={copySvgToClipboard}
-                      className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                      className="hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedSvg ? "SVG Copied!" : "Copy SVG"}
                     </button>
                     <span>/</span>
                     <button
                       onClick={copyDataUrlToClipboard}
-                      className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                      className="hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedDataUrl ? "Data Copied!" : "Data URL"}
                     </button>
                     <span>/</span>
                     <button
                       onClick={copyAsciiToClipboard}
-                      className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+                      className="hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedAscii ? "ASCII Copied!" : "Terminal Art"}
                     </button>
@@ -1593,8 +1593,8 @@ export default function QrStudioPage() {
                 </div>
 
                 {/* Raw Payload Inspector Box */}
-                <div className="space-y-1.5 pt-2 border-t border-black/5 dark:border-zinc-900">
-                  <div className="flex items-center justify-between text-xs text-black/60 dark:text-zinc-400">
+                <div className="space-y-1.5 pt-2 border-t border-line-2 dark:border-zinc-900">
+                  <div className="flex items-center justify-between text-xs text-ink-2 dark:text-zinc-400">
                     <span>Encoded Payload:</span>
                     <button
                       onClick={copyRawPayloadToClipboard}
@@ -1603,7 +1603,7 @@ export default function QrStudioPage() {
                       {copiedRawPayload ? "Copied!" : "Copy text"}
                     </button>
                   </div>
-                  <div className="rounded p-3 bg-black/5 dark:bg-black/80 text-xs text-black/80 dark:text-emerald-400 break-all select-all border border-black/10 dark:border-zinc-900 max-h-24 overflow-y-auto leading-relaxed">
+                  <div className="rounded p-3 bg-black/5 dark:bg-black/80 text-xs text-ink-2 dark:text-emerald-400 break-all select-all border border-line-2 dark:border-zinc-900 max-h-24 overflow-y-auto leading-relaxed">
                     {rawPayload}
                   </div>
                 </div>
@@ -1615,7 +1615,7 @@ export default function QrStudioPage() {
                       href={rawPayload}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-black/60 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 text-xs text-ink-2 dark:text-zinc-400 hover:text-ink transition-colors"
                     >
                       Test link in new tab <ExternalLink size={12} />
                     </a>
@@ -1631,11 +1631,11 @@ export default function QrStudioPage() {
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {history.length > 0 && (
           <TextWithBlur delay={160}>
-            <div className="mt-14 pt-8 border-t border-black/10 dark:border-white/10 space-y-4">
+            <div className="mt-14 pt-8 border-t border-line-2 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <History size={14} className="text-accent" />
-                  <h2 className="text-xs text-black/60 dark:text-white/60 font-medium">
+                  <h2 className="text-xs text-ink-2 font-medium">
                     Recent Generated QR Codes ({history.length})
                   </h2>
                 </div>
@@ -1647,9 +1647,9 @@ export default function QrStudioPage() {
                       placeholder="Search history..."
                       value={historySearch}
                       onChange={(e) => setHistorySearch(e.target.value)}
-                      className="rounded text-xs px-3 py-1.5 pl-7 border border-black/10 dark:border-white/10 bg-white/70 dark:bg-zinc-900/70 text-black dark:text-white focus:outline-none"
+                      className="rounded text-xs px-3 py-1.5 pl-7 border border-line-2 bg-white/70 dark:bg-zinc-900/70 text-ink focus:outline-none"
                     />
-                    <Search size={12} className="absolute left-2.5 top-2.5 text-black/40 dark:text-white/40" />
+                    <Search size={12} className="absolute left-2.5 top-2.5 text-ink-3" />
                   </div>
 
                   <button
@@ -1661,24 +1661,24 @@ export default function QrStudioPage() {
                 </div>
               </div>
 
-              <div className="flex flex-col border-t border-black/10 dark:border-white/10">
+              <div className="flex flex-col border-t border-line-2">
                 {filteredHistory.map((item) => (
                   <div
                     key={item.id}
-                    className="py-3.5 border-b border-black/10 dark:border-white/10 flex items-center justify-between gap-3 text-xs"
+                    className="py-3.5 border-b border-line-2 flex items-center justify-between gap-3 text-xs"
                   >
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="px-2 py-0.5 bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/70 text-xs">
+                      <span className="px-2 py-0.5 bg-black/5 dark:bg-white/10 text-ink-2 text-xs">
                         {item.type}
                       </span>
-                      <span className="truncate text-black dark:text-white font-medium">{item.title}</span>
+                      <span className="truncate text-ink font-medium">{item.title}</span>
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0">
-                      <span className="text-black/40 dark:text-white/40 text-xs hidden sm:inline">{item.createdAt}</span>
+                      <span className="text-ink-3 text-xs hidden sm:inline">{item.createdAt}</span>
                       <button
                         onClick={() => restoreFromHistory(item)}
-                        className="rounded px-2.5 py-1 border border-black/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-black dark:text-white font-medium cursor-pointer"
+                        className="rounded px-2.5 py-1 border border-line-2 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-ink font-medium cursor-pointer"
                       >
                         Load
                       </button>
@@ -1691,13 +1691,13 @@ export default function QrStudioPage() {
         )}
       </section>
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-3">About this tool</h2>
-        <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
+        <h2 className="eyebrow mb-3">About this tool</h2>
+        <p className="text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           QR Studio makes print-ready vector SVG and PNG codes for links, Wi-Fi credentials,
           contact cards, WhatsApp chats and calendar events, generated entirely in your
           browser so nothing you enter is uploaded. The{" "}
-          <Link href="/projects/qr-studio" className="underline underline-offset-2 hover:text-black dark:hover:text-white transition-colors">project page</Link>{" "}
+          <Link href="/projects/qr-studio" className="underline underline-offset-2 hover:text-ink transition-colors">project page</Link>{" "}
           has the short build notes behind it.
         </p>
       </section>

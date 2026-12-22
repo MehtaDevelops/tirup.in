@@ -21,9 +21,9 @@ export default function WorkPage() {
       <Header />
 
       {/* Projects Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
         <h1 className="sr-only">Selected Work &amp; Projects</h1>
-        <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-6">
+        <div className="space-y-4 lede max-w-3xl mb-6">
           <p>
             Selected products and tools I have designed and built, from a public AI model
             registry and on-device dictation to security libraries and browser utilities.

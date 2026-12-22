@@ -57,10 +57,10 @@ function TechItem({ name }: { name: string }) {
   const icon = techIcons[name] || null
   return (
     <div className="flex items-center gap-3 group cursor-default select-none">
-      <div className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-zinc-200 dark:border-zinc-800 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-zinc-300 dark:group-hover:border-zinc-700">
+      <div className="w-8 h-8 shrink-0 rounded-control flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-line-2 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-ink-4">
         {icon}
       </div>
-      <span className="font-sans text-sm leading-6 font-medium text-black/70 dark:text-white/65 group-hover:text-black dark:group-hover:text-white [transition:color_80ms_ease-out]">
+      <span className="font-sans text-sm leading-6 font-medium text-ink-2 group-hover:text-ink [transition:color_80ms_ease-out]">
         {name}
       </span>
     </div>
@@ -88,7 +88,7 @@ export default function SkillsSection() {
   return (
     <div className="w-full pt-0 space-y-8">
 
-      <div className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl">
+      <div className="text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
         <TextWithBlur delay={50}>
           <p>
             Over the years, I&apos;ve developed a versatile skillset combining robust frontend architecture with secure systems development and intuitive design thinking.
@@ -99,10 +99,10 @@ export default function SkillsSection() {
       {/* Current Stack */}
       <TextWithBlur delay={100}>
         <div>
-          <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+          <h2 className="eyebrow mb-4">
             Current Stack
           </h2>
-          <div className="flex flex-wrap gap-x-8 gap-y-4 md:gap-x-10">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-4">
             {currentStack.map((tech) => (
               <TechItem key={tech} name={tech} />
             ))}
@@ -113,9 +113,9 @@ export default function SkillsSection() {
       {/* Category Columns */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-8 md:gap-x-10">
         {categories.map((category, index) => (
-          <TextWithBlur key={category.title} delay={150 + index * 100}>
+          <TextWithBlur key={category.title} delay={120 + index * 40}>
             <div className="flex flex-col">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+              <h2 className="eyebrow mb-4">
                 {category.title}
               </h2>
               <div className="flex flex-col gap-4">

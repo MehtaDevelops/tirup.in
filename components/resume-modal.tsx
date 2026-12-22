@@ -140,22 +140,22 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
         style={{ transitionDuration: `${closing ? EXIT_MS : ENTER_MS}ms` }}
         className={[
           "relative flex flex-col w-full max-w-4xl h-[85dvh] max-h-[860px] overflow-hidden",
-          "rounded-xl bg-[#fdfdfc] dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 shadow-lg",
+          "rounded-xl bg-[#fdfdfc] dark:bg-[#0a0a0a] border border-line-2 shadow-lg",
           "transform-gpu will-change-transform transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)]",
           shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2",
         ].join(" ")}
       >
         {/* ── Header ── */}
-        <div className="flex items-center justify-between gap-2 sm:gap-3 px-4 sm:px-5 py-3.5 border-b border-black/5 dark:border-white/5 shrink-0">
+        <div className="flex items-center justify-between gap-2 sm:gap-3 px-4 sm:px-5 py-3.5 border-b border-line-2 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-black/60 dark:text-white/60 shrink-0">
+            <span className="flex items-center justify-center w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-line-2 text-ink-2 shrink-0">
               <FileText size={14} />
             </span>
             <div className="min-w-0">
-              <p className="text-base font-medium tracking-[-0.012em] text-black dark:text-white leading-none truncate">
+              <p className="text-base font-medium tracking-[-0.012em] text-ink leading-none truncate">
                 Resume
               </p>
-              <p className="mt-1 text-xs text-black/50 dark:text-white/50 leading-none truncate">
+              <p className="mt-1 text-xs text-ink-3 leading-none truncate">
                 Tirup Mehta resume preview
               </p>
             </div>
@@ -167,7 +167,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
               target="_blank"
               rel="noopener noreferrer"
               title="Open in new tab"
-              className="flex items-center justify-center w-8 h-8 rounded-full text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
+              className="flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
             >
               <ExternalLink size={15} />
             </a>
@@ -175,14 +175,14 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
               href={src}
               download
               title="Download PDF"
-              className="flex items-center justify-center w-8 h-8 rounded-full text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
+              className="flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
             >
               <Download size={15} />
             </a>
             <button
               onClick={handleClose}
               aria-label="Close resume preview"
-              className="group flex items-center justify-center w-8 h-8 rounded-full text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
+              className="group flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 transition-all duration-150 cursor-pointer active:scale-[0.97]"
             >
               <X size={15} className="transition-transform duration-200 group-hover:rotate-90" />
             </button>
@@ -192,7 +192,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
         {/* ── PDF preview: page images on touch devices, native viewer on desktop ── */}
         <div className="relative flex-1 min-h-0 overflow-hidden bg-[#f1f1f1] dark:bg-[#323639]">
           {loading && (
-            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-black/40 dark:text-white/40 pointer-events-none">
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-ink-3 pointer-events-none">
               <Loader2 size={22} className="animate-spin" />
               <p className="text-xs">Loading resume…</p>
             </div>
@@ -202,7 +202,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
             <div className="absolute inset-0 overflow-y-auto overflow-x-hidden overscroll-contain">
               {pagesFailed ? (
                 <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
-                  <p className="text-sm leading-6 text-black/70 dark:text-white/70">
+                  <p className="text-sm leading-6 text-ink-2">
                     Preview is unavailable on this device.
                   </p>
                   <a
@@ -257,8 +257,8 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
         </div>
 
         {/* ── Footer ── */}
-        <div className="flex items-center justify-between gap-3 px-5 py-3 border-t border-black/5 dark:border-white/5 shrink-0">
-          <p className="text-xs text-black/40 dark:text-white/40 truncate">
+        <div className="flex items-center justify-between gap-3 px-5 py-3 border-t border-line-2 shrink-0">
+          <p className="text-xs text-ink-3 truncate">
             <span className="hidden sm:inline">Having trouble viewing? Open in a new tab or download.</span>
             <span className="sm:hidden">Trouble viewing? Try a new tab.</span>
           </p>
@@ -266,7 +266,7 @@ export default function ResumeModal({ isOpen, onClose, src = RESUME_SRC }: Resum
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 h-7 px-3 text-xs font-medium tracking-[0.005em] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 hover:border-black/10 dark:border-white/10 rounded-full text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white transition-all duration-150 select-none cursor-pointer active:scale-[0.97] shrink-0"
+            className="inline-flex items-center gap-1.5 h-7 px-3 text-xs font-medium tracking-[0.005em] bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-line-2 hover:border-ink-4 rounded-full text-ink-2 hover:text-ink transition-all duration-150 select-none cursor-pointer active:scale-[0.97] shrink-0"
           >
             <ExternalLink size={12} />
             <span className="leading-none select-none">Open PDF</span>

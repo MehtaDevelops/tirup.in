@@ -90,57 +90,57 @@ export default function DocsPage() {
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-6 max-w-4xl mx-auto w-full">
+      <div className="section px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-6 max-w-4xl mx-auto w-full">
 
         {/* Breadcrumb: same as writing detail pages */}
         <TextWithBlur>
-          <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 mb-4 select-none flex-wrap">
-            <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+          <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-4 select-none flex-wrap">
+            <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
               <span className="whitespace-nowrap">Tirup Mehta</span>
             </Link>
-            <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-            <Link href="/components" className="hover:text-black dark:hover:text-white transition-colors">
+            <span aria-hidden="true" className="text-ink-4 select-none">›</span>
+            <Link href="/components" className="hover:text-ink transition-colors">
               Components
             </Link>
-            <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-            <span className="truncate max-w-[200px] sm:max-w-xs text-black/45 dark:text-white/50">Docs</span>
+            <span aria-hidden="true" className="text-ink-4 select-none">›</span>
+            <span className="truncate max-w-[200px] sm:max-w-xs text-ink-3">Docs</span>
           </div>
         </TextWithBlur>
 
         {/* Title: same display treatment as every page title */}
         <TextWithBlur delay={50}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-black dark:text-white mb-4 leading-[1.06] max-w-3xl break-words">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
             Installing my components
           </h1>
         </TextWithBlur>
 
         {/* Meta row: same as writing detail pages */}
         <TextWithBlur delay={50}>
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-black/50 dark:text-white/50 mb-3">
-            <span className="font-medium text-black dark:text-white">Components</span>
-            <span className="select-none text-black/25 dark:text-white/25">/</span>
+          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-ink-3 mb-3">
+            <span className="font-medium text-ink">Components</span>
+            <span className="select-none text-ink-4">/</span>
             <span>Guide</span>
-            <span className="select-none text-black/25 dark:text-white/25">/</span>
+            <span className="select-none text-ink-4">/</span>
             <span className="tabular-nums">2 min read</span>
           </div>
         </TextWithBlur>
 
         {/* Separator line: same as writing detail pages */}
         <TextWithBlur delay={80}>
-          <div className="border-b border-black/5 dark:border-white/5 mb-4 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
+          <div className="border-b border-line-2 mb-4 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             <div className="flex min-w-0 flex-wrap gap-2">
               {["shadcn", "registry", "guide"].map((tag) => (
-                <span key={tag} className="min-w-0 text-xs font-medium text-black/60 dark:text-white/55 break-words">
+                <span key={tag} className="min-w-0 text-xs font-medium text-ink-2 break-words">
                   #{tag}
                 </span>
               ))}
             </div>
             <Link
               href="/components"
-              className="hit-area group text-sm leading-6 text-black/45 dark:text-white/50 hover:text-black dark:hover:text-white transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
+              className="hit-area group text-sm leading-6 text-ink-3 hover:text-ink transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
             >
               <span className="link-hover pb-0.5">All components</span>
             </Link>
@@ -149,7 +149,7 @@ export default function DocsPage() {
 
         {/* Intro: prose in the article voice */}
         <TextWithBlur delay={100}>
-          <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
+          <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               From zero to a running component in under a minute. No setup, no
               config, one command per component.
@@ -162,12 +162,12 @@ export default function DocsPage() {
             sized for prose, and commands only read right at article width. */}
         <div className="flex flex-col">
           <TextWithBlur>
-            <div className="border-t border-black/10 dark:border-white/10 py-4">
+            <div className="border-t border-line-2 py-4">
               <div className="flex items-baseline gap-2">
-                <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">
+                <span className="tabular-nums text-xs text-ink-3 select-none">
                   {String(++blockIndex).padStart(2, "0")}
                 </span>
-                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">Install</h2>
+                <h2 className="eyebrow">Install</h2>
               </div>
               <div className="mt-6 min-w-0">
                 <CodeDemo
@@ -179,7 +179,7 @@ export default function DocsPage() {
                     },
                   ]}
                 />
-                <p className="mt-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white">
+                <p className="mt-4 text-base leading-7 tracking-[-0.008em] text-ink">
                   The first command drops the component straight into your
                   project as a single file with zero third-party dependencies.
                   Replace <code className="font-mono">&lt;name&gt;</code> with any component.
@@ -192,15 +192,15 @@ export default function DocsPage() {
 
           {STEPS.map((s) => (
             <TextWithBlur key={s.title}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-black/10 dark:border-white/10 py-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-line-2 py-4">
                 <div className="col-span-1 flex items-baseline gap-2">
-                  <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">
+                  <span className="tabular-nums text-xs text-ink-3 select-none">
                     {String(++blockIndex).padStart(2, "0")}
                   </span>
-                  <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">{s.title}</h2>
+                  <h2 className="eyebrow">{s.title}</h2>
                 </div>
                 <div className="col-span-1 md:col-span-2">
-                  <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-2xl">
+                  <p className="text-base leading-7 tracking-[-0.008em] text-ink max-w-2xl">
                     {s.body}
                   </p>
                 </div>

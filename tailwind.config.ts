@@ -59,6 +59,8 @@ const config: Config = {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        ink: { DEFAULT: "var(--ink-1)", 2: "var(--ink-2)", 3: "var(--ink-3)", 4: "var(--ink-4)" },
+        line: { 1: "var(--line-1)", 2: "var(--line-2)" },
         cyan: "#00FFFF",
         magenta: "#FF00FF",
         // <alpha-value> is what makes /opacity modifiers (bg-black/70,
@@ -79,6 +81,9 @@ const config: Config = {
         "2xl": "var(--radius)",
         "3xl": "var(--radius)",
         full: "9999px",
+        /* Three sizes of corner: panels, controls, chips. */
+        control: "8px",
+        chip: "5px",
         /* Concentric radii: a child inset by N px (parent padding + border)
            uses `rounded-c-N` = parent radius minus N, floored at 2px. */
         "c-1": "max(2px, calc(var(--radius) - 1px))",

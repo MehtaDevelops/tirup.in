@@ -34,7 +34,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
           className={`pointer-events-none absolute h-3.5 w-3.5 border-black/50 dark:border-white/50 ${corner}`}
         />
       ))}
-      <div className="rounded relative aspect-[16/10] w-full overflow-hidden border border-black/15 bg-white dark:border-white/15 dark:bg-neutral-900">
+      <div className="rounded relative aspect-[16/10] w-full overflow-hidden border border-line-1 bg-white dark:bg-neutral-900">
         <Image
           src={shot.light}
           alt={`${title} screenshot`}
@@ -71,7 +71,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
       {/* Same pieces as the rest of the page: tracked section label on the
           left, a "Live Demo"-style link on the right. */}
       <figcaption className="mt-3 flex items-baseline justify-between gap-4">
-        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 select-none">
+        <span className="eyebrow select-none">
           Preview
         </span>
         {href && caption && (
@@ -79,7 +79,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group min-w-0 inline-flex items-center gap-1 text-sm leading-6 text-black/45 dark:text-white/55 hover:text-black dark:hover:text-white transition-colors"
+            className="group min-w-0 inline-flex items-center gap-1 text-sm leading-6 text-ink-3 hover:text-ink transition-colors"
           >
             <span className="link-hover pb-0.5 truncate">{caption}</span>
             <ArrowUpRight size={13} className="shrink-0 opacity-40 group-hover:opacity-100 icon-arrow-hover" />

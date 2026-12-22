@@ -136,7 +136,7 @@ export function BlogContentRenderer({ html }: BlogContentRendererProps) {
   return (
     <article
       ref={containerRef}
-      className="blog-content text-black/80 dark:text-white/85 max-w-3xl mb-0"
+      className="blog-content text-ink-2 max-w-3xl mb-0"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

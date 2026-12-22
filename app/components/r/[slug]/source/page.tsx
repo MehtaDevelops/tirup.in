@@ -88,13 +88,13 @@ function Block({
 }) {
   const label = (
     <div className="flex items-baseline gap-2">
-      <span className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none">{index}</span>
-      <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55">{title}</h2>
+      <span className="tabular-nums text-xs text-ink-3 select-none">{index}</span>
+      <h2 className="eyebrow">{title}</h2>
     </div>
   )
   return (
     <TextWithBlur delay={delay}>
-      <div className="border-t border-black/10 dark:border-white/10 py-4">
+      <div className="border-t border-line-2 py-4">
         {wide ? (
           <>
             {label}
@@ -125,43 +125,43 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-8 sm:pt-10 md:pt-14 pb-10 max-w-4xl mx-auto w-full">
+      <div className="section px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
 
         {/* Breadcrumb: same system as the component doc pages */}
         <TextWithBlur>
-          <div className="flex items-center gap-2 text-sm leading-6 text-black/45 dark:text-white/50 mb-5 select-none flex-wrap">
-            <Link href="/" className="flex items-center gap-1.5 hover:text-black dark:hover:text-white transition-colors">
+          <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
+            <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
               <span className="whitespace-nowrap">Tirup Mehta</span>
             </Link>
-            <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-            <Link href="/components" className="hover:text-black dark:hover:text-white transition-colors">
+            <span aria-hidden="true" className="text-ink-4 select-none">›</span>
+            <Link href="/components" className="hover:text-ink transition-colors">
               Components
             </Link>
-            <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-            <Link href={`/components/${item.name}`} className="hover:text-black dark:hover:text-white transition-colors">
+            <span aria-hidden="true" className="text-ink-4 select-none">›</span>
+            <Link href={`/components/${item.name}`} className="hover:text-ink transition-colors">
               {item.title}
             </Link>
-            <span aria-hidden="true" className="text-black/20 dark:text-white/20 select-none">›</span>
-            <span className="text-black/45 dark:text-white/50">Source</span>
+            <span aria-hidden="true" className="text-ink-4 select-none">›</span>
+            <span className="text-ink-3">Source</span>
           </div>
         </TextWithBlur>
 
         <TextWithBlur delay={50}>
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+          <p className="eyebrow mb-4">
             Registry item
           </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-black dark:text-white mb-6">
-            {item.title} <span className="text-black/35 dark:text-white/35">source</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-6">
+            {item.title} <span className="text-ink-4">source</span>
           </h1>
         </TextWithBlur>
 
         <TextWithBlur delay={80}>
-          <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-black/55 dark:text-white/55 mb-4 border-b border-black/5 dark:border-white/5 pb-4">
+          <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-ink-3 mb-4 border-b border-line-2 pb-4">
             <CopyTextButton text={rawJson} label="Copy raw JSON" />
-            <Link href={item.docs} className="group hover:text-black dark:hover:text-white transition-colors inline-flex items-center gap-1">
+            <Link href={item.docs} className="group hover:text-ink transition-colors inline-flex items-center gap-1">
               <span className="link-hover pb-0.5">Component docs</span>
               <span className="opacity-40 group-hover:opacity-100">↗</span>
             </Link>
@@ -169,10 +169,10 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
         </TextWithBlur>
 
         <TextWithBlur delay={100}>
-          <div className="space-y-4 text-base leading-7 tracking-[-0.008em] text-black dark:text-white max-w-3xl mb-4">
+          <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               {item.description} This is{" "}
-              <span className="font-mono text-sm md:text-base text-black dark:text-white break-all">{registryItemUrl(item.name)}</span>{" "}
+              <span className="font-mono text-sm md:text-base text-ink break-all">{registryItemUrl(item.name)}</span>{" "}
               rendered for reading — the shadcn CLI always receives the raw
               JSON at that exact address.
             </p>
@@ -187,8 +187,8 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
                 { lang: "bash", code: namespaceAddCommand },
               ]}
             />
-            <p className="text-base leading-7 tracking-[-0.008em] text-black dark:text-white mt-4">
-              The command writes <span className="font-mono text-sm text-black dark:text-white break-all">{item.files[0].path}</span>{" "}
+            <p className="text-base leading-7 tracking-[-0.008em] text-ink mt-4">
+              The command writes <span className="font-mono text-sm text-ink break-all">{item.files[0].path}</span>{" "}
               into your project. No dependencies: {deps === 0 ? "zero packages, zero registry imports." : `see the item's ${deps} declared dependencies below.`}
             </p>
           </Block>
@@ -196,20 +196,20 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
           <Block index={next()} title="Meta">
             <div className="grid grid-cols-2 gap-x-8 gap-y-6">
               <div className="flex flex-col">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">Type</h3>
+                <h3 className="eyebrow mb-1 select-none">Type</h3>
                 <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{item.type}</p>
               </div>
               <div className="flex flex-col">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">Files</h3>
+                <h3 className="eyebrow mb-1 select-none">Files</h3>
                 <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{item.files.length}</p>
               </div>
               <div className="flex flex-col">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">Author</h3>
-                <p className="mt-auto font-medium text-black/80 dark:text-white/80 text-sm leading-6">{AUTHOR.name}</p>
-                <p className="text-xs tabular-nums text-black/45 dark:text-white/50">{SITE.email}</p>
+                <h3 className="eyebrow mb-1 select-none">Author</h3>
+                <p className="mt-auto font-medium text-ink-2 text-sm leading-6">{AUTHOR.name}</p>
+                <p className="text-xs text-ink-3">{SITE.email}</p>
               </div>
               <div className="flex flex-col">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-1 select-none">Dependencies</h3>
+                <h3 className="eyebrow mb-1 select-none">Dependencies</h3>
                 <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{deps}</p>
               </div>
             </div>
@@ -223,26 +223,26 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
             </Block>
           ))}
 
-          <div className="border-t border-black/10 dark:border-white/10" />
+          <div className="border-t border-line-2" />
         </div>
 
         <TextWithBlur>
           <div className="pt-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40 dark:text-white/55 mb-4">
+            <h2 className="eyebrow mb-4">
               Continue
             </h2>
             <Link
               href={`/components/${item.name}`}
-              className="group block pt-4 pb-0 border-t border-black/10 dark:border-white/10"
+              className="group block pt-4 pb-0 border-t border-line-2"
             >
               <div className="flex items-baseline gap-4 md:gap-6">
-                <span aria-hidden="true" className="tabular-nums text-xs text-black/40 dark:text-white/55 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
+                <span aria-hidden="true" className="tabular-nums text-xs text-ink-3 select-none w-6 shrink-0 group-hover:translate-x-0.5 transition-transform duration-300 ease-out">→</span>
                 <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                  <span className="text-base font-medium tracking-[-0.01em] text-black dark:text-white group-hover:text-accent transition-colors duration-300">
+                  <span className="text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
                     {item.title} docs
                   </span>
-                  <span className="text-black/20 dark:text-white/20 select-none font-normal">/</span>
-                  <span className="text-sm leading-6 text-black/60 dark:text-white/55 group-hover:text-black/80 dark:group-hover:text-white/75 transition-colors duration-300">
+                  <span className="text-ink-4 select-none font-normal">/</span>
+                  <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">
                     playground, props, live demo
                   </span>
                 </div>
