@@ -13,13 +13,13 @@ interface SiteFooterProps {
  */
 const FOOTER_LINKS: ReadonlyArray<{ label: string; href: string; external?: boolean }> = [
   // Row-major 2-column grid: left column = Writing / Blog / About / Contact,
-  // right column = GitHub / LinkedIn / X.
+  // right column = X (Twitter) / GitHub / LinkedIn.
   { label: "Writing", href: "/writing" },
-  { label: "GitHub", href: "https://github.com/TirupMehta", external: true },
+  { label: "X (Twitter)", href: "https://x.com/TirupMehta", external: true },
   { label: "Blog", href: "https://blogs.tirup.in", external: true },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/TirupMehta", external: true },
+  { label: "GitHub", href: "https://github.com/TirupMehta", external: true },
   { label: "About", href: "/about" },
-  { label: "X", href: "https://x.com/TirupMehta", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/TirupMehta", external: true },
   { label: "Contact", href: "/contact" },
 ]
 
