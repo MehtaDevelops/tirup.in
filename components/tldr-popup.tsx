@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { X } from "lucide-react"
 
 interface TldrPopupProps {
@@ -10,6 +10,7 @@ interface TldrPopupProps {
 export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
   const [showTldr, setShowTldr] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [isDismissed, setIsDismissed] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem('tldr-dismissed') === '1'
@@ -28,23 +29,20 @@ export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
     return () => clearTimeout(timer)
   }, [safeTldrHtml, isDismissed])
 
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current)
+  }, [])
+
   const handleDismiss = () => {
+    if (closeTimer.current) return
     setIsClosing(true)
-    setTimeout(() => {
+    const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350
+    closeTimer.current = setTimeout(() => {
       setShowTldr(false)
       setIsDismissed(true)
-      try { sessionStorage.setItem('tldr-dismissed', '1') } catch { /* ignore */ }
-    }, 350)
+      try { sessionStorage.setItem("tldr-dismissed", "1") } catch { /* storage may be unavailable */ }
+    }, delay)
   }
-
-  useEffect(() => {
-    if (!showTldr) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') handleDismiss()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [showTldr])
 
   if (!showTldr) return null
 
@@ -52,7 +50,13 @@ export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
     <div
       role="dialog"
       aria-label="TL;DR summary"
-      className={`fixed bottom-6 right-6 z-50 max-w-[320px] w-[calc(100vw-3rem)] hidden md:block ${
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.stopPropagation()
+          handleDismiss()
+        }
+      }}
+      className={`fixed bottom-6 right-6 z-50 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain max-w-[320px] w-[calc(100vw-3rem)] hidden md:block ${
         isClosing ? "animate-spring-slide-down" : "animate-spring-slide-up"
       }`}
     >

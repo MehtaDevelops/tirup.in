@@ -68,60 +68,75 @@ export function BlogContentRenderer({ html }: BlogContentRendererProps) {
         </svg>
       `
 
-      const copyFallback = (text: string) => {
-        const ta = document.createElement("textarea")
-        ta.value = text
-        ta.setAttribute("readonly", "")
-        ta.style.position = "absolute"
-        ta.style.left = "-9999px"
-        document.body.appendChild(ta)
-        ta.select()
-        try { document.execCommand("copy") } catch { /* ignore */ }
-        document.body.removeChild(ta)
+      // Preserve focus when the clipboard API is unavailable or denied.
+      const copyFallback = (text: string): boolean => {
+        const previousFocus = document.activeElement
+        const textarea = document.createElement("textarea")
+        textarea.value = text
+        textarea.readOnly = true
+        textarea.style.position = "fixed"
+        textarea.style.left = "-9999px"
+        document.body.appendChild(textarea)
+        try {
+          textarea.select()
+          return document.execCommand("copy")
+        } catch {
+          return false
+        } finally {
+          textarea.remove()
+          if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true })
+        }
       }
 
       let timeoutId: ReturnType<typeof setTimeout> | null = null
+      let mounted = true
 
-      const handleCopy = async (e: Event) => {
-        e.preventDefault()
-        e.stopPropagation()
-
-        // Copy from <code> only: pre.innerText would include badge text
-        const textToCopy = codeElement ? codeElement.innerText : pre.textContent || ""
-
+      const handleCopy = async (event: Event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        const source = codeElement ?? pre.cloneNode(true) as HTMLElement
+        if (!codeElement) source.querySelectorAll(".code-copy-btn, .code-lang-label").forEach((element) => element.remove())
+        const text = source.textContent ?? ""
+        let copied = false
         try {
           if (navigator.clipboard?.writeText && window.isSecureContext) {
-            await navigator.clipboard.writeText(textToCopy)
-          } else {
-            copyFallback(textToCopy)
+            await navigator.clipboard.writeText(text)
+            copied = true
           }
-
-          const copyIcon = button.querySelector(".copy-icon")
-          const checkIcon = button.querySelector(".check-icon")
-
-          if (copyIcon && checkIcon) {
-            copyIcon.classList.add("hidden")
-            checkIcon.classList.remove("hidden")
-            button.classList.add("copied")
-            button.setAttribute("title", "Copied!")
-
-            if (timeoutId) clearTimeout(timeoutId)
-            timeoutId = setTimeout(() => {
-              copyIcon.classList.remove("hidden")
-              checkIcon.classList.add("hidden")
-              button.classList.remove("copied")
-              button.setAttribute("title", "Copy code")
-            }, 2000)
-          }
-        } catch (err) {
-          console.error("Failed to copy code block:", err)
+        } catch {
+          // A denied clipboard permission can still allow the selection fallback.
         }
+        if (!copied && mounted) copied = copyFallback(text)
+        if (!mounted) return
+
+        const copyIcon = button.querySelector(".copy-icon")
+        const checkIcon = button.querySelector(".check-icon")
+        copyIcon?.classList.remove("hidden")
+        checkIcon?.classList.add("hidden")
+        button.classList.remove("copied")
+        if (copied && copyIcon && checkIcon) {
+          copyIcon.classList.add("hidden")
+          checkIcon.classList.remove("hidden")
+          button.classList.add("copied")
+        }
+        const message = copied ? "Copied!" : "Copy failed"
+        button.setAttribute("title", message)
+        button.setAttribute("aria-label", message)
+        if (timeoutId) clearTimeout(timeoutId)
+        timeoutId = setTimeout(() => {
+          copyIcon?.classList.remove("hidden")
+          checkIcon?.classList.add("hidden")
+          button.classList.remove("copied")
+          button.setAttribute("title", "Copy code")
+          button.setAttribute("aria-label", "Copy code to clipboard")
+        }, 2000)
       }
 
       button.addEventListener("click", handleCopy)
       pre.appendChild(button)
 
       cleanups.push(() => {
+        mounted = false
         if (timeoutId) clearTimeout(timeoutId)
         button.removeEventListener("click", handleCopy)
         button.remove()
