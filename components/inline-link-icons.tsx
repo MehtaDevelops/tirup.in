@@ -17,6 +17,13 @@ const base = {
 }
 
 export const InlineIcons = {
+  /** Scan corners and checkmark: AI readiness. */
+  scan: (
+    <svg {...base}>
+      <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3" pathLength={1} className="ai-draw" />
+      <path d="m8 12 3 3 5-6" pathLength={1} className="ai-draw ai-draw-late" />
+    </svg>
+  ),
   /** Isometric cube: a registry of models. */
   cube: (
     <svg {...base}>

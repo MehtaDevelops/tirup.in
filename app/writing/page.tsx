@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
 import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
-import { LinkIcon } from "@/components/inline-link-icons"
 import { CONVEX_API_URL } from "@/lib/utils"
 import SiteFooter from "@/components/site-footer"
 import { PaginatedPosts, type PostSummary } from "@/components/paginated-posts"
@@ -16,7 +14,7 @@ export const metadata: Metadata = {
   // appear twice in search results.
   title: { absolute: "Writing by Tirup Mehta | Articles & Essays" },
   description:
-    "Writing by Tirup Mehta: articles and essays on software engineering, web security, design systems, and AI safety. Browse recent pieces, then read the full posts on the blog.",
+    "Writing by Tirup Mehta: articles and essays on software engineering, web security, design systems, and AI safety. Browse the full archive.",
   keywords: [
     "Tirup Mehta writing",
     "Tirup Mehta articles",
@@ -55,7 +53,9 @@ export default async function BlogsPage() {
       if (Array.isArray(data)) {
         posts = (data as (BlogPost & { status?: string })[])
           // The summary endpoint only returns published posts and omits `status`.
-          .filter((post) => post && post.slug)
+          .filter((post) => post && typeof post.slug === "string" && /^[a-zA-Z0-9_.-]{1,300}$/.test(post.slug) &&
+            typeof post.title === "string" && typeof post.tldr === "string" && typeof post.createdAt === "string" &&
+            (post.status === undefined || post.status === "published"))
           .sort((a, b) => {
             const ta = new Date(a.createdAt).getTime()
             const tb = new Date(b.createdAt).getTime()
@@ -84,37 +84,14 @@ export default async function BlogsPage() {
 
       {/* Writing index. Paginated exactly like blogs.tirup.in (10 per page) so
           no post is reachable on one surface and missing from the other. */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12 flex-1">
         <h1 className="sr-only">Writing by Tirup Mehta</h1>
         {error ? (
           <div className="py-8">
             <p className="text-sm leading-6 text-ink-3">Failed to load articles. Please check back later.</p>
           </div>
         ) : (
-          <>
-            {/* The mirror only teases: eight latest posts, no pagination.
-                The full paginated archive lives on blogs.tirup.in and the
-                "Read all blogs" button below is the way there. The closing
-                rule is off so the button sits directly under the last row.
-                Descriptions are hidden here on purpose (list page only; the
-                blog list and every article page still match exactly). */}
-            <PaginatedPosts posts={posts.slice(0, 8)} pageSize={8} showDescriptions={false} />
-
-            {/* Read all blogs: sends readers to the main blogs site */}
-            <TextWithBlur delay={120}>
-              <div className="pt-4 flex justify-start">
-                <a
-                  href="https://blogs.tirup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hit-area group inline-flex items-center gap-1 pl-4 pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
-                >
-                  <span className="leading-none select-none">Read all blogs</span>
-                  <LinkIcon name="arrow" />
-                </a>
-              </div>
-            </TextWithBlur>
-          </>
+          <PaginatedPosts posts={posts} pageSize={10} showEndBorder={false} />
         )}
       </section>
 

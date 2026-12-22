@@ -1,25 +1,27 @@
 import type { Metadata } from "next"
-import { Courier_Prime, Inter, Space_Mono, VT323 } from "next/font/google"
+import localFont from "next/font/local"
 import { LiquidAsciiDoc } from "./doc-client"
 import { JsonLd } from "@/components/library/json-ld"
 import { SITE, AUTHOR, installCommand } from "@/lib/components-site"
 
-// Glyph-face picker: faces are self-hosted here via next/font, so every
+// Glyph-face picker: Latin faces are bundled locally via next/font, so every
 // visitor gets exactly the face they pick and the canvas can never silently
 // fall back to something else. The woff2 bytes only download when a face is
 // first selected; shipping a page costs four @font-face declarations, not
 // four fonts. Faces were chosen for visual contrast on the glyph grid:
 // strict mono default, proportional sans, quirky mono, pixel, typewriter.
-// JetBrains Mono (the default) is already the site-wide face.
-const inter = Inter({ subsets: ["latin"] })
-const space = Space_Mono({ weight: "400", subsets: ["latin"] })
-const vt = VT323({ weight: "400", subsets: ["latin"] })
+// JetBrains Mono (the default) is already the site-wide face. Local files
+// avoid a Google Fonts network dependency during production builds.
+const inter = localFont({ src: "../../fonts/Inter-Latin-Variable.woff2", weight: "100 900", preload: false })
+const space = localFont({ src: "../../fonts/SpaceMono-Latin-Regular.woff2", weight: "400", preload: false })
+const vt = localFont({ src: "../../fonts/VT323-Latin-Regular.woff2", weight: "400", preload: false })
 // Registered at 700 only: Courier Prime's 400 strokes wash out on the glyph
 // grid, and a family with a single face makes even a plain
 // `<size>px <family>` canvas request resolve to the bold cut.
-const courier = Courier_Prime({
+const courier = localFont({
+  src: "../../fonts/CourierPrime-Latin-Bold.woff2",
   weight: "700",
-  subsets: ["latin"],
+  preload: false,
 })
 
 // family: "" means "the host page's own mono", resolved by the component.

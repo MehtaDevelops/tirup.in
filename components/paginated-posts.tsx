@@ -26,8 +26,6 @@ interface PaginatedPostsProps {
   pageSize?: number
   /** Closing rule under the last row. Off when a call to action follows it. */
   showEndBorder?: boolean
-  /** TL;DR line under each title. The /writing index turns it off on purpose. */
-  showDescriptions?: boolean
 }
 
 function formatDate(dateStr: string) {
@@ -44,7 +42,7 @@ function formatDate(dateStr: string) {
   }
 }
 
-export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, showDescriptions = true }: PaginatedPostsProps) {
+export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: PaginatedPostsProps) {
   const [currentPage, setCurrentPage] = useState(1)
   const totalPages = Math.max(1, Math.ceil(posts.length / pageSize))
 
@@ -108,7 +106,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true, sho
                     </div>
 
                     {/* Description / TLDR below title */}
-                    {showDescriptions && post.tldr && (
+                    {post.tldr && (
                       <p className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 font-normal line-clamp-2 [transition:color_80ms_ease-out] pr-2 sm:pr-4 break-words">
                         {post.tldr}
                       </p>

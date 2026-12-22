@@ -42,7 +42,7 @@ export default function Home() {
             I&apos;m a software engineering student in Gujarat who builds small user-facing products, from web interfaces to privacy-focused desktop software. I focus on making them clear to use and dependable underneath.
           </p>
           <p>
-            I built <Link href="/projects/modelregistry">ModelRegistry</Link>, an open AI model registry with a public API and RSS feed, and <Link href="/projects/draft">Draft</Link>, an offline Windows dictation app that transcribes on-device without sending audio to the cloud.
+            I built <Link href="/projects/makeagentready">Agent Ready</Link> to scan websites and GitHub repositories for AI readiness and generate fixes. I also built <Link href="/projects/modelregistry">ModelRegistry</Link>, an open AI model registry with a public API and RSS feed, and <Link href="/projects/draft">Draft</Link>, a private, offline dictation app for Windows.
           </p>
           <p>
             I write about building and securing software on my <a href="https://blogs.tirup.in">engineering blog</a> and share code on <a href="/github">GitHub</a>. Hiring for frontend or product engineering? <a href="/contact">Get in touch</a>.
@@ -89,8 +89,8 @@ export default function Home() {
           </TextWithBlur>
 
           <TextWithBlur delay={200}>
-            <p>
-              I built <InlineIconLink href="/projects/modelregistry" icon="cube">ModelRegistry</InlineIconLink>, an open AI model registry with a public API and RSS feed, and <InlineIconLink href="/projects/draft" icon="wave">Draft</InlineIconLink>, an offline Windows dictation app that transcribes on-device without sending audio to the cloud.
+            <p className="text-pretty">
+              I built <InlineIconLink href="/projects/makeagentready" icon="scan">Agent Ready</InlineIconLink> to scan websites and GitHub repositories for AI readiness and generate fixes. I also built <InlineIconLink href="/projects/modelregistry" icon="cube">ModelRegistry</InlineIconLink>, an open AI model registry with a public API and RSS feed, and <InlineIconLink href="/projects/draft" icon="wave">Draft</InlineIconLink>, a private, offline dictation app for Windows.
             </p>
           </TextWithBlur>
 
