@@ -2092,13 +2092,15 @@ html[data-tint] {
     line-height: 1.875rem;
   }
 }
-.masthead {
-  padding-top: clamp(1.5rem, 5vh, 2.25rem);
+/* The notice shares the top space and can grow when its text wraps. */
+.masthead-space {
+  min-height: 4rem;
+  padding-bottom: 1.25rem;
 }
 
 @media (min-width: 768px) {
-  .masthead {
-    padding-top: clamp(4rem, 10vh, 5.5rem);
+  .masthead-space {
+    min-height: clamp(4rem, 10vh, 5.5rem);
   }
 }
 

@@ -84,8 +84,9 @@ export default function Header() {
   return (
     <>
       {/* ── Top notice banner ────────────────────────────────────────────── */}
-      <div className="blog-banner w-full bg-black/[0.015] dark:bg-white/[0.01] border-b border-line-2 py-2.5 text-xs text-ink-3">
-          <div className="max-w-4xl mx-auto w-full px-6 md:px-20 flex items-center justify-between gap-4">
+      <div className="masthead-space">
+        <div className="blog-banner w-full bg-black/[0.015] dark:bg-white/[0.01] border-b border-line-2 py-2.5 text-xs text-ink-3">
+          <div className="max-w-4xl mx-auto w-full px-6 md:px-20 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-semibold uppercase tracking-[0.1em] text-[#5b64b0] dark:text-accent">blogs</span>
               <span className="text-ink-4 select-none">/</span>
@@ -112,20 +113,21 @@ export default function Header() {
             </button>
           </div>
         </div>
+      </div>
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
       <div className="masthead max-w-4xl mx-auto w-full px-6 md:px-20 pb-0">
-        <div className="flex items-center justify-between gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap">
+        <div className="flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <ExpressionAvatar size={56} />
 
             <div className="min-w-0">
               {isHome ? (
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </h1>
               ) : (
-                <p className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none">
+                <p className="text-2xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </p>
               )}
@@ -137,7 +139,7 @@ export default function Header() {
             onClick={() => setIsResumeOpen(true)}
             onPointerEnter={warmResume}
             onFocus={warmResume}
-            className="hit-area group ml-auto inline-flex items-center gap-1 pl-4 pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+            className="hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
           >
             <span className="leading-none select-none">Resume</span>
             <LinkIcon name="arrow" />
