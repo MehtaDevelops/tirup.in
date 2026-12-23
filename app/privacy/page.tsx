@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
+import Link from "next/link"
+import ExpressionAvatar from "@/components/expression-avatar"
+import TextWithBlur from "@/components/text-with-blur"
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import SiteFooter from "@/components/site-footer"
 
 export const metadata: Metadata = {
@@ -15,10 +18,38 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <Header />
+      <section className="section flex-1 px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+        <TextWithBlur>
+          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 select-none">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap"
+            >
+              <Link
+                href="/"
+                className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0"
+              >
+                <div className="shrink-0">
+                  <ExpressionAvatar size={20} interactive={false} face="laugh" />
+                </div>
+                <span className="whitespace-nowrap">Tirup Mehta</span>
+              </Link>
+              <span aria-hidden="true" className="text-ink-4 select-none shrink-0">
+                ›
+              </span>
+              <span aria-current="page" className="text-ink-3">Privacy Policy</span>
+            </nav>
 
-      <section className="section px-6 md:px-20 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-4">
+            <div className="flex items-center h-5 shrink-0">
+              <AnimatedThemeToggler
+                variant="circle"
+                className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
+              />
+            </div>
+          </div>
+        </TextWithBlur>
+
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance !leading-[1.06] text-ink mb-4">
           Privacy Policy
         </h1>
         <p className="text-xs leading-5 text-ink-3 mb-8">

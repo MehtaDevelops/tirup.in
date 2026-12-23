@@ -153,7 +153,7 @@ export default function Home() {
       <footer className="mt-auto">
         <div className="max-w-4xl mx-auto w-full px-6 md:px-20">
           <div className="py-4 text-center border-t border-line-2">
-            <p className="text-xs text-ink-3" suppressHydrationWarning>
+            <p className="text-sm leading-6 text-ink-2" suppressHydrationWarning>
               © {currentYear} Tirup Mehta
               <span aria-hidden="true"> · </span>
               <Link href="/about" className="transition-colors hover:text-ink">About</Link>

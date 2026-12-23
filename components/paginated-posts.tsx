@@ -81,17 +81,17 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                     "group block",
                     // The first row hugs the intro line: its top padding would
                     // read as dead space under the list introduction.
-                    index === 0 ? "pb-4" : index === currentPosts.length - 1 && !showEndBorder ? "pt-4 pb-0" : "py-4",
+                    index === 0 ? "pb-3.5" : index === currentPosts.length - 1 && !showEndBorder ? "pt-3.5 pb-0" : "py-3.5",
                     index > 0 ? "border-t border-line-2" : "",
                     // Hover is color-only: the row never shifts or washes, so the
                     // dividers stay perfectly aligned with the text column.
                   ].join(" ")}
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
-                    <h2 className="min-w-0 lede font-normal group-hover:text-accent [transition:color_80ms_ease-out] break-words">
+                    <h2 className="min-w-0 text-[1.03125rem] leading-7 tracking-[-0.012em] text-pretty text-ink font-normal group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                       {post.title}
                     </h2>
-                    <span className="text-xs tabular-nums leading-4 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">
+                    <span className="text-[0.8125rem] tabular-nums leading-5 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">
                       {formatDate(post.createdAt)}
                     </span>
                   </div>
