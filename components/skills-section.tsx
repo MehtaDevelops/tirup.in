@@ -88,14 +88,6 @@ export default function SkillsSection() {
   return (
     <div className="w-full pt-0 space-y-8">
 
-      <div className="text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
-        <TextWithBlur delay={50}>
-          <p>
-            Over the years, I&apos;ve developed a versatile skillset combining robust frontend architecture with secure systems development and intuitive design thinking.
-          </p>
-        </TextWithBlur>
-      </div>
-
       {/* Current Stack */}
       <TextWithBlur delay={100}>
         <div>

@@ -27,7 +27,7 @@ function legacyCopy(text: string): boolean {
 
 /**
  * Footer email link. mailto: does nothing on many desktops (no mail client
- * registered), so a click copies the address and shows a tiny "Copied" pill.
+ * registered), so a click copies the address and confirms it beside the address.
  * If copying is impossible the browser falls back to the normal mailto: link.
  */
 export default function CopyEmail({ email, className }: CopyEmailProps) {
@@ -77,11 +77,11 @@ export default function CopyEmail({ email, className }: CopyEmailProps) {
       </span>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-black px-2.5 py-1 text-xs font-medium leading-none text-white shadow-[0_6px_18px_-8px_rgba(0,0,0,0.5)] transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none dark:bg-white dark:text-black ${
-          copied ? "translate-y-0 scale-100 opacity-100" : "translate-y-1 scale-95 opacity-0"
+        className={`pointer-events-none absolute left-full top-1/2 ml-2 -translate-y-1/2 inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium leading-5 text-ink-2 transition-opacity duration-150 motion-reduce:transition-none ${
+          copied ? "opacity-100" : "opacity-0"
         }`}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <polyline points="20 6 9 17 4 12" />
         </svg>
         Copied

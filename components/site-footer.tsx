@@ -74,16 +74,17 @@ export default function SiteFooter({ note }: SiteFooterProps) {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-line-2 pt-4 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-line-2 pt-4 text-sm leading-6 text-ink-2 sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>© {currentYear} Tirup Mehta</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/privacy" className={metaLinkClass}>Privacy</Link>
+            <a href="https://blogs.tirup.in/feed.xml" className={metaLinkClass}>RSS</a>
             <a href="/llms.txt" className={metaLinkClass}>llms.txt</a>
             <a href="#main-content" className={`${metaLinkClass} group inline-flex items-center gap-1`}>
               Back to top
               <span
                 aria-hidden="true"
-                className="inline-block h-3 w-3 opacity-60 transition-[opacity,transform] duration-200 ease-out group-hover:-translate-y-px group-hover:translate-x-px group-hover:opacity-100 motion-reduce:transition-none [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
+                className="inline-block h-3.5 w-3.5 opacity-60 transition-[opacity,transform] duration-200 ease-out group-hover:-translate-y-px group-hover:translate-x-px group-hover:opacity-100 motion-reduce:transition-none [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
               >
                 <svg
                   className="-rotate-45"

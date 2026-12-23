@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import Header from "@/components/header"
+import TextWithBlur from "@/components/text-with-blur"
+import { LinkIcon } from "@/components/inline-link-icons"
 import { CONVEX_API_URL } from "@/lib/utils"
 import SiteFooter from "@/components/site-footer"
 import { PaginatedPosts, type PostSummary } from "@/components/paginated-posts"
@@ -43,8 +45,6 @@ export default async function BlogsPage() {
   let error = false
 
   try {
-    // Summary view: the list renders a title, a TL;DR and a date, so there is
-    // no reason to pull every article body across the wire.
     const res = await fetch(`${CONVEX_API_URL}/api/posts?view=summary`, {
       next: { revalidate: 60 },
     })
@@ -66,7 +66,8 @@ export default async function BlogsPage() {
             if (bBad) return -1
             return tb - ta
           })
-          .map(({ slug, title, tldr, createdAt }) => ({ slug, title, tldr, createdAt }))
+          .slice(0, 10)
+          .map(({ slug, title, createdAt }) => ({ slug, title, createdAt }))
       } else {
         error = true
       }
@@ -82,16 +83,28 @@ export default async function BlogsPage() {
     <main className="relative min-h-dvh flex flex-col">
       <Header />
 
-      {/* Writing index. Paginated exactly like blogs.tirup.in (10 per page) so
-          no post is reachable on one surface and missing from the other. */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12 flex-1">
+      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 flex flex-col flex-1">
         <h1 className="sr-only">Writing by Tirup Mehta</h1>
         {error ? (
           <div className="py-8">
             <p className="text-sm leading-6 text-ink-3">Failed to load articles. Please check back later.</p>
           </div>
         ) : (
-          <PaginatedPosts posts={posts} pageSize={10} showEndBorder={false} />
+          <>
+            <PaginatedPosts posts={posts} showEndBorder={false} />
+
+            <TextWithBlur delay={120} className="flex flex-1 items-center py-8">
+              <a
+                href="https://blogs.tirup.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hit-area group inline-flex items-center gap-1.5 pl-5 pr-4 h-9 text-sm font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+              >
+                <span className="leading-none select-none">Read all blogs</span>
+                <LinkIcon name="arrow" />
+              </a>
+            </TextWithBlur>
+          </>
         )}
       </section>
 

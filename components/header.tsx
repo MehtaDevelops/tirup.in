@@ -35,7 +35,7 @@ function NavLinks({ pathname }: { pathname: string }) {
   }
 
   return (
-    <nav className="flex items-center gap-4 sm:gap-6">
+    <nav className="flex items-center gap-4 max-[375px]:gap-2 sm:gap-6">
       {NAV_ITEMS.map(({ label, href }) => (
         <Link
           key={href}
@@ -43,7 +43,7 @@ function NavLinks({ pathname }: { pathname: string }) {
           aria-current={isLinkActive(href) ? "page" : undefined}
           style={{ transition: "color 120ms ease-out" }}
           className={[
-            "hit-area py-1 text-base leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
+            "hit-area py-1 text-lg max-[350px]:text-[1.0625rem] leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
             isLinkActive(href)
               ? "text-ink font-semibold"
               : "font-medium text-ink-3 hover:text-ink",

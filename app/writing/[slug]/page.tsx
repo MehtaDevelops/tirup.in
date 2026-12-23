@@ -315,7 +315,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Title */}
         <TextWithBlur delay={50}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.12] max-w-3xl break-words">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
             {safeTitle}
           </h1>
         </TextWithBlur>
@@ -325,7 +325,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-ink-3 mb-1">
             <span className="font-medium text-ink">{dynamicCategory}</span>
             <span className="select-none text-ink-4">/</span>
-            <span className="text-ink-3 tabular-nums">{formatDate(post.createdAt)}</span>
+            <span className="text-ink-3">{formatDate(post.createdAt)}</span>
             {safeReadingTime > 0 && (
               <>
                 <span className="select-none text-ink-4">/</span>
