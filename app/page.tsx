@@ -88,13 +88,13 @@ export default function Home() {
             </p>
           </TextWithBlur>
 
-          <TextWithBlur delay={200}>
+          <TextWithBlur delay={200} className="max-md:text-base max-md:leading-7">
             <p className="text-pretty">
               I built <InlineIconLink href="/projects/makeagentready" icon="scan">Agent Ready</InlineIconLink> to scan websites and GitHub repositories for AI readiness and generate fixes. I also built <InlineIconLink href="/projects/modelregistry" icon="cube">ModelRegistry</InlineIconLink>, an open AI model registry with a public API and RSS feed, and <InlineIconLink href="/projects/draft" icon="wave">Draft</InlineIconLink>, a private, offline dictation app for Windows.
             </p>
           </TextWithBlur>
 
-          <TextWithBlur delay={250}>
+          <TextWithBlur delay={250} className="max-md:text-base max-md:leading-7">
             <p>
               I write about building and securing software on my <InlineIconLink href="https://blogs.tirup.in" icon="code" external>engineering blog</InlineIconLink> and share code on <InlineIconLink href="/github" icon="github">GitHub</InlineIconLink>. Hiring for frontend or product engineering? <InlineIconLink href="/contact" icon="mail">Get in touch</InlineIconLink>.
             </p>

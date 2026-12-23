@@ -23,7 +23,7 @@ const NAV_ITEMS = [
 // NavLinks: plain text links.
 //
 // Rule (ADR-0002): no sliding pill, no background wash on hover or active.
-// The active route is marked with weight and color, and hover only
+// The active route is marked with color, and hover only
 // darkens the text. Backgrounds under nav links are what broke this site
 // before; do not reintroduce them.
 // --------------------------------------------------------------------------- 
@@ -43,10 +43,10 @@ function NavLinks({ pathname }: { pathname: string }) {
           aria-current={isLinkActive(href) ? "page" : undefined}
           style={{ transition: "color 120ms ease-out" }}
           className={[
-            "hit-area py-1 text-lg max-[350px]:text-[1.0625rem] leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
+            "hit-area py-1 text-lg max-md:text-base font-normal leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
             isLinkActive(href)
-              ? "text-ink font-semibold"
-              : "font-medium text-ink-3 hover:text-ink",
+              ? "text-ink"
+              : "text-ink-3 hover:text-ink",
           ].join(" ")}
         >
           {label}
