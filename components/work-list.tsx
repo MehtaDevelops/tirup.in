@@ -149,7 +149,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
                   <div className="flex min-w-0 flex-1 flex-col gap-y-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
-                    <h2 className="shrink-0 text-base font-medium leading-6 tracking-[-0.012em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
+                    <h2 className="shrink-0 text-base font-[570] leading-6 tracking-[-0.016em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
                     <span aria-hidden="true" className="hidden sm:inline shrink-0 text-ink-4 select-none font-normal">/</span>

@@ -91,23 +91,23 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                 >
                   <div className="flex flex-col gap-1.5">
                     {/* Top line: Title and Date */}
-                    <div className="flex justify-between items-baseline gap-2 sm:gap-4">
+                    <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
                       {/* Left: Title */}
                       <div className="flex items-baseline gap-x-2 min-w-0 flex-1">
-                        <h2 className="text-base font-medium leading-6 tracking-[-0.012em] text-ink group-hover:text-accent [transition:color_80ms_ease-out] break-words">
+                        <h2 className="text-base font-[570] leading-6 tracking-[-0.016em] text-pretty text-ink group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                           {post.title}
                         </h2>
                       </div>
 
                       {/* Right: Date */}
-                      <span className="text-xs leading-4 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">
+                      <span className="text-xs tabular-nums leading-4 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">
                         {formatDate(post.createdAt)}
                       </span>
                     </div>
 
                     {/* Description / TLDR below title */}
                     {post.tldr && (
-                      <p className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 font-normal line-clamp-2 [transition:color_80ms_ease-out] pr-2 sm:pr-4 break-words">
+                      <p className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 font-normal line-clamp-2 [transition:color_80ms_ease-out] sm:pr-4 break-words">
                         {post.tldr}
                       </p>
                     )}

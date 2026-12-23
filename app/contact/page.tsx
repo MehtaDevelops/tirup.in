@@ -97,7 +97,7 @@ export default function ContactPage() {
                     <div className="min-w-0 flex-1">
                       {/* Title / handle */}
                       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <span className="text-base font-medium leading-6 tracking-[-0.012em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
+                        <span className="text-base font-[570] leading-6 tracking-[-0.016em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
                           {ch.name}
                         </span>
                         <span aria-hidden="true" className="text-ink-4 select-none font-normal">

@@ -38,7 +38,7 @@ export default function Home() {
           </p>
 
           <h2>About</h2>
-          <p>
+          <p className="font-medium">
             I&apos;m a software engineering student in Gujarat who builds small user-facing products, from web interfaces to privacy-focused desktop software. I focus on making them clear to use and dependable underneath.
           </p>
           <p>
