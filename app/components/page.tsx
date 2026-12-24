@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
 import Header from "@/components/header"
 import TextWithBlur from "@/components/text-with-blur"
@@ -32,21 +33,28 @@ export const metadata: Metadata = {
   },
 }
 
-const components = [
+/** Previews are captures of each component's own playground, 1040×650, in public/components/previews. */
+const components: { title: string; description: string; slug: string; preview: string; alt: string }[] = [
+  {
+    title: "Blue Swash",
+    description: "A night beach from above whose surf glows like plankton wherever the water is shaken, and under your cursor.",
+    slug: "/components/blue-swash",
+    preview: "/components/previews/blue-swash.jpg",
+    alt: "Blue Swash: electric-blue surf lines glowing on a dark beach seen from above",
+  },
   {
     title: "Liquid Ascii",
     description: "FLIP fluid simulation rendered as ASCII characters.",
     slug: "/components/liquid-ascii",
+    preview: "/components/previews/liquid-ascii-plume.jpg",
+    alt: "Liquid Ascii: a pool of ASCII characters rippling across a black canvas",
   },
   {
     title: "Song Bubble",
     description: "Spotify-style floating mini player: a YouTube engine you can drag around.",
     slug: "/components/song-bubble",
-  },
-  {
-    title: "Blue Swash",
-    description: "A night beach from above whose surf glows like plankton wherever the water is shaken, and under your cursor.",
-    slug: "/components/blue-swash",
+    preview: "/components/previews/song-bubble.jpg",
+    alt: "Song Bubble: the floating mini player showing a track, transport controls and a progress bar",
   },
 ]
 
@@ -107,38 +115,48 @@ export default function ComponentsPage() {
           </TextWithBlur>
         </div>
 
-        {/* Index: identical row treatment to the tools page */}
+        {/* Index: one row per component, a drawn preview beside its text */}
         <TextWithBlur delay={220}>
           <div className="mt-4 border-t border-line-2 pt-4">
-            <h2 className="eyebrow mb-4">
+            <h2 className="eyebrow mb-2">
               Components
             </h2>
-            <div className="flex flex-col">
+            <ul className="flex flex-col">
               {components.map((component, index) => (
-                <Link
-                  key={component.slug}
-                  href={component.slug}
-                  className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-line-2`}
-                  suppressHydrationWarning
-                >
-                  <div className="flex items-baseline gap-4 md:gap-6">
-                    <span className="tabular-nums text-xs text-ink-3 select-none w-6 shrink-0">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                      <span className="text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
-                        {component.title}
-                      </span>
-                      <span className="text-ink-4 select-none font-normal">/</span>
-                      <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">
-                        {component.description}
-                      </span>
+                <li key={component.slug} className={index === 0 ? "" : "border-t border-line-2"}>
+                  <Link
+                    href={component.slug}
+                    className="group grid gap-4 py-5 md:grid-cols-[18rem_minmax(0,1fr)] md:items-center md:gap-8"
+                    suppressHydrationWarning
+                  >
+                    <div className="relative aspect-[8/5] overflow-hidden rounded-md border border-line-2 bg-black">
+                      <Image
+                        src={component.preview}
+                        alt={component.alt}
+                        fill
+                        sizes="(min-width: 768px) 288px, 100vw"
+                        className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
+                      />
                     </div>
-                  </div>
-                </Link>
+                    <div className="min-w-0">
+                      <p className="tabular-nums text-xs text-ink-3 select-none">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="mt-1 text-lg font-medium tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-accent">
+                        {component.title}
+                      </h3>
+                      <p className="mt-1.5 max-w-[46ch] text-sm leading-6 text-ink-2">
+                        {component.description}
+                      </p>
+                      <p className="mt-3 text-sm text-ink-3 transition-colors duration-300 group-hover:text-accent">
+                        Open playground <span aria-hidden="true">→</span>
+                      </p>
+                    </div>
+                  </Link>
+                </li>
               ))}
-              <div className="border-t border-line-2" />
-            </div>
+            </ul>
+            <div className="border-t border-line-2" />
           </div>
         </TextWithBlur>
 
