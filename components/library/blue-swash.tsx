@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * BlueSwash: a night beach seen from straight above, where the surf glows the
@@ -32,12 +32,25 @@ export type BlueSwashProps = {
 type Config = Required<Omit<BlueSwashProps, "className">>
 
 const ASP = 16 / 9;
-const DT = 1 / 60;
-const FLOW_W = 320,
-  FLOW_H = 180;
-const GLOW_W = 960,
-  GLOW_H = 540;
-const PRESSURE_STEPS = 14;
+/* Quality tiers. Tier 0 is the full scene and is what every desktop gets, unchanged. Phones start
+   on tier 1 (smaller grids, fewer pressure steps, a canvas no bigger than the screen needs, and a
+   lighter shore pass), and a device that still cannot hold ~40 fps steps down on its own. */
+type Quality = {
+  flowW: number
+  flowH: number
+  glowW: number
+  glowH: number
+  steps: number
+  dt: number
+  cap: number
+  lite: boolean
+}
+const TIERS: Quality[] = [
+  { flowW: 320, flowH: 180, glowW: 960, glowH: 540, steps: 14, dt: 1 / 60, cap: 1600, lite: false },
+  { flowW: 256, flowH: 144, glowW: 640, glowH: 360, steps: 8, dt: 1 / 60, cap: 960, lite: true },
+  { flowW: 192, flowH: 108, glowW: 480, glowH: 270, steps: 5, dt: 1 / 30, cap: 640, lite: true },
+  { flowW: 128, flowH: 72, glowW: 320, glowH: 180, steps: 4, dt: 1 / 30, cap: 480, lite: true },
+]
 
 const VERT = `#version 300 es
 out vec2 vUv;
@@ -104,42 +117,42 @@ void main(){
   color=vec4(clamp(v,-3.,3.),0.,1.);
 }`;
 
-const DIVERGENCE = `#version 300 es
+const DIVERGENCE = (Q: Quality) => `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 vUv; out vec4 color; uniform sampler2D uV;
-void main(){ vec2 s=1./vec2(${FLOW_W}.,${FLOW_H}.);
+void main(){ vec2 s=1./vec2(${Q.flowW}.,${Q.flowH}.);
   float L=texture(uV,vUv-vec2(s.x,0)).x,R=texture(uV,vUv+vec2(s.x,0)).x,B=texture(uV,vUv-vec2(0,s.y)).y,T=texture(uV,vUv+vec2(0,s.y)).y;
   color=vec4(.5*(R-L+T-B),0.,0.,1.); }`;
 
-const PRESSURE = `#version 300 es
+const PRESSURE = (Q: Quality) => `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 vUv; out vec4 color; uniform sampler2D uP,uD;
-void main(){ vec2 s=1./vec2(${FLOW_W}.,${FLOW_H}.);
+void main(){ vec2 s=1./vec2(${Q.flowW}.,${Q.flowH}.);
   float L=texture(uP,vUv-vec2(s.x,0)).x,R=texture(uP,vUv+vec2(s.x,0)).x,B=texture(uP,vUv-vec2(0,s.y)).x,T=texture(uP,vUv+vec2(0,s.y)).x;
   color=vec4((L+R+B+T-texture(uD,vUv).x)*.25,0.,0.,1.); }`;
 
-const PROJECT = `#version 300 es
+const PROJECT = (Q: Quality) => `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 vUv; out vec4 color; uniform sampler2D uV,uP;
-void main(){ vec2 s=1./vec2(${FLOW_W}.,${FLOW_H}.);
+void main(){ vec2 s=1./vec2(${Q.flowW}.,${Q.flowH}.);
   float L=texture(uP,vUv-vec2(s.x,0)).x,R=texture(uP,vUv+vec2(s.x,0)).x,B=texture(uP,vUv-vec2(0,s.y)).x,T=texture(uP,vUv+vec2(0,s.y)).x;
   color=vec4(texture(uV,vUv).xy-.5*vec2(R-L,T-B),0.,1.); }`;
 
 /* r is the flash, g the afterglow it leaves. Both ride the flow. New light is
    written only on single texels picked at random, so what you see is plankton
    going off one by one, not a smooth paint. */
-const GLOW = `${HEAD}
+const GLOW = (Q: Quality) => `${HEAD}
 in vec2 vUv; out vec4 color;
 uniform sampler2D uG,uV; uniform float uDt,uSpeed,uGain; uniform vec4 uSeg; uniform float uOn;
 void main(){
   vec2 p=vec2(vUv.x*ASP,vUv.y);
   vec2 v=texture(uV,vUv).xy;
-  vec2 cell=floor(vUv*vec2(${GLOW_W}.,${GLOW_H}.));
+  vec2 cell=floor(vUv*vec2(${Q.glowW}.,${Q.glowH}.));
   // Carry the light back along the flow to the nearest texel, with a random nudge so slow
   // water still moves it. Linear sampling would smear every speck into fog.
   vec2 jit=vec2(hash(cell+uT),hash(cell.yx-uT))-.5;
-  vec2 src=floor(cell-v*uDt/vec2(ASP,1.)*vec2(${GLOW_W}.,${GLOW_H}.)+.5+jit);
-  vec2 g=texelFetch(uG,ivec2(clamp(src,vec2(0),vec2(${GLOW_W - 1}.,${GLOW_H - 1}.))),0).xy;
+  vec2 src=floor(cell-v*uDt/vec2(ASP,1.)*vec2(${Q.glowW}.,${Q.glowH}.)+.5+jit);
+  vec2 g=texelFetch(uG,ivec2(clamp(src,vec2(0),vec2(${Q.glowW - 1}.,${Q.glowH - 1}.))),0).xy;
   g.x*=exp(-uDt/.2);
   g.y*=exp(-uDt/1.4);
   float q=shoreQ(p), a=shoreA(p), qw=waterline(a,uT);
@@ -160,7 +173,7 @@ void main(){
   float rim=exp(-pow((q-qw)/.007,2.))*smoothstep(.02,.25,abs(dq));
   e=max(e,rim*step(.55,h)*(.5+.6*h2)*(.4+.6*noise(vec2(a*20.,uT*.5))));
   // Shaken water: wherever the flow shears, plankton fire.
-  vec2 s=1./vec2(${FLOW_W}.,${FLOW_H}.);
+  vec2 s=1./vec2(${Q.flowW}.,${Q.flowH}.);
   vec2 vl=texture(uV,vUv-vec2(s.x,0)).xy,vr=texture(uV,vUv+vec2(s.x,0)).xy,vb=texture(uV,vUv-vec2(0,s.y)).xy,vt=texture(uV,vUv+vec2(0,s.y)).xy;
   float shear=length(vec4(vr-vl,vt-vb))/(2.*s.y);
   e=max(e,smoothstep(3.,11.,shear)*step(.7,h)*(.4+.6*h2));
@@ -181,11 +194,11 @@ vec3 ramp(vec2 g){ float L=g.x*1.25+g.y*.5;
   return vec3(.02,.26,1.)*L*1.5+vec3(.05,.58,1.)*L*L*1.2+vec3(.5,.92,1.)*L*L*L*1.3; }
 `;
 
-const BRIGHT = `#version 300 es
+const BRIGHT = (Q: Quality) => `#version 300 es
 precision highp float; precision highp sampler2D;
 in vec2 vUv; out vec4 color; uniform sampler2D uG;
 ${RAMP}
-void main(){ vec2 s=1./vec2(${GLOW_W}.,${GLOW_H}.)*1.5; vec3 c=vec3(0);
+void main(){ vec2 s=1./vec2(${Q.glowW}.,${Q.glowH}.)*1.5; vec3 c=vec3(0);
   for(int i=-1;i<=1;i+=2) for(int j=-1;j<=1;j+=2) c+=ramp(texture(uG,vUv+vec2(i,j)*s).xy);
   color=vec4(c*.25,1.); }`;
 
@@ -197,21 +210,32 @@ void main(){ vec3 c=texture(uS,vUv).rgb*.2270;
   c+=(texture(uS,vUv+uDir*3.2308).rgb+texture(uS,vUv-uDir*3.2308).rgb)*.0703;
   color=vec4(c,1.); }`;
 
-const SHOW = `${HEAD}
+const SHOW = (Q: Quality) => `${HEAD}
+${Q.lite ? "#define LITE" : ""}
 in vec2 vUv; out vec4 color; uniform sampler2D uG,uB1,uB2; uniform float uGlow;
 ${RAMP}
+#ifdef LITE
+float fbm3(vec2 p){ return .55*noise(p)+.3*noise(p*2.03+7.)+.15*noise(p*4.1+3.); }
+#define fbm fbm3
+#endif
 // Sand, from above: pale warm grey with real grain. Fine speckle at pixel scale, a coarser mottling,
 // wind ripples that fork and fade, dark mineral grains, quartz flecks, and a ragged line of weed and
 // shell where the highest wave stopped. Seen through shallow water it is the same sand, only wetter.
 vec3 sandAt(vec2 p,float q,float a,float qw){
   float g1=hash(floor(p*760.)), g2=hash(floor(p*250.)+11.);
   float mottle=fbm(p*vec2(46.,38.)+3.);
+#ifdef LITE
+  float rip=0.;
+#else
   float warp=fbm(p*5.+2.)*10.;
   float rip=smoothstep(.35,.95,.5+.5*sin(a*62.+warp+3.*fbm(p*vec2(9.,2.)))) * smoothstep(.3,.7,fbm(p*vec2(6.,3.)+9.));
+#endif
   float dune=fbm(p*vec2(2.4,3.6)+4.);
   vec3 dry=vec3(.150,.135,.125)*(.55+.55*mottle+.4*(g1-.5)+.2*(g2-.5)+.35*dune);
   dry*=1.-.28*rip;
+#ifndef LITE
   dry+=vec3(.05,.045,.04)*rip*smoothstep(.4,.9,fbm(p*vec2(30.,8.)));
+#endif
   dry*=.8+.45*smoothstep(0.,-.6,q);
   dry=mix(dry,vec3(.015,.014,.016),step(.988,g1)*.9);
   dry+=vec3(.16,.17,.2)*step(.9975,hash(floor(p*760.)+5.));
@@ -241,17 +265,26 @@ void main(){
   sea+=(fbm(p*vec2(7.,9.)+vec2(uT*.04,0.))-.4)*.0045*vec3(.4,.8,1.);
   // The surface has a shape. Light from the upper left lifts the faces that lean toward it and
   // leaves the others in shade, and a faint sky glints off the steep ones.
+#ifdef LITE
+  float lit=0., glint=0.;
+#else
   float e=.004, h0=seaH(p);
   vec2 sl=vec2(seaH(p+vec2(e,0.))-h0,seaH(p+vec2(0.,e))-h0)/e*.05;
   vec3 nrm=normalize(vec3(-sl,1.));
   vec3 L=normalize(vec3(-.55,.5,.65));
   float lit=dot(nrm,L)-L.z;
   float glint=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),26.);
+#endif
   float dm=smoothstep(0.,.3,depth);                 // 0 in the thin sheet at the edge, 1 once it is deep
   // The thin sheet is clear: the wet sand shows through, bent a little by the ripples on top and
   // darkened and tinted blue by the water above it. Deeper out the sand fades and the sea takes over.
+#ifdef LITE
+  vec3 sand=sandAt(p,q,a,qw);
+  vec3 bed=sand;
+#else
   vec2 bend=(vec2(fbm(p*vec2(34.,46.)+uT*.12),fbm(p*vec2(46.,34.)-uT*.1))-.5)*.014*(1.-dm);
   vec3 bed=sandAt(p+bend,min(q,qw-.02),a,qw);
+#endif
   float absorb=1.-exp(-depth/.07);
   bed*=mix(vec3(.85,.9,.95),vec3(.18,.32,.5),absorb);
   vec3 sheet=mix(bed,sea,smoothstep(.02,.26,depth));
@@ -259,7 +292,9 @@ void main(){
   vec3 sw=sheet+(vec3(.012,.03,.06)*lit*(.35+dm)+vec3(.05,.08,.12)*glint*dm)*(.4+.6*smoothstep(.0,.12,depth));
   // Sand above the water: damper and darker the nearer the edge, with a dark seam where it meets the
   // water, because wet sand drinks the light.
+#ifndef LITE
   vec3 sand=sandAt(p,q,a,qw);
+#endif
   float near=exp(-max(qw-q,0.)/.045);
   sand*=1.-.45*near;
   sand+=vec3(.012,.026,.05)*exp(-max(qw-q,0.)/.012)*(.5+.5*fbm(vec2(a*30.,q*12.)));   // the last glint of wet
@@ -285,7 +320,13 @@ export function BlueSwash({ glow = 1, waveSpeed = 1, cursorGlow = 1, interactive
   const ref = useRef<HTMLCanvasElement>(null);
   const cfg = useRef<Config>({ glow, waveSpeed, cursorGlow, interactive });
   cfg.current = { glow, waveSpeed, cursorGlow, interactive };
-  useEffect(() => mount(ref.current!, cfg), []);
+  // Which quality tier to run. Phones start one down; a device that cannot keep up steps down again.
+  const [slower, setSlower] = useState(0);
+  useEffect(() => {
+    const phone = matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) <= 900;
+    const tier = Math.min(TIERS.length - 1, (phone ? 1 : 0) + slower);
+    return mount(ref.current!, cfg, TIERS[tier], tier < TIERS.length - 1 ? () => setSlower((n) => n + 1) : undefined);
+  }, [slower]);
   return (
     <canvas
       ref={ref}
@@ -299,7 +340,9 @@ export function BlueSwash({ glow = 1, waveSpeed = 1, cursorGlow = 1, interactive
   );
 }
 
-function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
+function mount(canvas: HTMLCanvasElement, cfg: { current: Config }, Q: Quality, onSlow?: () => void) {
+  canvas.width = Q.cap;
+  canvas.height = Math.round((Q.cap * 9) / 16);
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
   if (!gl || !gl.getExtension("EXT_color_buffer_float")) return;
 
@@ -322,6 +365,14 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
     programs.set(src, e);
     return e;
   }
+  const sh = {
+    div: DIVERGENCE(Q),
+    pres: PRESSURE(Q),
+    proj: PROJECT(Q),
+    glow: GLOW(Q),
+    bright: BRIGHT(Q),
+    show: SHOW(Q),
+  };
   const made: Target[] = [];
   function target(w: number, h: number): Target {
     const tex = gl!.createTexture()!;
@@ -345,14 +396,18 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
     return s; // read s.a, write s.b, then swap
   };
 
-  const vel = pair(FLOW_W, FLOW_H),
-    pres = pair(FLOW_W, FLOW_H),
-    div = target(FLOW_W, FLOW_H),
-    glow = pair(GLOW_W, GLOW_H),
-    b1a = target(480, 270),
-    b1b = target(480, 270),
-    b2a = target(160, 90),
-    b2b = target(160, 90);
+  const b1w = Q.glowW / 2,
+    b1h = Q.glowH / 2,
+    b2w = Q.glowW / 6,
+    b2h = Q.glowH / 6;
+  const vel = pair(Q.flowW, Q.flowH),
+    pres = pair(Q.flowW, Q.flowH),
+    div = target(Q.flowW, Q.flowH),
+    glow = pair(Q.glowW, Q.glowH),
+    b1a = target(b1w, b1h),
+    b1b = target(b1w, b1h),
+    b2a = target(b2w, b2h),
+    b2b = target(b2w, b2h);
 
   let t = 0;
   type U = Record<string, number | number[]>;
@@ -413,8 +468,8 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
       hand.y += (target0.y - hand.y) * 0.55;
     }
     const k = 0.35;
-    hand.vx += ((hand.x - hand.px) / DT - hand.vx) * k;
-    hand.vy += ((hand.y - hand.py) / DT - hand.vy) * k;
+    hand.vx += ((hand.x - hand.px) / Q.dt - hand.vx) * k;
+    hand.vy += ((hand.y - hand.py) / Q.dt - hand.vy) * k;
     const sp = Math.hypot(hand.vx, hand.vy);
     const cap = sp > 3 ? 3 / sp : 1;
     const on = withHand && target0.on && t - hand.seen < 0.12 ? 1 : 0;
@@ -422,29 +477,29 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
     const vx = hand.vx * cap,
       vy = hand.vy * cap;
 
-    run(FLOW_STEP, vel.b, { uV: vel.a }, { uDt: DT, uHand: [hand.x, hand.y, vx, vy], uOn: on });
+    run(FLOW_STEP, vel.b, { uV: vel.a }, { uDt: Q.dt, uHand: [hand.x, hand.y, vx, vy], uOn: on });
     vel.swap();
-    run(DIVERGENCE, div, { uV: vel.a });
-    for (let i = 0; i < PRESSURE_STEPS; i++) {
-      run(PRESSURE, pres.b, { uP: pres.a, uD: div });
+    run(sh.div, div, { uV: vel.a });
+    for (let i = 0; i < Q.steps; i++) {
+      run(sh.pres, pres.b, { uP: pres.a, uD: div });
       pres.swap();
     }
-    run(PROJECT, vel.b, { uV: vel.a, uP: pres.a });
+    run(sh.proj, vel.b, { uV: vel.a, uP: pres.a });
     vel.swap();
-    run(GLOW, glow.b, { uG: glow.a, uV: vel.a }, { uDt: DT, uSpeed: Math.min(3, sp * cap), uSeg: [hand.px, hand.py, hand.x, hand.y], uOn: on });
+    run(sh.glow, glow.b, { uG: glow.a, uV: vel.a }, { uDt: Q.dt, uSpeed: Math.min(3, sp * cap), uSeg: [hand.px, hand.py, hand.x, hand.y], uOn: on });
     glow.swap();
-    t += DT;
+    t += Q.dt;
   }
 
   function draw() {
-    run(BRIGHT, b1a, { uG: glow.a });
-    run(BLUR, b1b, { uS: b1a }, { uDir: [1 / 480, 0] });
-    run(BLUR, b1a, { uS: b1b }, { uDir: [0, 1 / 270] });
-    run(BLUR, b2a, { uS: b1a }, { uDir: [1 / 160, 0] });
-    run(BLUR, b2b, { uS: b2a }, { uDir: [0, 1 / 90] });
-    run(BLUR, b2a, { uS: b2b }, { uDir: [2 / 160, 0] });
-    run(BLUR, b2b, { uS: b2a }, { uDir: [0, 2 / 90] });
-    run(SHOW, null, { uG: glow.a, uB1: b1a, uB2: b2b });
+    run(sh.bright, b1a, { uG: glow.a });
+    run(BLUR, b1b, { uS: b1a }, { uDir: [1 / b1w, 0] });
+    run(BLUR, b1a, { uS: b1b }, { uDir: [0, 1 / b1h] });
+    run(BLUR, b2a, { uS: b1a }, { uDir: [1 / b2w, 0] });
+    run(BLUR, b2b, { uS: b2a }, { uDir: [0, 1 / b2h] });
+    run(BLUR, b2a, { uS: b2b }, { uDir: [2 / b2w, 0] });
+    run(BLUR, b2b, { uS: b2a }, { uDir: [0, 2 / b2h] });
+    run(sh.show, null, { uG: glow.a, uB1: b1a, uB2: b2b });
   }
 
   const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -452,16 +507,35 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
     last = 0,
     acc = 0,
     onScreen = false,
-    lost = false;
+    lost = false,
+    judged = false,
+    spent = 0,
+    seen = 0;
+  const frames: number[] = [];
   function loop(ms: number) {
-    acc += Math.min(0.1, (ms - last) / 1000);
+    const gap = ms - last;
+    // Watch the frame rate for a moment. If the device cannot hold about 40 fps, say so once and
+    // let the component remount on a lighter tier. A desktop at 60 never gets near this.
+    if (onSlow && !judged) {
+      // The first frames pay for compiling the shaders; a long gap is a hidden tab coming back.
+      if (++seen > 20 && gap < 2000) {
+        frames.push(gap);
+        spent += gap;
+      }
+      if (frames.length >= 60 || spent > 3000) {
+        judged = true;
+        // The mean, not the median: a GPU that falls behind delivers frames in bursts with stalls between.
+        if (spent / frames.length > 26) onSlow();
+      }
+    }
+    acc += Math.min(0.1, gap / 1000);
     last = ms;
     let n = 0;
-    while (acc >= DT && n++ < 3) {
+    while (acc >= Q.dt && n++ < (Q.lite ? 2 : 3)) {
       step(true);
-      acc -= DT;
+      acc -= Q.dt;
     }
-    if (n >= 3) acc = 0;
+    if (n >= (Q.lite ? 2 : 3)) acc = 0;
     draw();
     id = requestAnimationFrame(loop);
   }
@@ -471,7 +545,7 @@ function mount(canvas: HTMLCanvasElement, cfg: { current: Config }) {
     if (lost) return;
     if (media.matches) {
       if (!primed) {
-        for (let i = 0; i < 60 * 9; i++) step(false);
+        for (let i = 0; i < Math.round(9 / Q.dt); i++) step(false);
         primed = true;
       }
       draw();
