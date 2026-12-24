@@ -51,6 +51,16 @@ const ITEMS = [
       "Spotify-style floating mini player: an orb that springs into a draggable song card with a real YouTube engine inside.",
     docs: `${BASE_URL}/song-bubble`,
   },
+  {
+    name: "blue-swash",
+    source: "components/library/blue-swash.tsx",
+    target: "components/blue-swash.tsx",
+    type: "registry:component",
+    title: "Blue Swash",
+    description:
+      "A night beach from above whose surf glows electric blue like bioluminescent plankton wherever the water is shaken, including under your cursor. WebGL2 fluid simulation.",
+    docs: `${BASE_URL}/blue-swash`,
+  },
 ]
 
 mkdirSync(outDir, { recursive: true })

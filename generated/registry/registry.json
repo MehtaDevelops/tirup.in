@@ -12,5 +12,12 @@
     "description": "Spotify-style floating mini player: an orb that springs into a draggable song card with a real YouTube engine inside.",
     "docs": "https://tirup.in/components/song-bubble",
     "file": "song-bubble.json"
+  },
+  {
+    "name": "blue-swash",
+    "title": "Blue Swash",
+    "description": "A night beach from above whose surf glows electric blue like bioluminescent plankton wherever the water is shaken, including under your cursor. WebGL2 fluid simulation.",
+    "docs": "https://tirup.in/components/blue-swash",
+    "file": "blue-swash.json"
   }
 ]

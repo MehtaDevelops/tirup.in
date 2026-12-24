@@ -16,6 +16,15 @@ pressure solve, PIC/FLIP blend. Theme-aware, reduced-motion safe.
 Live demo, props, install command, and build notes:
 https://tirup.in/components/liquid-ascii
 
+### Blue Swash (bioluminescent beach shader)
+React component that renders a night beach from above, where the surf
+glows electric blue like bioluminescent plankton wherever the water is
+shaken: breaking waves, the rim of each swash, and the cursor dragging
+through it. WebGL2 fluid simulation (320x180 flow grid, 14 pressure steps),
+960x540 glow texture with flash and afterglow channels. Reduced-motion safe.
+Live demo, props, install command, and build notes:
+https://tirup.in/components/blue-swash
+
 ## Install
 npx shadcn@latest add https://tirup.in/components/r/liquid-ascii.json
 Or register once: npx shadcn@latest registry add @mehta=https://tirup.in/components/r/{name}.json
@@ -25,4 +34,5 @@ then: npx shadcn@latest add @mehta/liquid-ascii
 - Home: https://tirup.in/components
 - All components: https://tirup.in/components/all
 - Liquid Ascii source, file by file: https://tirup.in/components/r/liquid-ascii/source
+- Blue Swash source, file by file: https://tirup.in/components/r/blue-swash/source
 - Docs: https://tirup.in/components/docs

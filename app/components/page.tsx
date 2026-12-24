@@ -43,6 +43,11 @@ const components = [
     description: "Spotify-style floating mini player: a YouTube engine you can drag around.",
     slug: "/components/song-bubble",
   },
+  {
+    title: "Blue Swash",
+    description: "A night beach from above whose surf glows like plankton wherever the water is shaken, and under your cursor.",
+    slug: "/components/blue-swash",
+  },
 ]
 
 export default function ComponentsPage() {

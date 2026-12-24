@@ -33,6 +33,7 @@ export const KNOWN_STATIC_ROUTES = new Set<string>([
   "/components/docs",
   "/components/liquid-ascii",
   "/components/song-bubble",
+  "/components/blue-swash",
 ])
 
 /** Machine-readable files served from public/ or a route handler. */

@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: "/all", priority: 0.8, frequency: "weekly" as const },
     { route: "/liquid-ascii", priority: 0.9, frequency: "weekly" as const },
     { route: "/song-bubble", priority: 0.9, frequency: "weekly" as const },
+    { route: "/blue-swash", priority: 0.9, frequency: "weekly" as const },
   ]
   const componentsPages = componentsApp.map(({ route, priority, frequency }) => ({
     url: `${baseUrl}/components${route}`,
