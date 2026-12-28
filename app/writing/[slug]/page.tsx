@@ -314,7 +314,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Title */}
         <div className="relative">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
+          <h1 className="text-3xl/[1.06] sm:text-4xl/[1.06] md:text-5xl/[1.06] font-[570] tracking-[-0.035em] text-balance text-ink mb-4 max-w-3xl break-words">
             {safeTitle}
           </h1>
         </div>

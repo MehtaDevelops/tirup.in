@@ -320,11 +320,9 @@ html {
   height: 100%;
 }
 
-@media (width < 768px) {
-  /* Match the reading width on blogs.tirup.in. */
-  html:has(article.blog-content) {
-    scrollbar-gutter: auto;
-  }
+/* Match the article width and centering on blogs.tirup.in. */
+html:has(article.blog-content) {
+  scrollbar-gutter: auto;
 }
 
 body {
