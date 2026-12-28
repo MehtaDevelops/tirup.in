@@ -1,55 +1,63 @@
-import { Check, Globe2, Menu, Mic } from "lucide-react"
-import { SiAnthropic, SiGooglegemini, SiMeta, SiX } from "react-icons/si"
+import { Check, Globe2, CircleAlert, Menu, Mic } from "lucide-react"
+import { SiAnthropic, SiGooglegemini, SiMistralai } from "react-icons/si"
+import DraftPreview from "./draft-preview"
 import styles from "./project-demo.module.css"
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>
 
-// Example using the universal checks in Agent Ready's site catalog.
-// The open category earns its weight when the fixes are applied.
-const QUESTIONS = [
-  { name: "Access", points: 23 },
-  { name: "Content", points: 29 },
-  { name: "Machine-readable", points: 34, open: true },
-  { name: "Answerability", points: 14 },
-  { name: "Trust", points: 8 },
+// Agent Ready site.test.ts acme.test fixture. runChecks + totals with
+// robots disallowing all, sitemap and llms absent, then restored in order.
+const findings = [
+  { label: "AI crawlers", issue: "Blocked", resolved: "Allowed", score: 92 },
+  { label: "XML sitemap", issue: "Missing", resolved: "Found", score: 96 },
+  { label: "llms.txt", issue: "Missing", resolved: "Found", score: 100 },
 ]
-const total = QUESTIONS.reduce((sum, item) => sum + item.points, 0)
-const earned = QUESTIONS.reduce((sum, item) => sum + (item.open ? 0 : item.points), 0)
-const GAUGE = QUESTIONS.map((question, index) => ({
-  ...question,
-  start: QUESTIONS.slice(0, index).reduce((sum, { points }) => sum + points, 0),
-}))
-const SEGMENT_GAP = 1.8
+const initialScore = 78
+
+// A 270-degree scale leaves the bottom quarter open for the grade.
+const angle = (score: number) => (score / 100 - 0.5) * 270
 
 function ScanReport() {
   return (
-    <span className={styles.report}>
-      <span className={styles.bar}>
-        <span><Globe2 />example.com</span>
-        Sample report
-      </span>
-      <span className={styles.score}>
-        <svg viewBox="0 0 100 100">
-          {GAUGE.map(({ name, points, start, open }) => (
-            <g key={name} style={{ "--span": `${points / total * 100 - SEGMENT_GAP}px`, strokeDashoffset: `${-start / total * 100}px` } as Vars}>
-              <circle className={styles.track} cx="50" cy="50" r="44" pathLength={100} />
-              <circle className={open ? styles.earned : styles.held} cx="50" cy="50" r="44" pathLength={100} />
-            </g>
-          ))}
+    <span className={styles.report} style={{
+        "--start-score": initialScore,
+        "--first-score": findings[0].score,
+        "--second-score": findings[1].score,
+        "--final-score": findings[2].score,
+      } as Vars}>
+      <span className={styles.gauge}>
+        <svg viewBox="-80 -80 160 160" fill="none" stroke="currentColor">
+          <circle r="75" opacity=".2" />
+          {Array.from({ length: 51 }, (_, i) => {
+            const score = i * 2
+            const major = score % 10 === 0
+            return (
+              <path
+                key={score}
+                className={score > initialScore ? styles.remaining : undefined}
+                style={{ "--tick-score": score } as Vars}
+                transform={`rotate(${angle(score)})`}
+                d={major ? "M0 -70v12" : "M0 -70v6"}
+                strokeWidth={major ? 2 : 1.25}
+              />
+            )
+          })}
+          <g className={styles.needle}>
+            <path d="M0 -72L-4 -50H4Z" fill="currentColor" stroke="none" />
+          </g>
         </svg>
-        <span className={styles.total}>
-          <span>{Math.round(earned / total * 100)}</span>
-          <span>100</span>
+        <span className={styles.reading}>
+          <span>{initialScore}</span>
         </span>
+        <span className={styles.grade}><span>Grade B</span><span>Grade A</span></span>
       </span>
-      <span className={styles.questions}>
-        {QUESTIONS.map(({ name, open }) => (
-          <span key={name} className={open ? styles.open : undefined}>
-            {name}
-            <span className={styles.result}>
-              <Check strokeWidth={3} />
-              {open && <span className={styles.fix}>Fix</span>}
-            </span>
+      <span className={styles.findings}>
+        <span className={styles.address}><Globe2 />acme.test</span>
+        {findings.map(({ label, issue, resolved, score }) => (
+          <span className={styles.finding} key={label} style={{ "--resolved-score": score } as Vars}>
+            <span className={styles.mark}><CircleAlert /><Check /></span>
+            {label}
+            <span className={styles.outcome}><span>{issue}</span><span>{resolved}</span></span>
           </span>
         ))}
       </span>
@@ -57,18 +65,18 @@ function ScanReport() {
   )
 }
 
-// ModelRegistry prices per million tokens, December 2026.
+// Recent ModelRegistry releases with comparable input/output token pricing.
 const models = [
-  { Icon: SiAnthropic, name: "Claude Fable 5.2", price: "$8 / $40", source: "anthropic.com" },
-  { Icon: SiGooglegemini, name: "Gemini 4 Carbon", price: "$4 / $20", source: "deepmind.google" },
-  { Icon: SiX, name: "Grok 4.7", price: "$2 / $6", source: "x.ai" },
-  { Icon: SiMeta, name: "Muse Wonder", price: "$4 / $20", source: "ai.meta.com" },
+  { Icon: SiAnthropic, name: "Claude Opus 5.6", price: "$4 / $20", source: "anthropic.com" },
+  { Icon: SiAnthropic, name: "Claude Sonnet 5.6", price: "$2 / $10", source: "anthropic.com" },
+  { Icon: SiGooglegemini, name: "Gemini Helium", price: "$1.50 / $7.50", source: "deepmind.google" },
+  { Icon: SiMistralai, name: "Mistral 5 Flash", price: "$0.21 / $0.60", source: "mistral.ai" },
 ]
 
 function Compare() {
   return (
     <span className={styles.registry}>
-      <span className={styles.bar}><span>Model</span>In / out per 1M tokens</span>
+      <span className={styles.bar}><span>Recent releases</span>In / out per 1M tokens</span>
       <span className={styles.prices}>
         {models.map(({ Icon, name, price, source }) => (
           <span key={name}>
@@ -84,10 +92,26 @@ function Compare() {
 
 const WORDS = ["Let\u2019s", "move", "the", "design", "review."]
 const LEVELS = [30, 62, 44, 88, 100, 56, 78, 38, 64, 26]
+// Normalized volume samples from a synthesized reading of the preview sentence.
+const SPEECH_ENVELOPE = [
+  0, 0, 6, 24, 55, 66, 98, 96, 63, 29, 42, 27, 60, 84, 95, 88, 76, 36, 23, 58, 74, 50,
+  49, 69, 60, 54, 49, 74, 100, 99, 91, 83, 67, 66, 72, 67, 47, 21, 42, 62,
+  68, 66, 53, 51, 28, 13, 5, 1, 0, 0,
+]
+
+const waveformBars = LEVELS.map((level, index) => {
+  // The newest volume sample enters on the right, so peaks travel left.
+  const lag = LEVELS.length - 1 - index
+  const frames = Array.from(
+    { length: SPEECH_ENVELOPE.length + LEVELS.length - 1 },
+    (_, frame) => (SPEECH_ENVELOPE[frame - lag] ?? 0) / 100,
+  )
+  return { "--idle-level": level / 100 * 0.35, "--waveform": `linear(${frames.join(", ")})` } as Vars
+})
 
 function Dictation() {
   return (
-    <span className={styles.dictation}>
+    <DraftPreview>
       <span className={styles.field}>
         <span className={styles.prompt}>Hold Right Ctrl to dictate.</span>
         <span className={styles.words}>
@@ -100,9 +124,7 @@ function Dictation() {
           ))}
         </span>
         <span className={styles.meter}>
-          {LEVELS.map((level, index) => (
-            <span key={index} style={{ height: `${level}%`, animationDelay: `${index * -137}ms` }} />
-          ))}
+          {waveformBars.map((bar, index) => <span key={index} style={bar} />)}
         </span>
       </span>
       <span className={styles.keys}>
@@ -117,7 +139,7 @@ function Dictation() {
         <span className={styles.key}><Menu strokeWidth={2} /></span>
         <span className={`${styles.key} ${styles.hold}`}><b>Ctrl</b><Mic strokeWidth={2} /></span>
       </span>
-    </span>
+    </DraftPreview>
   )
 }
 

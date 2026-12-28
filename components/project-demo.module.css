@@ -12,7 +12,7 @@
   line-height: 1.2;
   letter-spacing: -.015em;
 }
-.report, .registry {
+.registry {
   display: grid;
   grid-template-rows: 12cqw 1fr;
   grid-row: 1 / -1;
@@ -54,82 +54,106 @@
   border-radius: inherit;
   font-size: 4cqw;
 }
+/* Agent Ready */
+@property --agent-ready-score {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 .report {
-  grid-template-columns: 36cqw 1fr;
+  --agent-ready-score: var(--start-score);
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-columns: 51cqw 1fr;
+  gap: 5cqw;
+  padding: 4cqw;
   align-items: center;
-  font-size: 3.9cqw;
 }
-.report .bar { grid-column: 1 / -1; align-self: stretch; }
-/* ---------- Agent Ready ---------- */
-.score {
-  position: relative;
+.gauge {
+  --face: color-mix(in srgb, var(--fg) 82%, var(--bg));
+  width: 92%;
   justify-self: center;
-  width: 29cqw;
-  aspect-ratio: 1;
-}
-.score svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-.score circle { fill: none; stroke-width: 7; stroke-dasharray: var(--span) 100px; }
-.score .track { stroke: var(--rule); }
-.score .held { stroke: var(--fg); }
-.score .earned {
-  stroke: var(--fg);
-  stroke-dasharray: calc(var(--span) * var(--on)) 100px;
-  transition: stroke-dasharray 520ms var(--ease-settle);
-}
-.total {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: grid;
   place-items: center;
-  font-size: 10cqw;
-  font-weight: 560;
-  letter-spacing: -.045em;
+  aspect-ratio: 1;
+  background: var(--face);
+  color: var(--bg);
+  border-radius: 50%;
+  outline: 1px solid var(--rule);
+  outline-offset: .65cqw;
 }
-.total > span {
-  grid-area: 1 / 1;
-  opacity: var(--on);
-  transform: translateY(calc((1 - var(--on)) * 2.4cqw));
-  transition: opacity 160ms ease-out, transform 320ms var(--ease-settle);
+.gauge svg { position: absolute; width: 100%; height: 100%; }
+.remaining { opacity: .25; }
+.needle { transform: rotate(calc((var(--agent-ready-score) - 50) * 2.7deg)); }
+.reading, .grade, .mark, .outcome { display: grid; }
+.reading > *, .grade > *, .mark > *, .outcome > * { grid-area: 1 / 1; }
+.reading {
+  font-size: 12.8cqw;
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.065em;
+  text-align: center;
 }
-.total > span:first-child {
-  opacity: calc(1 - var(--on));
-  transform: translateY(calc(var(--on) * -2.4cqw));
-}
-.questions {
-  margin-right: 3.5cqw;
-  display: grid;
-  grid-auto-rows: 7.3cqw;
-}
-.questions > span {
+.grade { position: absolute; bottom: 14%; font-size: 4cqw; text-align: center; }
+.findings { display: grid; gap: 2.8cqw; font-size: 4.1cqw; font-weight: 520; }
+.address {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  white-space: nowrap;
+  gap: 2cqw;
+  font-size: 4.6cqw;
+  padding-bottom: 3cqw;
+  border-bottom: 1px solid var(--rule);
 }
-.questions > span + span { border-top: 1px solid var(--rule); }
-.questions .open { font-weight: 600; }
-.result { display: grid; place-items: center end; }
-.result > * { grid-area: 1 / 1; }
-.result svg { width: 3.8cqw; height: 3.8cqw; color: var(--text-secondary); }
-.open .result svg {
-  color: var(--fg);
-  opacity: var(--on);
-  transform: scale(calc(.6 + var(--on) * .4));
-  transition: opacity 120ms ease-out, transform 260ms var(--ease-settle);
+.finding {
+  display: grid;
+  grid-template-columns: 5cqw 1fr;
+  column-gap: 2cqw;
+  align-items: center;
 }
-.fix {
-  padding: .9cqw 1.5cqw;
-  border-radius: 1cqw;
-  background: var(--fg);
-  color: var(--bg);
-  font-size: 3.5cqw;
-  opacity: calc(1 - var(--on));
-  transition: opacity 120ms ease-out;
+.mark { grid-row: 1 / 3; }
+.findings svg { width: 5cqw; height: 5cqw; }
+.outcome { font-size: 3.8cqw; font-weight: 400; color: var(--text-secondary); }
+.grade > :last-child, .mark > :last-child, .outcome > :last-child { opacity: 0; }
+
+/* One animated value drives the needle, readout, scale and findings. */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.feature-link:focus-visible) .report {
+    animation: readiness-scan 2.2s ease-in-out 180ms both;
+  }
+  .reading > span { display: none; }
+  .reading::before {
+    counter-reset: readiness-score calc(var(--agent-ready-score));
+    content: counter(readiness-score);
+  }
+  .remaining {
+    opacity: clamp(.25, calc(.25 + (var(--agent-ready-score) - var(--tick-score) + 1) * .75), 1);
+  }
+  .finding, .grade {
+    --resolved: clamp(0, calc(var(--agent-ready-score) - var(--resolved-score) + 1), 1);
+  }
+  .grade { --resolved-score: 90; }
+  .mark > :first-child, .outcome > :first-child, .grade > :first-child { opacity: calc(1 - var(--resolved)); }
+  .mark > :last-child, .outcome > :last-child, .grade > :last-child { opacity: var(--resolved); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global(.feature-link:hover) .report {
+    animation: readiness-scan 2.2s ease-in-out 180ms both;
+  }
+}
+@keyframes readiness-scan {
+  from { --agent-ready-score: var(--start-score); }
+  47% { --agent-ready-score: var(--first-score); }
+  73% { --agent-ready-score: var(--second-score); }
+  to { --agent-ready-score: var(--final-score); }
 }
 
 .dictation {
   --deck: color-mix(in srgb, var(--fg) 9%, var(--bg));
   --cap-side: color-mix(in srgb, var(--fg) 22%, var(--bg));
+  --lead-in: 140ms;
+  --word-gap: 315ms;
 }
 /* ---------- Draft ---------- */
 .field {
@@ -159,14 +183,31 @@
 }
 .words > .caret { left: 3.4cqw; margin-left: 0; opacity: calc(1 - var(--on)); }
 .words > span:last-child .caret { opacity: var(--on); }
-.meter { display: flex; align-items: center; gap: .8cqw; height: 6.4cqw; margin-left: auto; }
+.meter {
+  --bar-width: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--bar-width);
+  height: 6.4cqw;
+  margin-left: auto;
+}
 .meter > span {
-  width: .85cqw;
-  border-radius: 1cqw;
+  --rest-height: max(var(--bar-width), calc(var(--idle-level) * 100%));
+  flex: none;
+  width: var(--bar-width);
+  height: var(--rest-height);
+  border-radius: calc(var(--bar-width) / 2);
   background: var(--fg);
-  opacity: calc(.28 + var(--on) * .72);
-  transform: scaleY(calc(.25 + var(--on) * .55));
-  transition: transform 200ms var(--ease-settle), opacity 200ms ease-out;
+  opacity: .28;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dictation[data-held] .meter > span {
+    animation: speech-level 1.8s var(--waveform) var(--lead-in);
+  }
+}
+@keyframes speech-level {
+  from { height: var(--rest-height); }
+  to { height: 100%; }
 }
 .dictation::before {
   content: "";
@@ -209,16 +250,24 @@
   --cap-side: color-mix(in srgb, var(--fg) 70%, var(--bg));
   background: var(--fg);
   color: var(--bg);
-  transform: translateY(calc(var(--on) * .9cqw));
-  box-shadow: 0 calc(1.1cqw - var(--on) * .9cqw) 0 var(--cap-side), inset 0 1px 0 var(--rule);
-  transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+  box-shadow: 0 1.1cqw 0 var(--cap-side), inset 0 1px 0 var(--rule);
 }
 
 
-@keyframes speak {
-  from { transform: scaleY(.3); }
-  to { transform: scaleY(1); }
+.dictation[data-keyboard]:not([data-held]) { --on: 0; }
+.dictation[data-keyboard]:not([data-held]) :is(.prompt, .words > span, .meter > span) {
+  transition: none;
 }
+.dictation[data-held] { --on: 1; }
+.dictation[data-held] .hold {
+  background: color-mix(in srgb, var(--fg) 80%, var(--bg));
+  transform: translateY(1.4cqw);
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dictation .hold, .dictation[data-held] .hold { transform: none; transition: none; }
+}
+
 @keyframes caret-pass {
   from, to { opacity: 1; }
 }
@@ -229,12 +278,18 @@
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :global(a:is(:hover,:focus-visible)) .stage { --on: 1; }
-  /* Delays only on the way in; leaving is immediate. */
-  :global(a:is(:hover,:focus-visible)) .words > span { transition-delay: calc(60ms + var(--order) * 95ms); }
-  :global(a:is(:hover,:focus-visible)) .words > span:not(:last-child) .caret {
-    animation: caret-pass 95ms linear calc(60ms + var(--order) * 95ms);
+  :global(.feature-link:is(:hover,:focus-visible)) .dictation:not([data-keyboard]) .hold {
+    transform: translateY(.9cqw);
+    box-shadow: 0 .2cqw 0 var(--cap-side), inset 0 1px 0 var(--rule);
   }
-  :global(a:is(:hover,:focus-visible)) .meter > span { animation: speak 400ms ease-in-out 6 alternate; }
+  :global(.feature-link:is(:hover,:focus-visible)) .dictation:not([data-keyboard]) .meter > span {
+    animation: speech-level 1.8s var(--waveform) var(--lead-in);
+  }
+  /* Delays only on the way in; leaving is immediate. */
+  :is(:global(a:is(:hover,:focus-visible)) .dictation:not([data-keyboard]), .dictation[data-held]) .words > span { transition-delay: calc(var(--lead-in) + var(--order) * var(--word-gap)); }
+  :is(:global(a:is(:hover,:focus-visible)) .dictation:not([data-keyboard]), .dictation[data-held]) .words > span:not(:last-child) .caret {
+    animation: caret-pass var(--word-gap) linear calc(var(--lead-in) + var(--order) * var(--word-gap));
+  }
   .label > span { transition: transform 160ms ease-out; }
   .prices > span:hover,
   :global(.feature-link:focus-visible) .prices > span:nth-child(2) {
