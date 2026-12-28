@@ -155,6 +155,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
             <div key={project.slug} className="relative">
               <Link
                 href={`/projects/${project.slug}`}
+                transitionTypes={["detail-open"]}
                 data-slug={project.slug}
                 className={[
                   "group block",
@@ -214,7 +215,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                   transition: "opacity 140ms ease-out",
                 }
                 return (
-                  <span key={project.slug}>
+                  <span key={project.slug} className="absolute inset-0">
                     <Image
                       src={`/work/${project.slug}-sm.webp`}
                       alt=""

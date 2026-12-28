@@ -67,6 +67,7 @@ const contentSecurityPolicy = [
 ].join("; ")
 
 const nextConfig = {
+  experimental: { viewTransition: true },
   // Dev-only: allow the machine's LAN origins so a phone can load CSS/chunks.
   ...(isDev ? { allowedDevOrigins: lanOrigins } : {}),
   env: {

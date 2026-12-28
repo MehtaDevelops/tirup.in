@@ -126,15 +126,15 @@ export default function Header() {
       <div className="masthead reading-column pb-0">
         <div className="flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
           <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
-            <ExpressionAvatar size={56} />
+            <div data-author-face="" className="shrink-0"><ExpressionAvatar size={56} /></div>
 
             <div className="min-w-0">
               {isHome ? (
-                <h1 className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <h1 data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </h1>
               ) : (
-                <p className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <p data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </p>
               )}

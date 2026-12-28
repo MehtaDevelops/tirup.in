@@ -1,3 +1,4 @@
+import RouteTransition from "@/components/route-transition"
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local";
@@ -329,12 +330,12 @@ export default function RootLayout({
         />
         <GoogleTagManagerNoscript />
 
-        <div className="min-h-dvh flex flex-col">
+        <RouteTransition>
           <Header />
           <div id="main-content" tabIndex={-1} className="outline-none flex flex-1 flex-col">
             {children}
           </div>
-        </div>
+        </RouteTransition>
         <NotchPlayer />
         <Analytics />
         <SpeedInsights />

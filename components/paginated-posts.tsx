@@ -74,6 +74,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
             return (
               <div key={post.slug} className="relative">
                 <Link
+                  transitionTypes={["detail-open"]}
                   href={`/writing/${post.slug}`}
                   className={[
                     "group block",

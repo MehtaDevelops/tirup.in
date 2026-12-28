@@ -177,10 +177,10 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
         <div className="relative">
           <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
-              <div className="shrink-0">
+              <div data-author-face="" className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
-              <span className="whitespace-nowrap">Tirup Mehta</span>
+              <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
             </Link>
             <span className="text-ink-4 select-none">›</span>
             <Link href="/components" className="hover:text-ink transition-colors">

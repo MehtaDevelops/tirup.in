@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import Image from "next/image"
+import ProjectDemo from "@/components/project-demo"
 import Link from "next/link"
 import SiteSchemaExtras from "@/components/site-schema-extras"
 import HeroDots from "@/components/hero-dots"
@@ -18,10 +18,10 @@ export const metadata: Metadata = {
 }
 
 const featured = [
-  { slug: "makeagentready", title: "Agent Ready", summary: "Check what AI agents can read on a site or in a repo." },
-  { slug: "modelregistry", title: "ModelRegistry", summary: "Track AI model releases through an open API and RSS feed." },
-  { slug: "draft", title: "Draft", summary: "Dictate into Windows apps with all audio processed offline." },
-]
+  { slug: "makeagentready", title: "Agent Ready", summary: "Scan a site or repo and generate fixes for AI agents." },
+  { slug: "modelregistry", title: "ModelRegistry", summary: "Compare model specs and prices with links to the sources." },
+  { slug: "draft", title: "Draft", summary: "Hold Right Ctrl to dictate offline in any Windows app." },
+] as const
 
 export default function Home() {
   const currentYear = new Date().getFullYear()
@@ -103,11 +103,8 @@ export default function Home() {
           <div className="grid gap-5 sm:grid-cols-3 sm:gap-4">
             {featured.map(({ slug, title, summary }) => (
               <div key={slug} className="feature">
-                <Link href={`/projects/${slug}`} className="feature-link">
-                  <span className="feature-shot">
-                    <Image src={`/work/${slug}-sm.webp`} alt="" fill unoptimized className="object-cover object-top dark:hidden" />
-                    <Image src={`/work/${slug}-dark-sm.webp`} alt="" fill unoptimized className="object-cover object-top hidden dark:block" />
-                  </span>
+                <Link href={`/projects/${slug}`} transitionTypes={["detail-open"]} className="feature-link">
+                  <ProjectDemo slug={slug} />
                   <span>
                     <strong className="block text-[15px] leading-6 tracking-tight">{title}</strong>
                     <span className="block text-sm leading-5 text-ink-2 text-pretty">{summary}</span>

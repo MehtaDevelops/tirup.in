@@ -28,10 +28,10 @@ export default function PrivacyPage() {
                 href="/"
                 className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0"
               >
-                <div className="shrink-0">
+                <div data-author-face="" className="shrink-0">
                   <ExpressionAvatar size={20} interactive={false} face="laugh" />
                 </div>
-                <span className="whitespace-nowrap">Tirup Mehta</span>
+                <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
               </Link>
               <span aria-hidden="true" className="text-ink-4 select-none shrink-0">
                 ›

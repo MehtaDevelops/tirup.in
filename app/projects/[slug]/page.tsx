@@ -141,14 +141,14 @@ export default async function ProjectPage({ params }: PageProps) {
         {/* Breadcrumb Header */}
         <div className="relative">
           <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
-            <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
-              <div className="shrink-0">
+            <Link href="/" transitionTypes={["detail-close"]} className="flex items-center gap-1.5 hover:text-ink transition-colors">
+              <div data-author-face="" className="shrink-0">
                 <ExpressionAvatar size={20} interactive={false} face="laugh" />
               </div>
-              <span className="whitespace-nowrap">Tirup Mehta</span>
+              <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
             </Link>
             <span className="text-ink-4 select-none">›</span>
-            <Link href="/work" className="hover:text-ink transition-colors">
+            <Link href="/work" transitionTypes={["detail-close"]} className="hover:text-ink transition-colors">
               Work
             </Link>
             <span className="text-ink-4 select-none">›</span>
@@ -353,6 +353,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 Next
               </h2>
               <Link
+                transitionTypes={["detail-next"]}
                 href={`/projects/${nextSlug}`}
                 className="group block pt-4 pb-0 border-t border-line-2"
               >

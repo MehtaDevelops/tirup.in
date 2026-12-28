@@ -2080,15 +2080,6 @@ html[data-tint] {
   display: grid;
   gap: .625rem;
 }
-.feature-shot {
-  position: relative;
-  display: block;
-  aspect-ratio: 1.6;
-  border: 1px solid var(--line-1);
-  border-radius: .5rem;
-  overflow: hidden;
-  background: var(--bg);
-}
 .feature-credit {
   display: inline-block;
   margin-top: .375rem;
@@ -2098,24 +2089,22 @@ html[data-tint] {
   transition: color var(--motion-feedback);
 }
 @media (max-width: 639px) {
-  .feature { --shot: clamp(5rem, 28vw, 9rem); }
+  .feature { --shot: clamp(6.25rem, 33vw, 10rem); }
   .feature-link {
     grid-template-columns: var(--shot) 1fr;
     gap: 1rem;
-    align-items: center;
+    align-items: start;
   }
   .feature-credit { margin-left: calc(var(--shot) + 1rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .feature-shot img, .project-frame img { transition: transform 310ms var(--ease-settle); }
-  .feature-link:active img { transform: scale(.99); }
+  .project-frame img { transition: transform 310ms var(--ease-settle); }
   .effect-dots button {
     transition: transform var(--motion-feedback), opacity var(--motion-feedback), box-shadow var(--motion-feedback);
   }
   .effect-dots button:active { transform: scale(.9); }
 }
 @media (hover:hover) and (prefers-reduced-motion: no-preference) {
-  .feature-link:is(:hover,:focus-visible) img { transform: scale(1.04); }
   a:is(:hover,:focus-visible) .project-frame img { transform: scale(1.012); }
   .effect-dots button:hover { transform: scale(1.2); }
 }
@@ -2133,3 +2122,65 @@ html[data-tint] {
 @media (prefers-reduced-motion: reduce) {
   .primary-nav a::before, .work-preview * { transition: none !important; }
 }
+
+/* Both React navigations and browser history use the same snapshot names. */
+[data-author-face] { view-transition-name: author-face; }
+[data-author-name] { view-transition-name: author-name; }
+[data-author-face], [data-author-name] { view-transition-class: author; }
+.masthead { view-transition-name: masthead; }
+.masthead-space { view-transition-name: notice; }
+.masthead, .masthead-space { view-transition-class: chrome; }
+html[data-route-history] .route-shell { view-transition-name: history; }
+html[data-route-history="return"] .route-shell { view-transition-class: return; }
+html[data-route-history="enter"] .route-shell { view-transition-class: route; }
+
+::view-transition-group(.author) {
+  z-index: 2;
+  animation-duration: 440ms;
+  animation-timing-function: cubic-bezier(.26,.72,.19,1);
+}
+::view-transition-old(.author), ::view-transition-new(.author) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 300ms;
+}
+::view-transition-group(.chrome) { z-index: 1; animation: none; }
+::view-transition-old(.chrome):not(:only-child) { display: none; }
+::view-transition-new(.chrome):not(:only-child) { animation: none; }
+::view-transition-group(.next-detail), ::view-transition-group(.detail), ::view-transition-group(.return), ::view-transition-group(.route) {
+  animation: none;
+}
+::view-transition-old(.detail), ::view-transition-old(.return), ::view-transition-old(.chrome):only-child {
+  animation: route-leave 135ms ease-out both;
+}
+::view-transition-new(.detail), ::view-transition-new(.return), ::view-transition-new(.chrome):only-child {
+  animation: route-arrive 315ms 128ms var(--ease-settle) both;
+}
+::view-transition-old(.route) { animation: route-leave 100ms ease-out both; }
+::view-transition-new(.route) { animation: route-arrive 230ms 85ms var(--ease-settle) both; }
+::view-transition-old(.return), ::view-transition-new(.return) {
+  --route-direction: -1;
+}
+::view-transition-old(.next-detail) { animation: detail-out 145ms ease-out both; }
+::view-transition-new(.next-detail) { animation: detail-in 320ms 115ms var(--ease-settle) both; }
+@keyframes detail-out {
+  to { opacity: 0; translate: -12px 0; }
+}
+@keyframes detail-in {
+  from { opacity: 0; translate: 16px 0; }
+}
+@keyframes route-leave {
+  to { opacity: 0; translate: 0 calc(-8px * var(--route-direction, 1)); }
+}
+@keyframes route-arrive {
+  from { opacity: 0; translate: 0 calc(12px * var(--route-direction, 1)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-old(*) { display: none; }
+}
+.route-shell[data-capturing] { opacity: 0; }
+html[data-route-history] .route-shell[data-capturing],
+.route-shell[data-capturing] * { view-transition-name: none !important; }
