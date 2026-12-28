@@ -1,60 +1,86 @@
-import { CheckCircle2, Mic, FileText } from "lucide-react"
-import { SiAnthropic, SiGooglegemini, SiX } from "react-icons/si"
+import { SiAnthropic, SiGooglegemini } from "react-icons/si"
+import { CheckCircle2 } from "lucide-react"
 import styles from "./project-demo.module.css"
 
-// Opening rules from public/robots.txt, checked by Agent Ready AW101.
-function ScanReport() {
+// All three drawings share a 320-unit artboard and the same oblique projection.
+function Key({ x, width, children }: { x: number; width: number; children: React.ReactNode }) {
   return (
-    <span className={styles.scan}>
-      <span className={styles.domain}><FileText />tirup.in/robots.txt</span>
-      <span className={styles.rules}>User-agent: *<br />Allow: /</span>
-      <span className={styles.result}><CheckCircle2 />Crawlers can access the homepage</span>
-    </span>
+    <g transform={`translate(${x} 0) skewY(-10)`}>
+      <rect className={styles.side} y="12" width={width} height="54" rx="10" />
+      <rect className={styles.paper} width={width} height="54" rx="10" />
+      {children}
+    </g>
   )
 }
 
-// ModelRegistry list prices in USD per million tokens, December 2026.
-const models = [
-  { Icon: SiAnthropic, name: "Claude Fable 5.2", input: 8, output: 40 },
-  { Icon: SiGooglegemini, name: "Gemini 4 Carbon", input: 4, output: 20 },
-  { Icon: SiX, name: "Grok 4.7", input: 2, output: 6 },
-]
-
-function Comparison() {
+function Scan() {
   return (
-    <span className={styles.compare}>
-      <span className={styles.caption}>Price per million tokens</span>
-      <span className={styles.columns}>
-        <span>Model</span><span>Input</span><span>Output</span>
-      </span>
-      {models.map(({ Icon, name, input, output }) => (
-        <span className={styles.model} key={name}>
-          <span><Icon />{name}</span>
-          <span>${input}</span>
-          <span>${output}</span>
-        </span>
-      ))}
-    </span>
+    <>
+      <svg viewBox="0 0 320 132">
+        <g transform="translate(91 39) scale(.88) skewY(-10)">
+          <rect className={styles.side} y="7" width="156" height="78" rx="8" />
+          <rect className={styles.paper} width="156" height="78" rx="8" />
+          <g className={styles.code}>
+            <text x="14" y="22">robots.txt</text>
+            <text x="14" y="45">User-agent: *</text>
+            <text x="14" y="63">Allow: /</text>
+          </g>
+          <path d="M0 29H156" className={styles.rule} />
+          <path d="M-10 14V-9H13 M143 -9H166V14 M-10 69V92H13 M143 92H166V69" />
+          <circle className={styles.solid} cx="145" cy="63" r="18" />
+          <path className={styles.reverse} d="m137 63 5 5 11-11" />
+        </g>
+      </svg>
+      <span className={styles.caption}><CheckCircle2 />tirup.in allows crawler access</span>
+    </>
   )
 }
 
-const levels = [5,9,16,8,24,38,64,43,26,12,20,46,79,100,62,32,44,22,12,8,14,29,49,72,42,24,12,20,42,60,86,68,31,18,10,16,32,48,25,12,7,4]
-
-function Dictation() {
+// ModelRegistry input prices in USD per million tokens, December 2026.
+function Compare() {
   return (
-    <span className={styles.dictation}>
-      <span className={styles.wave}>
-        {levels.map((height, i) => (
-          <i key={i} style={{ height: height + "%" }} />
-        ))}
-      </span>
-      <span className={styles.transcript}>Let’s move the review to Friday.</span>
-      <span className={styles.key}><Mic />Hold Right Ctrl</span>
-    </span>
+    <>
+      <svg viewBox="0 0 320 132">
+        <g transform="translate(0 45)">
+          <Key x={37} width={116}>
+            <SiAnthropic x="10" y="17" size={20} />
+            <text x="38" y="24">Claude<tspan x="38" dy="17">Fable 5.2</tspan></text>
+          </Key>
+          <Key x={167} width={116}>
+            <SiGooglegemini x="10" y="17" size={20} />
+            <text x="38" y="24">Gemini<tspan x="38" dy="17">4 Carbon</tspan></text>
+          </Key>
+        </g>
+      </svg>
+      <span className={styles.caption}>$8 vs $4 per 1M input tokens</span>
+    </>
   )
 }
 
-const demos = { makeagentready: ScanReport, modelregistry: Comparison, draft: Dictation }
+const levels = [4, 9, 16, 8, 22, 34, 18, 10, 5, 12, 22, 30, 41, 25, 13, 7, 15, 22, 12, 6, 3]
+
+function Dictate() {
+  return (
+    <>
+      <svg viewBox="0 0 320 132">
+        <g transform="translate(0 49)">
+          <Key x={67} width={186}>
+            <text x="15" y="32">Right Ctrl</text>
+            <path d="M92 10V44" className={styles.rule} />
+            <g className={styles.wave}>
+              {levels.map((height, i) => (
+                <path key={i} d={`M${104 + i * 3.5} ${27 - height / 2}v${height}`} />
+              ))}
+            </g>
+          </Key>
+        </g>
+      </svg>
+      <span className={styles.caption}>Let’s move the review to Friday.<i /></span>
+    </>
+  )
+}
+
+const demos = { makeagentready: Scan, modelregistry: Compare, draft: Dictate }
 
 export default function ProjectDemo({ slug }: { slug: keyof typeof demos }) {
   const Demo = demos[slug]
