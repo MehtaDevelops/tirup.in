@@ -2097,10 +2097,7 @@ html[data-tint] {
     gap: 1.75rem;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .feature-link strong span { transition: transform 160ms ease-out; }
-  .feature-link:is(:hover, :focus-visible) strong span { transform: translateX(3px); }
-}
+.feature-link:is(:hover, :focus-visible) .feature-arrow { color: var(--fg); }
 @media (prefers-reduced-motion: no-preference) {
   .project-frame img { transition: transform 310ms var(--ease-settle); }
   .effect-dots button {

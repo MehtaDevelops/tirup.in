@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ArrowRight, Trophy } from "lucide-react"
 import ProjectDemo from "@/components/project-demo"
 import Link from "next/link"
 import SiteSchemaExtras from "@/components/site-schema-extras"
@@ -100,17 +101,15 @@ export default function Home() {
             <h2 id="featured" className="eyebrow">Selected work</h2>
             <Link href="/work" className="all-work hit-area text-sm text-ink-2 hover:text-ink">All work <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="grid gap-8">
+          <div className="grid gap-10">
             {featured.map(({ slug, title, summary }) => (
               <Link key={slug} href={`/projects/${slug}`} transitionTypes={["detail-open"]} className="feature-link">
                 <ProjectDemo slug={slug} />
                 <span>
-                  <strong className="flex items-center gap-2 text-xl tracking-tight">
-                    {title} <span aria-hidden="true" className="text-base text-ink-2">→</span>
-                  </strong>
-                  <span className="mt-1 block text-sm leading-5 text-ink-2">{summary}</span>
+                  <strong className="flex items-center gap-2 text-xl font-semibold tracking-tight">{title} <ArrowRight className="feature-arrow text-ink-2" size={16} aria-hidden="true" /></strong>
+                  <span className="mt-2 block text-sm leading-5 text-ink-2">{summary}</span>
                   {slug === "makeagentready" && (
-                    <span className="mt-3 block text-xs text-ink-2">Peerlist · #3 Project of the Week</span>
+                    <span className="mt-3 flex items-center gap-1.5 text-xs text-ink-2"><Trophy size={14} aria-hidden="true" /> #3 Project of the Week on Peerlist</span>
                   )}
                 </span>
               </Link>
