@@ -337,7 +337,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Separator line */}
         <div className="relative">
           <div className="border-b border-line-1 mb-6 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
-            {safeTags.length > 0 && (
+            {safeTags.length > 0 ? (
               <div className="flex min-w-0 flex-wrap gap-2">
                 {safeTags.map((tag) => (
                   <span key={tag} className="min-w-0 text-xs font-medium text-ink-3 break-words">
@@ -345,15 +345,18 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </span>
                 ))}
               </div>
-            )}
+            ) : <div />}
             {/* External link to blogs.tirup.in */}
             <a
               href={`https://blogs.tirup.in/${encodeURIComponent(slug)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="hit-area group text-sm leading-6 text-ink-3 hover:text-ink transition-[color,transform] inline-flex items-center gap-1 shrink-0 active:scale-[0.97]"
+              aria-label="View on original site"
+              className="hit-area group text-sm leading-6 text-ink-3 hover:text-ink transition-[color,transform] inline-flex w-[5.5rem] items-center justify-end gap-1 shrink-0 whitespace-nowrap active:scale-[0.97] md:w-auto"
             >
-              <span className="link-hover pb-0.5">View on original site</span> <ArrowUpRight size={13} className="opacity-40 -translate-y-[2.5px]" />
+              <span className="link-hover pb-0.5 md:hidden">Original</span>
+              <span className="link-hover hidden pb-0.5 md:inline">View on original site</span>
+              <ArrowUpRight size={13} aria-hidden="true" className="opacity-40 -translate-y-[2.5px]" />
             </a>
           </div>
         </div>
