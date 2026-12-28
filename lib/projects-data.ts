@@ -363,6 +363,12 @@ export interface WorkProject {
 
 export const projectsList: WorkProject[] = [
   {
+    title: "Agent Ready",
+    description: "Scans sites and repos the way AI agents read them.",
+    slug: "makeagentready",
+    liveUrl: "https://makeagentready.tech",
+  },
+  {
     title: "ModelRegistry",
     description: "Open registry of frontier AI models with live API, RSS, and badges.",
     slug: "modelregistry",
@@ -374,12 +380,6 @@ export const projectsList: WorkProject[] = [
     description: "Private, on-device dictation for Windows with Whisper.",
     slug: "draft",
     liveUrl: "https://draft.tirup.in",
-  },
-  {
-    title: "Agent Ready",
-    description: "Scans sites and repos the way AI agents read them.",
-    slug: "makeagentready",
-    liveUrl: "https://makeagentready.tech",
   },
   {
     title: "Trace Guard",

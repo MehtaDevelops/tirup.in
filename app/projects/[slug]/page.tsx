@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import Image from "next/image"
 import ProjectFigure from "@/components/project-figure"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { ArrowUpRight } from "lucide-react"
@@ -8,6 +9,9 @@ import { getProjectShot } from "@/lib/project-shots"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { notFound } from "next/navigation"
 import SiteFooter from "@/components/site-footer"
+
+const PEERLIST_PROJECT_URL = "https://peerlist.io/tirupmehta/project/agent-ready"
+const PEERLIST_BADGE_URL = "https://dqy38fnwh4fqs.cloudfront.net/website/project-spotlight/project-week-rank-three"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -133,6 +137,7 @@ export default async function ProjectPage({ params }: PageProps) {
       return undefined
     }
   })()
+  const isAgentReady = normalizedSlug === "makeagentready"
   const stats = project.stats ? Object.entries(project.stats) : []
   return (
     <main className="relative min-h-dvh flex flex-col">
@@ -157,7 +162,8 @@ export default async function ProjectPage({ params }: PageProps) {
         </div>
 
         {/* Header */}
-        <div>
+        <div className="mb-4 flex items-center justify-between gap-3 border-b border-line-2 pb-4">
+          <div className="min-w-0">
             {/* Project title */}
             <div className="relative">
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-4">
@@ -167,7 +173,7 @@ export default async function ProjectPage({ params }: PageProps) {
 
             {/* Links row */}
             <div className="relative">
-              <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-ink-3 mb-4 border-b border-line-2 pb-4">
+              <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-ink-3">
                 {project.liveUrl && isSafeUrl(project.liveUrl) && (
                   <a
                     href={project.liveUrl}
@@ -207,6 +213,19 @@ export default async function ProjectPage({ params }: PageProps) {
               </div>
             </div>
           </div>
+          {isAgentReady && (
+            <a
+              href={PEERLIST_PROJECT_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="w-[min(44%,272px)] shrink-0 rounded-xl"
+              aria-label="Agent Ready on Peerlist, #3 Project of the Week"
+            >
+              <Image src={`${PEERLIST_BADGE_URL}-light.svg`} alt="" width={272} height={64} unoptimized className="h-auto w-full dark:hidden" />
+              <Image src={`${PEERLIST_BADGE_URL}-dark.svg`} alt="" width={272} height={64} unoptimized className="hidden h-auto w-full dark:block" />
+            </a>
+          )}
+        </div>
 
         {/* Description */}
         <div className="relative">
@@ -256,18 +275,6 @@ export default async function ProjectPage({ params }: PageProps) {
           </div>
         )}
 
-        {normalizedSlug === "makeagentready" && (
-          <p className="relative border-b border-line-2 pb-4 text-sm text-ink-2">
-            <a
-              href="https://peerlist.io/tirupmehta/project/agent-ready"
-              className="link-hover inline-flex items-center gap-1 hover:text-ink"
-            >
-              Peerlist · #3 Project of the Week
-              <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
-            </a>
-          </p>
-        )}
-
         {/* JSON-LD Structured Data for Software Application */}
         <script
           type="application/ld+json"
@@ -296,6 +303,23 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Details */}
         <div className="flex flex-col">
+          {isAgentReady && (
+            <section className="grid gap-2 border-t border-line-2 py-4 md:grid-cols-3 md:gap-8">
+              <h2 className="eyebrow">Peerlist recognition</h2>
+              <div className="space-y-2 text-sm leading-6 text-ink-2 md:col-span-2">
+                <p>Agent Ready placed third in Peerlist’s Project of the Week.</p>
+                <a
+                  href={PEERLIST_PROJECT_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-hover inline-flex items-center gap-1 font-medium hover:text-ink"
+                >
+                  View the Peerlist launch
+                  <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
+                </a>
+              </div>
+            </section>
+          )}
           {project.techStack && (
             <div className="relative">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-line-2 py-4">

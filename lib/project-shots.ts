@@ -4,8 +4,8 @@
  * has its own dark theme. This is the single
  * source of truth for /work hover previews and the project page hero.
  */
-export const PROJECT_SHOTS: Record<string, { dark?: boolean }> = {
-  modelregistry: { dark: true },
+export const PROJECT_SHOTS: Record<string, { dark?: boolean; version?: number }> = {
+  modelregistry: { dark: true, version: 2 },
   draft: { dark: true },
   makeagentready: { dark: true },
   "trace-guard": { dark: true },
@@ -28,7 +28,8 @@ export interface ProjectShot {
 export function getProjectShot(slug: string): ProjectShot | null {
   const shot = Object.prototype.hasOwnProperty.call(PROJECT_SHOTS, slug) ? PROJECT_SHOTS[slug] : undefined
   if (!shot) return null
-  return { light: `/work/${slug}.webp`, dark: shot.dark ? `/work/${slug}-dark.webp` : undefined }
+  const version = shot.version ? `?v=${shot.version}` : ""
+  return { light: `/work/${slug}.webp${version}`, dark: shot.dark ? `/work/${slug}-dark.webp${version}` : undefined }
 }
 
 /** Small (640 px) shots for the /work hover card. */
