@@ -158,11 +158,8 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Header */}
         <div>
-            {/* Project label + title */}
+            {/* Project title */}
             <div className="relative">
-              <p className="eyebrow mb-4">
-                Project
-              </p>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-4">
                 {project.title}
               </h1>
@@ -257,6 +254,18 @@ export default async function ProjectPage({ params }: PageProps) {
               })}
             </div>
           </div>
+        )}
+
+        {normalizedSlug === "makeagentready" && (
+          <p className="relative border-b border-line-2 pb-4 text-sm text-ink-2">
+            <a
+              href="https://peerlist.io/tirupmehta/project/agent-ready"
+              className="link-hover inline-flex items-center gap-1 hover:text-ink"
+            >
+              Peerlist · #3 Project of the Week
+              <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
+            </a>
+          </p>
         )}
 
         {/* JSON-LD Structured Data for Software Application */}

@@ -285,12 +285,12 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <main className={`relative min-h-dvh flex flex-col text-[#2b2b22] dark:text-[#f5f2ea] ${tldrText ? "has-tldr-popup" : ""}`}>
-            <div className="section flex-1 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
+            <div className="section flex-1 pt-6 sm:pt-8 md:pt-10 pb-5 reading-column">
 
         {/* Breadcrumb Header + Theme Switcher on the right */}
         <div className="relative">
           <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 select-none">
-            <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
+            <div className="relative top-2 flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
               <Link href="/" transitionTypes={["detail-close"]} className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0">
                 <div data-author-face="" className="shrink-0">
                   <ExpressionAvatar size={20} interactive={false} face="laugh" />
@@ -425,7 +425,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
       </div>
 
-      <SiteFooter />
+      <SiteFooter compactTop />
 
       {/* TL;DR Animated Summary Popup: rendered as direct child of main to align on viewport edge on desktop.
           Desktop shows this popup; a tldr-box in the body is hidden there by CSS

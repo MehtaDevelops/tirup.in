@@ -5,6 +5,7 @@ import CopyEmail from "@/components/copy-email"
 interface SiteFooterProps {
   /** Optional page-specific line (for example the about page dedication). */
   note?: ReactNode
+  compactTop?: boolean
 }
 
 /**
@@ -29,13 +30,13 @@ const linkClass =
 const metaLinkClass =
   "transition-colors hover:text-ink"
 
-export default function SiteFooter({ note }: SiteFooterProps) {
+export default function SiteFooter({ note, compactTop = false }: SiteFooterProps) {
   const currentYear = new Date().getFullYear()
 
   return (
     <footer>
       <div className="reading-column">
-        <div className="border-t border-line-1 py-10">
+        <div className={`border-t border-line-1 pb-10 ${compactTop ? "pt-6" : "pt-10"}`}>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">
             <p className="text-sm font-semibold leading-6 tracking-[-0.01em] text-ink">Tirup Mehta</p>

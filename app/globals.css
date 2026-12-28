@@ -718,7 +718,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   word-break: break-word;
 }
 .blog-content a:hover {
-  color: var(--accent);
+  color: color-mix(in srgb, var(--fg) 80%, var(--accent));
 }
 .blog-content ul {
   list-style-type: disc;
@@ -2189,9 +2189,11 @@ html[data-author-leaves]::view-transition-old(.author) { animation: route-leave 
 ::view-transition-new(.detail), ::view-transition-new(.return), ::view-transition-new(.chrome):only-child {
   animation: route-arrive 320ms 110ms var(--ease-settle) both;
 }
-::view-transition-group(.route) { --leave: 90ms; }
-::view-transition-old(.route) { animation: route-leave 90ms ease-out both; }
-::view-transition-new(.route) { animation: route-arrive 240ms 90ms var(--ease-settle) both; }
+::view-transition-group(.route) { --leave: 120ms; }
+::view-transition-old(.route) { animation: route-fade-out 120ms ease-in-out both; }
+::view-transition-new(.route) { animation: route-fade-in 120ms ease-in-out both; }
+@keyframes route-fade-out { to { opacity: 0; } }
+@keyframes route-fade-in { from { opacity: 0; } }
 ::view-transition-old(.return), ::view-transition-new(.return) {
   --route-direction: -1;
 }
