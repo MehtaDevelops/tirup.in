@@ -96,7 +96,7 @@ export default function Home() {
           </p>
         </div>
 
-        <section aria-labelledby="featured" className="mt-8 border-t border-line-1 pt-5">
+        <section aria-labelledby="featured" className="mt-6 border-t border-line-1 pt-5 md:mt-7">
           <div className="flex items-center justify-between mb-4">
             <h2 id="featured" className="eyebrow">Selected work</h2>
             <Link href="/work" className="all-work hit-area text-sm text-ink-2 hover:text-ink">All work <span aria-hidden="true">→</span></Link>

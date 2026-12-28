@@ -2073,12 +2073,16 @@ html[data-tint] {
 .primary-nav a::before {
   content: "";
   position: absolute;
-  inset: auto 0 -17px;
+  inset: auto 0 -7px;
   height: 2px;
   background: currentColor;
   transform: scaleX(0);
   transition: transform 210ms var(--ease-settle);
 }
+@media (max-width: 360px) {
+  .primary-nav a::before { bottom: -9px; }
+}
+
 .primary-nav a[aria-current]::before { transform: scaleX(1); }
 
 .feature-link {

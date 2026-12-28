@@ -124,7 +124,7 @@ export default function Header() {
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
       <div className="masthead reading-column pb-0">
-        <div className="flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
+        <div className="relative top-4 flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
           <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
             <div data-author-face="" className="shrink-0"><ExpressionAvatar size={56} /></div>
 
@@ -154,7 +154,7 @@ export default function Header() {
         </div>
 
         {/* ── Navigation tabs ─────────────────────────────────────────────── */}
-        <div className="flex justify-between items-center gap-2 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap">
+        <div className="flex justify-between items-center gap-2 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap *:relative *:top-2.5">
           <div className="min-w-0">
             <NavLinks pathname={pathname} />
           </div>
