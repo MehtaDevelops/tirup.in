@@ -4,6 +4,16 @@
 import { useLayoutEffect, useRef, ViewTransition } from "react"
 import { usePathname } from "next/navigation"
 
+// The name and avatar travel between pages only when the reader can see them.
+function authorIsAway() {
+  const face = document.querySelector(".route-shell [data-author-face]")
+  return !face || face.getBoundingClientRect().bottom <= 0
+}
+
+function markAuthor() {
+  document.documentElement.toggleAttribute("data-author-away", authorIsAway())
+}
+
 export default function RouteTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const current = useRef(pathname)
@@ -16,6 +26,12 @@ export default function RouteTransition({ children }: { children: React.ReactNod
   }, [pathname])
 
   useLayoutEffect(() => {
+    // Capture phase: before Link starts the navigation.
+    document.addEventListener("click", markAuthor, true)
+    return () => document.removeEventListener("click", markAuthor, true)
+  }, [])
+
+  useLayoutEffect(() => {
     if (!document.startViewTransition) return
     let cancel: (() => void) | undefined
 
@@ -24,6 +40,8 @@ export default function RouteTransition({ children }: { children: React.ReactNod
       const page = shell.current
       if (!page || document.hidden || location.pathname === current.current ||
           matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+      markAuthor()
 
       // Next can commit a cached history entry before the browser takes its
       // first snapshot. Hold the outgoing pixels for that frame only. The
@@ -43,6 +61,12 @@ export default function RouteTransition({ children }: { children: React.ReactNod
         outgoing.remove()
         delete page.dataset.capturing
       }
+      // Going back can land far down the page, where the name would otherwise
+      // fly off above the screen. The browser may restore scroll before or just
+      // after the new page is captured, so check at both moments.
+      const settle = () => {
+        if (cancel === stop) root.toggleAttribute("data-author-leaves", authorIsAway())
+      }
       const ready = new Promise<void>(resolve => { pending.current = resolve })
       const transition = document.startViewTransition(async () => {
         await ready
@@ -60,10 +84,16 @@ export default function RouteTransition({ children }: { children: React.ReactNod
         reveal()
         cancel = undefined
         pending.current = null
+        window.removeEventListener("scroll", settle)
         delete root.dataset.routeHistory
+        root.removeAttribute("data-author-leaves")
       }
       cancel = stop
-      transition.ready.then(() => clearTimeout(timer), cleanup)
+      window.addEventListener("scroll", settle, { passive: true })
+      transition.ready.then(() => {
+        clearTimeout(timer)
+        settle()
+      }, cleanup)
       transition.finished.then(cleanup, cleanup)
     }
 

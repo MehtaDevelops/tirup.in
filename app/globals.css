@@ -2127,9 +2127,14 @@ html[data-tint] {
 [data-author-face] { view-transition-name: author-face; }
 [data-author-name] { view-transition-name: author-name; }
 [data-author-face], [data-author-name] { view-transition-class: author; }
+/* Scrolled out of view: nothing to carry over, so it stays part of the page
+   instead of flying in from above the screen. */
+html[data-author-away] :is([data-author-face], [data-author-name]) { view-transition-name: none; }
 .masthead { view-transition-name: masthead; }
 .masthead-space { view-transition-name: notice; }
 .masthead, .masthead-space { view-transition-class: chrome; }
+/* Restore the old position at once: smooth scrolling here drags the whole page. */
+html[data-route-history] { scroll-behavior: auto !important; }
 html[data-route-history] .route-shell { view-transition-name: history; }
 html[data-route-history="return"] .route-shell { view-transition-class: return; }
 html[data-route-history="enter"] .route-shell { view-transition-class: route; }
@@ -2144,31 +2149,35 @@ html[data-route-history="enter"] .route-shell { view-transition-class: route; }
   height: 100%;
   animation-duration: 300ms;
 }
+::view-transition-old(.author):only-child { animation: route-leave 110ms ease-out both; }
+::view-transition-new(.author):only-child { animation: route-arrive 320ms 110ms var(--ease-settle) both; }
+html[data-author-leaves]::view-transition-group(.author) { animation-duration: 110ms; animation-timing-function: step-end; }
+html[data-route-history="return"]::view-transition-old(.author) { --route-direction: -1; }
+html[data-author-leaves]::view-transition-old(.author) { animation: route-leave 110ms ease-out both; }
 ::view-transition-group(.chrome) { z-index: 1; animation: none; }
 ::view-transition-old(.chrome):not(:only-child) { display: none; }
 ::view-transition-new(.chrome):not(:only-child) { animation: none; }
+/* The next page starts at the top, but the reader may have clicked from far
+   down. Hold the old page exactly where it was until it has faded, then switch
+   position in one step while nothing is visible. */
 ::view-transition-group(.next-detail), ::view-transition-group(.detail), ::view-transition-group(.return), ::view-transition-group(.route) {
-  animation: none;
+  animation-duration: var(--leave, 110ms);
+  animation-timing-function: step-end;
 }
 ::view-transition-old(.detail), ::view-transition-old(.return), ::view-transition-old(.chrome):only-child {
-  animation: route-leave 135ms ease-out both;
+  animation: route-leave 110ms ease-out both;
 }
 ::view-transition-new(.detail), ::view-transition-new(.return), ::view-transition-new(.chrome):only-child {
-  animation: route-arrive 315ms 128ms var(--ease-settle) both;
+  animation: route-arrive 320ms 110ms var(--ease-settle) both;
 }
-::view-transition-old(.route) { animation: route-leave 100ms ease-out both; }
-::view-transition-new(.route) { animation: route-arrive 230ms 85ms var(--ease-settle) both; }
+::view-transition-group(.route) { --leave: 90ms; }
+::view-transition-old(.route) { animation: route-leave 90ms ease-out both; }
+::view-transition-new(.route) { animation: route-arrive 240ms 90ms var(--ease-settle) both; }
 ::view-transition-old(.return), ::view-transition-new(.return) {
   --route-direction: -1;
 }
-::view-transition-old(.next-detail) { animation: detail-out 145ms ease-out both; }
-::view-transition-new(.next-detail) { animation: detail-in 320ms 115ms var(--ease-settle) both; }
-@keyframes detail-out {
-  to { opacity: 0; translate: -12px 0; }
-}
-@keyframes detail-in {
-  from { opacity: 0; translate: 16px 0; }
-}
+::view-transition-old(.next-detail) { animation: route-leave 110ms ease-out both; }
+::view-transition-new(.next-detail) { animation: route-arrive 340ms 110ms var(--ease-settle) both; }
 @keyframes route-leave {
   to { opacity: 0; translate: 0 calc(-8px * var(--route-direction, 1)); }
 }
