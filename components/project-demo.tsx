@@ -1,5 +1,5 @@
-import { Check, ScanLine, Mic, Columns2 } from "lucide-react"
-import { SiAnthropic, SiGooglegemini, SiX } from "react-icons/si"
+import { Check, Globe2, Mic } from "lucide-react"
+import { SiAnthropic, SiGooglegemini, SiMeta, SiX } from "react-icons/si"
 import styles from "./project-demo.module.css"
 
 // File discovery on tirup.in, separate from the weighted readiness score.
@@ -8,35 +8,43 @@ const files = ["robots.txt", "sitemap.xml", "llms.txt", "openapi.json"]
 function Scan() {
   return (
     <>
-      <span className={styles.heading}><ScanLine />Scan tirup.in</span>
+      <span className={styles.bar}><span><Globe2 />tirup.in</span>Site scan</span>
       <span className={styles.report}>
-        <span className={styles.ring}>{files.length}<span>files</span></span>
+        <span className={styles.ring}>
+          <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="6">
+            <circle cx="50" cy="50" r="46" pathLength="100" strokeDasharray="23 2" />
+          </svg>
+          {files.length}<span>files found</span>
+        </span>
         <span className={styles.files}>
           {files.map(file => <span key={file}>{file}<Check /></span>)}
         </span>
       </span>
-      <span className={styles.result}>AI crawlers can access the homepage</span>
     </>
   )
 }
 
 // ModelRegistry prices per million tokens, December 2026.
 const models = [
-  { Icon: SiAnthropic, name: "Claude Fable 5.2", price: "$8 / $40" },
-  { Icon: SiGooglegemini, name: "Gemini 4 Carbon", price: "$4 / $20" },
-  { Icon: SiX, name: "Grok 4.7", price: "$2 / $6" },
+  { Icon: SiAnthropic, name: "Claude Fable 5.2", price: "$8 / $40", source: "anthropic.com" },
+  { Icon: SiGooglegemini, name: "Gemini 4 Carbon", price: "$4 / $20", source: "deepmind.google" },
+  { Icon: SiX, name: "Grok 4.7", price: "$2 / $6", source: "x.ai" },
+  { Icon: SiMeta, name: "Muse Wonder", price: "$4 / $20", source: "ai.meta.com" },
 ]
 
 function Compare() {
   return (
     <>
-      <span className={styles.heading}><Columns2 />Compare AI models</span>
+      <span className={styles.bar}><span>Model</span>In / out per 1M tokens</span>
       <span className={styles.prices}>
-        {models.map(({ Icon, name, price }) => (
-          <span key={name}><Icon />{name}<span>{price}</span></span>
+        {models.map(({ Icon, name, price, source }) => (
+          <span key={name}>
+            <Icon />
+            <span className={styles.label}><span>{name}</span><span>{source}</span></span>
+            {price}
+          </span>
         ))}
       </span>
-      <span className={styles.result}>Input / output price per million tokens</span>
     </>
   )
 }
@@ -49,11 +57,15 @@ const levels = [
 function Dictate() {
   return (
     <>
-      <span className={styles.heading}><Mic />Hold Right Ctrl</span>
-      <span className={styles.wave}>
-        {levels.map((level, index) => <i key={index} style={{ height: level + "%" }} />)}
+      <span className={styles.bar}><span><Mic />Hold Right Ctrl</span>Offline</span>
+      <span className={styles.voice}>
+        <span className={styles.wave}>
+          {levels.map((level, index) => (
+            <i key={index} style={{ height: level + "%", animationDelay: -((index * 73) % 320) + "ms" }} />
+          ))}
+        </span>
+        <span className={styles.transcript}>Let’s move the review to Friday.</span>
       </span>
-      <span className={styles.result}>Let’s move the review to Friday.<i /></span>
     </>
   )
 }
