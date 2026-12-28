@@ -2164,8 +2164,13 @@ html[data-author-leaves]::view-transition-group(.author) { animation-duration: 1
 html[data-route-history="return"]::view-transition-old(.author) { --route-direction: -1; }
 html[data-author-leaves]::view-transition-old(.author) { animation: route-leave 110ms ease-out both; }
 ::view-transition-group(.chrome) { z-index: 1; animation: none; }
-::view-transition-old(.chrome):not(:only-child) { display: none; }
-::view-transition-new(.chrome):not(:only-child) { animation: none; }
+/* Show one copy only: two stacked copies make translucent text look bold.
+   Chrome parses :not(:only-child) on a view-transition pseudo but never
+   matches it, so hide the shared old copy by default and let the
+   :only-child rules below fade the lone side in or out. */
+::view-transition-old(.chrome) { animation: none; opacity: 0; }
+::view-transition-new(.chrome) { animation: none; }
+::view-transition-old(.chrome):only-child { opacity: 1; }
 /* The next page starts at the top, but the reader may have clicked from far
    down. Hold the old page exactly where it was until it has faded, then switch
    position in one step while nothing is visible. */
