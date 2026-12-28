@@ -2109,8 +2109,10 @@ html[data-tint] {
   .effect-dots button:hover { transform: scale(1.2); }
 }
 @media (pointer:coarse) {
-  .effect-dots { gap: 1.5rem; padding-left: .75rem; }
-  .effect-dots button::after { inset: -.75rem; }
+  /* Same 8px gap as desktop. Tap areas meet halfway between dots and grow
+     where there is room: up, down and out from the first dot. */
+  .effect-dots button::after { inset: -17px -4px; }
+  .effect-dots > :first-child button::after { left: -20px; }
 }
 
 .work-preview {
