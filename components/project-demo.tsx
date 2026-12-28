@@ -67,7 +67,7 @@ const models = [
 
 function Compare() {
   return (
-    <>
+    <span className={styles.registry}>
       <span className={styles.bar}><span>Model</span>In / out per 1M tokens</span>
       <span className={styles.prices}>
         {models.map(({ Icon, name, price, source }) => (
@@ -78,7 +78,7 @@ function Compare() {
           </span>
         ))}
       </span>
-    </>
+    </span>
   )
 }
 
