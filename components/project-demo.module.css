@@ -1,47 +1,77 @@
 .stage {
-  --rule: color-mix(in srgb, var(--fg) 14%, transparent);
+  --rule: color-mix(in srgb, var(--fg) 12%, transparent);
   display: grid;
-  grid-template-rows: 72% 28%;
+  grid-template-rows: 26% 1fr 26%;
   container-type: inline-size;
   aspect-ratio: 1.65;
-  overflow: hidden;
-  border-radius: 14px;
   border: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--fg) 4%, var(--bg));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
   color: var(--fg);
+  line-height: 1.2;
 }
-.stage > svg {
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-.stage text {
-  fill: currentColor;
-  stroke: none;
-  font-size: 14px;
-  font-weight: 550;
-  letter-spacing: -.025em;
-}
-.code text { font: 13px var(--font-jetbrains-mono), monospace; }
-.paper { fill: var(--bg); }
-.side { fill: color-mix(in srgb, var(--fg) 22%, var(--bg)); }
-.rule { stroke: currentColor; opacity: .25; stroke-width: 1; }
-.solid { fill: currentColor; }
-.reverse { stroke: var(--bg); stroke-width: 2.5; }
-.wave { stroke-width: 2.3; }
-.caption {
+.stage svg { width: 5cqw; height: 5cqw; }
+.heading, .result {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin-inline: 6cqw;
-  border-top: 1px solid var(--rule);
-  font-size: 4.3cqw;
-  font-weight: 500;
+  justify-content: center;
+  font-size: 4.2cqw;
   letter-spacing: -.02em;
 }
-.caption svg { width: 5cqw; height: 5cqw; margin-right: 2cqw; }
-.caption i { height: 1.15em; border-right: 1.5px solid; margin-left: .6cqw; }
+.heading { gap: 2cqw; font-weight: 550; }
+.result {
+  border-top: 1px solid var(--rule);
+  background: var(--bg);
+  border-radius: 0 0 12px 12px;
+}
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9cqw 3cqw;
+}
+.ring {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 25cqw;
+  aspect-ratio: 1;
+  border: 1.5cqw solid currentColor;
+  border-radius: 50%;
+  font-size: 9cqw;
+  line-height: 1;
+  font-weight: 550;
+}
+.ring span { font-size: 3.8cqw; font-weight: 400; }
+.files {
+  display: grid;
+  gap: 1.6cqw;
+  width: 47cqw;
+  font: 4cqw/1.15 var(--font-jetbrains-mono), monospace;
+}
+.files > span, .prices > span {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+}
+.files svg, .prices > span > span { margin-left: auto; }
+.prices {
+  display: grid;
+  padding: 0 5cqw 2.5cqw;
+  font-size: 4.2cqw;
+  font-variant-numeric: tabular-nums;
+}
+.prices > span { padding-inline: 3cqw; }
+.prices > span:nth-child(2) {
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 1.6cqw;
+}
+.wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 5cqw 9cqw;
+}
+.wave i { width: 1cqw; border-radius: 1cqw; background: currentColor; }
+.result i { height: 1.15em; border-right: 1.5px solid; margin-left: .6cqw; }
