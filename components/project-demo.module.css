@@ -1,4 +1,5 @@
 .stage {
+  --on: 0;
   --rule: color-mix(in srgb, var(--fg) 12%, transparent);
   display: grid;
   grid-template-rows: 24% 1fr;
@@ -11,7 +12,7 @@
   line-height: 1.2;
   letter-spacing: -.015em;
 }
-.bar, .bar > span, .files > span, .prices > span {
+.bar, .bar > span, .prices > span {
   display: flex;
   align-items: center;
   gap: 2.4cqw;
@@ -24,33 +25,7 @@
   font-size: 3.9cqw;
 }
 .bar > span { font-size: 4.4cqw; font-weight: 550; color: var(--fg); }
-.stage svg { width: 5cqw; height: 5cqw; }
-.report {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: 6cqw;
-}
-.ring {
-  position: relative;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  width: 31cqw;
-  aspect-ratio: 1;
-  font-size: 10cqw;
-  font-weight: 550;
-  line-height: 1;
-}
-.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ring span { margin-top: 1cqw; font-size: 3.7cqw; font-weight: 400; }
-.files {
-  display: grid;
-  gap: 3.4cqw;
-  width: 49cqw;
-  font: 4cqw/1.2 var(--font-jetbrains-mono), monospace;
-}
-.files svg { margin-left: auto; }
+.bar svg, .prices svg { width: 5cqw; height: 5cqw; }
 .prices {
   display: grid;
   padding: 2cqw 3cqw;
@@ -61,27 +36,194 @@
 .label { display: grid; margin-right: auto; overflow: hidden; }
 .label > span { grid-area: 1 / 1; }
 .label > span + span { transform: translateY(110%); }
-.voice { display: grid; justify-items: center; align-content: center; gap: 6cqw; }
-.wave {
+
+.report, .dictation {
+  grid-row: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  font-size: 4cqw;
+}
+.report .bar { height: 24%; }
+/* ---------- Agent Ready ---------- */
+.score {
+  position: absolute;
+  left: 5cqw;
+  top: 21.5cqw;
+  width: 32cqw;
+  aspect-ratio: 1;
+}
+.score svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.score circle { fill: none; stroke-width: 7; stroke-dasharray: var(--span) 100px; }
+.score .track { stroke: var(--rule); }
+.score .held { stroke: var(--fg); }
+.score .earned {
+  stroke: var(--fg);
+  stroke-dasharray: calc(var(--span) * var(--on)) 100px;
+  transition: stroke-dasharray 520ms var(--ease-settle);
+}
+.total {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 10cqw;
+  font-weight: 560;
+  letter-spacing: -.045em;
+}
+.total > span {
+  grid-area: 1 / 1;
+  opacity: var(--on);
+  transform: translateY(calc((1 - var(--on)) * 2.4cqw));
+  transition: opacity 160ms ease-out, transform 320ms var(--ease-settle);
+}
+.total > span:first-child {
+  opacity: calc(1 - var(--on));
+  transform: translateY(calc(var(--on) * -2.4cqw));
+}
+.questions {
+  position: absolute;
+  left: 42cqw;
+  right: 6cqw;
+  top: 17cqw;
+  display: grid;
+  grid-auto-rows: 8.2cqw;
+}
+.questions > span {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 84cqw;
-  height: 18cqw;
+  white-space: nowrap;
 }
-.wave i { width: 1cqw; border-radius: 1cqw; background: currentColor; }
-.transcript { border-right: 1.5px solid; padding-right: .5cqw; font-size: 4.6cqw; }
+.questions > span + span { border-top: 1px solid var(--rule); }
+.questions .open { font-weight: 600; }
+.result { display: grid; place-items: center end; }
+.result > * { grid-area: 1 / 1; }
+.result svg { width: 3.8cqw; height: 3.8cqw; color: var(--text-secondary); }
+.open .result svg {
+  color: var(--fg);
+  opacity: var(--on);
+  transform: scale(calc(.6 + var(--on) * .4));
+  transition: opacity 120ms ease-out, transform 260ms var(--ease-settle);
+}
+.fix {
+  padding: .9cqw 1.5cqw;
+  border-radius: 1cqw;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 3.5cqw;
+  opacity: calc(1 - var(--on));
+  transition: opacity 120ms ease-out;
+}
 
+.dictation {
+  --deck: color-mix(in srgb, var(--fg) 9%, var(--bg));
+  --cap-side: color-mix(in srgb, var(--fg) 22%, var(--bg));
+}
+/* ---------- Draft ---------- */
+.field {
+  position: absolute;
+  inset: 5cqw 6cqw auto;
+  display: flex;
+  align-items: center;
+  height: 14cqw;
+  padding: 0 4cqw;
+  border-radius: 2.6cqw;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  font-size: 4.3cqw;
+  white-space: nowrap;
+}
+.prompt { position: absolute; left: 5cqw; color: var(--text-secondary); opacity: calc(1 - var(--on)); transition: opacity 90ms ease-out; }
+.words { display: flex; }
+.words > span { position: relative; margin-right: .26em; opacity: var(--on); transition: opacity 70ms linear; }
+.caret {
+  position: absolute;
+  top: 50%;
+  width: max(1px, .5cqw);
+  height: 5.4cqw;
+  margin: -2.7cqw 0 0 .5cqw;
+  background: var(--fg);
+  opacity: 0;
+}
+.words > .caret { left: 3.4cqw; margin-left: 0; opacity: calc(1 - var(--on)); }
+.words > span:last-child .caret { opacity: var(--on); }
+.meter { display: flex; align-items: center; gap: .8cqw; height: 6.4cqw; margin-left: auto; }
+.meter > span {
+  width: .85cqw;
+  border-radius: 1cqw;
+  background: var(--fg);
+  opacity: calc(.28 + var(--on) * .72);
+  transform: scaleY(calc(.25 + var(--on) * .55));
+  transition: transform 200ms var(--ease-settle), opacity 200ms ease-out;
+}
+.dictation::before {
+  content: "";
+  position: absolute;
+  inset: 24cqw 6cqw -4cqw -4cqw;
+  border-radius: 0 3cqw 0 0;
+  background: var(--deck);
+  border: 1px solid var(--rule);
+}
+.keys {
+  position: absolute;
+  top: 26cqw;
+  right: 8cqw;
+  display: flex;
+  gap: 1.4cqw;
+}
+.keys + .keys { top: 42.4cqw; }
+.key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+  width: 16cqw;
+  height: 14cqw;
+  padding: 2.4cqw 2.6cqw;
+  border-radius: 2.2cqw;
+  background: var(--bg);
+  box-shadow: 0 1.1cqw 0 var(--cap-side), inset 0 0 0 1px var(--rule);
+  color: var(--text-secondary);
+  font-size: 3.5cqw;
+}
+.key b { font-weight: 500; }
+.key svg { width: 4cqw; height: 4cqw; }
+.keys .key:last-child { width: 34cqw; }
+.keys + .keys .key:last-child { width: 27cqw; }
+.keys + .keys .key:first-child { width: 40cqw; }
+.keys + .keys .key:nth-child(2) { width: 19.6cqw; }
+.key.hold {
+  --cap-side: color-mix(in srgb, var(--fg) 70%, var(--bg));
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(calc(var(--on) * .9cqw));
+  box-shadow: 0 calc(1.1cqw - var(--on) * .9cqw) 0 var(--cap-side), inset 0 1px 0 var(--rule);
+  transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+}
+
+
+@keyframes speak {
+  from { transform: scaleY(.3); }
+  to { transform: scaleY(1); }
+}
+@keyframes caret-pass {
+  from, to { opacity: 1; }
+}
+
+/* No hover, or no motion wanted: show the finished picture. */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .stage { --on: 1; }
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  :global(.feature-link:is(:hover,:focus-visible)) .ring svg {
-    animation: scan 480ms ease-out;
+  :global(a:is(:hover,:focus-visible)) .stage { --on: 1; }
+  /* Delays only on the way in; leaving is immediate. */
+  :global(a:is(:hover,:focus-visible)) .words > span { transition-delay: calc(60ms + var(--order) * 95ms); }
+  :global(a:is(:hover,:focus-visible)) .words > span:not(:last-child) .caret {
+    animation: caret-pass 95ms linear calc(60ms + var(--order) * 95ms);
   }
-  :global(.feature-link:is(:hover,:focus-visible)) .files svg {
-    animation: confirm 180ms ease-out var(--delay, 0ms) backwards;
-  }
-  .files > span:nth-child(2) svg { --delay: 90ms; }
-  .files > span:nth-child(3) svg { --delay: 180ms; }
-  .files > span:nth-child(4) svg { --delay: 270ms; }
+  :global(a:is(:hover,:focus-visible)) .meter > span { animation: speak 400ms ease-in-out 6 alternate; }
   .label > span { transition: transform 160ms ease-out; }
   .prices > span:hover,
   :global(.feature-link:focus-visible) .prices > span:nth-child(2) {
@@ -90,25 +232,4 @@
   }
   .prices > span:hover .label > span { transform: translateY(-110%); }
   .prices > span:hover .label > span + span { transform: translateY(0); }
-  :global(.feature-link:is(:hover,:focus-visible)) .wave i {
-    animation-name: speak; animation-duration: 320ms; animation-iteration-count: 4; animation-direction: alternate;
-  }
-  :global(.feature-link:is(:hover,:focus-visible)) .transcript {
-    animation: dictate 740ms steps(24);
-  }
-}
-@keyframes scan {
-  from { stroke-dasharray: 0 25; }
-  to { stroke-dasharray: 23 2; }
-}
-@keyframes confirm {
-  from { opacity: 0; transform: translateY(2px); }
-}
-@keyframes speak {
-  from { transform: scaleY(.35); }
-  to { transform: scaleY(1); }
-}
-@keyframes dictate {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
 }
