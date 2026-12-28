@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import SiteFooter from "@/components/site-footer"
 
 export const metadata: Metadata = {
@@ -59,24 +57,22 @@ const availableFor = [
 
 export default function ContactPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
-      <section className="section px-6 md:px-20 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+    <main className="relative flex flex-1 flex-col">
+      <section className="section pb-10 md:pb-12 reading-column">
         <h1 className="sr-only">Contact Tirup Mehta</h1>
 
         {/* Intro */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               Open to well-scoped freelance work, technical collaboration, and conversations
               about frontend architecture, web security, and cryptographic system design.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Channels: same row rhythm as /work and /writing (index, title / handle, note) */}
-        <TextWithBlur delay={100}>
+        <div className="relative">
           <div className="flex flex-col">
             {channels.map((ch, index) => {
               const external = !ch.href.startsWith("mailto:")
@@ -120,10 +116,10 @@ export default function ContactPage() {
               )
             })}
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Available for */}
-        <TextWithBlur delay={150}>
+        <div className="relative">
           <div className="border-t border-line-1 mt-6 pt-2">
             <h2 className="eyebrow mb-4">
               Available for
@@ -134,7 +130,7 @@ export default function ContactPage() {
               ))}
             </ul>
           </div>
-        </TextWithBlur>
+        </div>
       </section>
 
       <SiteFooter />

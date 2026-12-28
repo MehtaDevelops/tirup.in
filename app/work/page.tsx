@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
 import WorkList from "@/components/work-list"
 import { projectsList as projects } from "@/lib/projects-data"
 import { PROJECT_SHOTS } from "@/lib/project-shots"
@@ -17,17 +16,13 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
+    <main className="relative flex flex-1 flex-col">
       {/* Projects Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">Selected Work &amp; Projects</h1>
         <div className="space-y-4 lede max-w-3xl mb-6">
           <p>
-            Selected products and tools I have designed and built, from a public AI model
-            registry and on-device dictation to security libraries and browser utilities.
-            Each entry links to a short case page with the build notes.
+            Products, libraries and tools I’ve built. Open a project for screenshots, technical decisions and build notes.
           </p>
         </div>
         <WorkList

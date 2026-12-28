@@ -13,9 +13,6 @@ import { useCallback, useEffect, useRef, useState } from "react"
 //  - Transient reactions acknowledge an action, then hand back to base.
 //  - A single revert timer + reaction token means rapid clicks can never
 //    stack timers or flicker between faces.
-//  - Every change fades through the circle background (clean white
-//    dissolve): quick 220ms pop for reactions, slow 700ms for section
-//    changes.
 //  - Alive but calm: looks up during fast scrolls, greets with coffee in
 //    the morning, adjusts its glasses when left alone, and blinks.
 //  - Idle / tab-away states are sticky until the visitor returns.
@@ -136,7 +133,7 @@ export default function ExpressionAvatar({
   const lastReactionAt = useRef(0)
   const clickCount = useRef(0)
   const firstRoute = useRef(true)
-  const slowNext = useRef(false) // route changes dissolve slowly, never pop
+  const currentFace = useRef(expr)
   const hourRef = useRef<number | null>(null)
   const baseRef = useRef<Expr>(base)
   baseRef.current = base
@@ -169,8 +166,8 @@ export default function ExpressionAvatar({
   )
 
   const settle = useCallback(() => {
-    sticky.current = false
     show(baseRef.current)
+    sticky.current = false
   }, [show])
 
   useEffect(() => {
@@ -202,14 +199,13 @@ export default function ExpressionAvatar({
     const h = new Date().getHours()
     hourRef.current = h
     setHour(h)
-    // Greet only once per session: the landing page says hi, later route
-    // changes (/work, /skills, …) mount a fresh avatar that stays quiet.
+    // Greet once per session.
     let greeted = false
     try {
       greeted = sessionStorage.getItem("avatar-greeted") === "1"
     } catch { /* ignore */ }
     const greetTimer = setTimeout(() => {
-      if (reactionId.current === 0 && !greeted) {
+      if (reactionId.current === 0 && !greeted && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         try { sessionStorage.setItem("avatar-greeted", "1") } catch { /* ignore */ }
         show(isMorningHour(h) ? "drinking" : "waving", 2200)
       }
@@ -221,29 +217,26 @@ export default function ExpressionAvatar({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // ── Route (or nightfall) change: slow dissolve to the new base ────────
+  // ── Route (or nightfall) change: use the new base ────────
   useEffect(() => {
     if (firstRoute.current) {
       firstRoute.current = false
       return
     }
-    slowNext.current = true
     show(baseRef.current)
     sticky.current = false
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, base])
 
-  // Consume the slow flag after the render it was set for.
-  useEffect(() => {
-    slowNext.current = false
-  })
+  // Reactions should not tear down the global listeners or reset the idle clock.
+  useEffect(() => { currentFace.current = expr }, [expr])
 
   // ── Global behaviour listeners (interactive instance only) ───────────
   useEffect(() => {
     if (!interactive) return
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    const ambient = !reduced && finePointer
+    const ambient = () => !motion.matches && finePointer
     let idleTimer: ReturnType<typeof setTimeout> | null = null
     let microTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -256,10 +249,11 @@ export default function ExpressionAvatar({
 
     const armIdle = () => {
       clearIdleTimers()
+      if (!ambient()) return
       const budget = hourRef.current !== null && isNightHour(hourRef.current) ? NIGHT_IDLE_MS : IDLE_MS
       // Left alone a while: adjust glasses once, a small alive moment.
       microTimer = setTimeout(() => {
-        if (!sticky.current && !document.hidden) show("adjusting", 2200)
+        if (ambient() && !sticky.current && !document.hidden) show("adjusting", 2200)
       }, Math.round(budget * 0.66))
       // Left alone longer: fall asleep until the visitor returns.
       idleTimer = setTimeout(() => {
@@ -273,7 +267,7 @@ export default function ExpressionAvatar({
 
     const wake = () => {
       armIdle()
-      if (sticky.current && expr === "sleepy") {
+      if (sticky.current && currentFace.current === "sleepy") {
         // Visitor is back: a quick surprised blink, then base.
         show("surprised", 1000)
       }
@@ -287,7 +281,7 @@ export default function ExpressionAvatar({
     let burstTimer: ReturnType<typeof setTimeout> | null = null
     const onWheel = (e: WheelEvent) => {
       armIdle()
-      if (reduced || sticky.current) return
+      if (motion.matches || sticky.current) return
       burst += Math.abs(e.deltaY) + Math.abs(e.deltaX)
       if (burstTimer) clearTimeout(burstTimer)
       burstTimer = setTimeout(() => {
@@ -307,10 +301,10 @@ export default function ExpressionAvatar({
       blinkTimer = setTimeout(
         () => {
           if (
-            ambient &&
+            ambient() &&
             document.visibilityState === "visible" &&
             Date.now() - lastReactionAt.current > 8000 &&
-            expr !== "sleepy"
+            currentFace.current !== "sleepy"
           ) {
             imgRef.current?.animate(
               [{ transform: "scaleY(1)" }, { transform: "scaleY(0.06)", offset: 0.5 }, { transform: "scaleY(1)" }],
@@ -322,9 +316,9 @@ export default function ExpressionAvatar({
         18000 + Math.random() * 12000,
       )
     }
-    if (ambient) scheduleBlink()
+    if (finePointer) scheduleBlink()
 
-    // Same-app link clicks hand off to the route dissolve: reacting here
+    // Same-app link clicks hand off to the route change: reacting here
     // too would flash a face for a microsecond before navigation swaps it.
     const willNavigate = (t: HTMLElement | null) => {
       const anchor = t?.closest?.("a") as HTMLAnchorElement | null
@@ -344,7 +338,7 @@ export default function ExpressionAvatar({
     const onClick = (e: MouseEvent) => {
       const t = e.target as HTMLElement | null
       if (rootRef.current?.contains(t)) return // avatar handles its own clicks
-      if (willNavigate(t)) return // route dissolve owns this one
+      if (willNavigate(t)) return // route change owns this one
       const interactive = t?.closest?.("a, button, [role='button']") ?? null
       if (!interactive) return // ignore dead-space clicks: no flicker
       const now = Date.now()
@@ -373,7 +367,7 @@ export default function ExpressionAvatar({
           clearRevert()
           sticky.current = true
           setExpr("thinking")
-        } else if (sticky.current && expr === "thinking") {
+        } else if (sticky.current && currentFace.current === "thinking") {
           settle()
         }
       }, 450)
@@ -391,6 +385,7 @@ export default function ExpressionAvatar({
       }
     }
 
+    motion.addEventListener("change", armIdle)
     document.addEventListener("pointerdown", onPointerDown)
     document.addEventListener("keydown", onKeyDown)
     document.addEventListener("wheel", onWheel, { passive: true })
@@ -404,6 +399,7 @@ export default function ExpressionAvatar({
       if (burstTimer) clearTimeout(burstTimer)
       if (blinkTimer) clearTimeout(blinkTimer)
       if (selTimer) clearTimeout(selTimer)
+      motion.removeEventListener("change", armIdle)
       document.removeEventListener("pointerdown", onPointerDown)
       document.removeEventListener("keydown", onKeyDown)
       document.removeEventListener("wheel", onWheel)
@@ -413,8 +409,7 @@ export default function ExpressionAvatar({
       document.removeEventListener("selectionchange", onSelection)
       document.removeEventListener("visibilitychange", onVisibility)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expr])
+  }, [interactive, clearRevert, show, settle])
 
   // ── Avatar's own interactions ──────────────────────────────────────────
   const onAvatarEnter = () => {
@@ -446,7 +441,6 @@ export default function ExpressionAvatar({
   // blink effect animates the img's own transform), so nothing shifts
   // after the image is visible.
   const nudged = NUDGE_DOWN.has(expr)
-  const slow = slowNext.current
 
   return (
     <div
@@ -465,7 +459,7 @@ export default function ExpressionAvatar({
         style={{ width: size, height: size }}
         className="rounded-full overflow-hidden border border-line-2 bg-[var(--bg)] dark:bg-zinc-900 aspect-square"
       >
-        <div className={nudged ? "h-full w-full scale-[1.09] translate-y-[2px]" : "h-full w-full"}>
+        <div className={nudged ? "avatar-face h-full w-full scale-[1.09] translate-y-[2px]" : "avatar-face h-full w-full"}>
         {/* No key on purpose: the same <img> element swaps src, so the old
             face stays painted until the new one decodes: never a blank gap.
             (key={expr} unmounted first = the disappear-reappear glitch.) */}
@@ -483,7 +477,7 @@ export default function ExpressionAvatar({
           priority={interactive && size >= 40}
           draggable={false}
           style={nudged ? { objectPosition: "50% 62%" } : undefined}
-          className={`h-full w-full object-cover motion-reduce:animate-none${slow ? " animate-expression-slow" : " animate-expression-in"}`}
+          className="h-full w-full object-cover"
         />
         </div>
       </div>

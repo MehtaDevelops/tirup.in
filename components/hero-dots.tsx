@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
 import dynamic from "next/dynamic"
 import { createPortal } from "react-dom"
-import TextWithBlur from "@/components/text-with-blur"
 import ThemeTintPicker from "@/components/theme-tint-picker"
 import { applyTint, clearTint, getStoredTint } from "@/lib/theme-tint"
 import {
@@ -266,8 +265,8 @@ export default function HeroDots() {
 
   return (
     <>
-      <TextWithBlur delay={350}>
-        <div className="flex gap-[8px] mt-8 pl-1 select-none items-center" role="group" aria-label="Theme, music and visual effects">
+      <div className="relative">
+        <div className="effect-dots flex gap-[8px] mt-8 pl-1 select-none items-center" role="group" aria-label="Theme, music and visual effects">
           <div
             ref={tintAnchorRef}
             className="relative flex items-center"
@@ -341,7 +340,7 @@ export default function HeroDots() {
             </div>
           )}
         </div>
-      </TextWithBlur>
+      </div>
       {tintOpen && typeof document !== "undefined" && createPortal(
         <div
           ref={tintPanelRef}

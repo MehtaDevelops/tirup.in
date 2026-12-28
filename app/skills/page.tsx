@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
 import SkillsSection from "@/components/skills-section"
 import SiteFooter from "@/components/site-footer"
 
@@ -12,11 +11,9 @@ export const metadata: Metadata = {
 
 export default function SkillsPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
+    <main className="relative flex flex-1 flex-col">
       {/* Skills Section */}
-      <section className="section pb-10 md:pb-12 max-w-4xl mx-auto w-full px-6 md:px-20">
+      <section className="section pb-10 md:pb-12 reading-column">
         <h1 className="sr-only">Technical Skills</h1>
         <div className="space-y-4 lede max-w-3xl mb-4">
           <p>

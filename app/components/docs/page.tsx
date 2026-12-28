@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { CodeDemo } from "@/components/library/code-demo"
 import { SITE, installCommand, namespaceAddCommand } from "@/lib/components-site"
@@ -90,10 +89,10 @@ export default function DocsPage() {
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-6 max-w-4xl mx-auto w-full">
+      <div className="section pt-6 sm:pt-8 md:pt-10 pb-6 reading-column">
 
         {/* Breadcrumb: same as writing detail pages */}
-        <TextWithBlur>
+        <div className="relative">
           <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-4 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div className="shrink-0">
@@ -108,17 +107,17 @@ export default function DocsPage() {
             <span aria-hidden="true" className="text-ink-4 select-none">›</span>
             <span className="truncate max-w-[200px] sm:max-w-xs text-ink-3">Docs</span>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Title: same display treatment as every page title */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
             Installing my components
           </h1>
-        </TextWithBlur>
+        </div>
 
         {/* Meta row: same as writing detail pages */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-ink-3 mb-3">
             <span className="font-medium text-ink">Components</span>
             <span className="select-none text-ink-4">/</span>
@@ -126,10 +125,10 @@ export default function DocsPage() {
             <span className="select-none text-ink-4">/</span>
             <span className="tabular-nums">2 min read</span>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Separator line: same as writing detail pages */}
-        <TextWithBlur delay={80}>
+        <div className="relative">
           <div className="border-b border-line-2 mb-4 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             <div className="flex min-w-0 flex-wrap gap-2">
               {["shadcn", "registry", "guide"].map((tag) => (
@@ -145,23 +144,23 @@ export default function DocsPage() {
               <span className="link-hover pb-0.5">All components</span>
             </Link>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Intro: prose in the article voice */}
-        <TextWithBlur delay={100}>
+        <div className="relative">
           <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               From zero to a running component in under a minute. No setup, no
               config, one command per component.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Numbered sections: same corridor system as everywhere else.
             Code takes the full-width row: the corridor's content column is
             sized for prose, and commands only read right at article width. */}
         <div className="flex flex-col">
-          <TextWithBlur>
+          <div className="relative">
             <div className="border-t border-line-2 py-4">
               <div className="flex items-baseline gap-2">
                 <span className="tabular-nums text-xs text-ink-3 select-none">
@@ -188,10 +187,10 @@ export default function DocsPage() {
                 </p>
               </div>
             </div>
-          </TextWithBlur>
+          </div>
 
           {STEPS.map((s) => (
-            <TextWithBlur key={s.title}>
+            <div key={s.title} className="relative">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 border-t border-line-2 py-4">
                 <div className="col-span-1 flex items-baseline gap-2">
                   <span className="tabular-nums text-xs text-ink-3 select-none">
@@ -205,7 +204,7 @@ export default function DocsPage() {
                   </p>
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
           ))}
 
         </div>

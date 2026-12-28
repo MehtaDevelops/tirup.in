@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import SiteFooter from "@/components/site-footer"
 
 export const metadata: Metadata = {
@@ -31,15 +29,13 @@ const components = [
 
 export default function AllComponentsPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
+    <main className="relative flex flex-1 flex-col">
       {/* Components index: same row system as the tools page */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">All Components</h1>
         <div className="flex flex-col">
           {components.map((component, index) => (
-            <TextWithBlur key={component.slug} delay={index * 50}>
+            <div key={component.slug} className="relative">
               <Link
                 href={component.slug}
                 className={`group block ${index === 0 ? "pb-4" : "py-4 border-t"} border-line-2`}
@@ -60,19 +56,19 @@ export default function AllComponentsPage() {
                   </div>
                 </div>
               </Link>
-            </TextWithBlur>
+            </div>
           ))}
           {/* End of list bottom border */}
           <div className="border-t border-line-2" />
 
-          <TextWithBlur delay={120}>
+          <div className="relative">
             <div className="pt-4">
               <p className="text-sm leading-6 text-ink-3">
                 New components land here as I build them. Each one ships with a
                 live playground and build notes.
               </p>
             </div>
-          </TextWithBlur>
+          </div>
         </div>
       </section>
 

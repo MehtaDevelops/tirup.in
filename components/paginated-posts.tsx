@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import TextWithBlur from '@/components/text-with-blur'
 import ListSpotlight from '@/components/list-spotlight'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
@@ -67,14 +66,13 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
 
   return (
     <div id="blog-posts-list">
-      {/* Animated container keyed by currentPage for transition animation */}
-      <div key={`page-${currentPage}`} className="flex flex-col animate-page-transition">
+      <div key={`page-${currentPage}`} className="flex flex-col">
         {/* ListSpotlight owns the rows: the sibling dimming needs them as
             direct children, so the pagination controls sit outside it. */}
         <ListSpotlight className="flex flex-col list-hover-group">
           {currentPosts.map((post, index) => {
             return (
-              <TextWithBlur key={post.slug} delay={Math.min(index * 20, 100)}>
+              <div key={post.slug} className="relative">
                 <Link
                   href={`/writing/${post.slug}`}
                   className={[
@@ -88,7 +86,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                   ].join(" ")}
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
-                    <h2 className="min-w-0 text-[1.03125rem] leading-7 tracking-[-0.012em] text-pretty text-ink font-normal group-hover:text-accent [transition:color_80ms_ease-out] break-words">
+                    <h2 className="min-w-0 text-base leading-6 tracking-[-0.012em] text-pretty text-ink font-normal group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                       {post.title}
                     </h2>
                     <span className="text-[0.8125rem] tabular-nums leading-5 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">
@@ -96,7 +94,7 @@ export function PaginatedPosts({ posts, pageSize = 10, showEndBorder = true }: P
                     </span>
                   </div>
                 </Link>
-              </TextWithBlur>
+              </div>
             )
           })}
           {/* End border */}

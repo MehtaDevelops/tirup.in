@@ -18,7 +18,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
  *   and leaving all dismiss it.
  */
 
-const SHOW_DELAY_MS = 260
+const SHOW_DELAY_MS = 180
 const GAP = 10
 const MARGIN = 8
 const CARET_PAD = 14
@@ -78,6 +78,7 @@ export default function ThemedTooltip() {
   }, [])
 
   const show = useCallback((el: HTMLElement, label: string) => {
+    if (!el.isConnected) return
     anchorRef.current = el
     openRef.current = true
     setText(label)
@@ -97,7 +98,8 @@ export default function ThemedTooltip() {
     const left = Math.min(Math.max(centerX - w / 2, MARGIN), Math.max(MARGIN, vw - w - MARGIN))
     const fitsAbove = a.top - h - GAP >= MARGIN
     const next: Placement = fitsAbove ? "top" : "bottom"
-    const top = next === "top" ? a.top - h - GAP : a.bottom + GAP
+    const ideal = next === "top" ? a.top - h - GAP : a.bottom + GAP
+    const top = Math.max(MARGIN, Math.min(ideal, window.innerHeight - h - MARGIN))
     const caret = Math.min(Math.max(centerX - left, CARET_PAD), Math.max(CARET_PAD, w - CARET_PAD))
     tip.style.left = `${Math.round(left)}px`
     tip.style.top = `${Math.round(top)}px`

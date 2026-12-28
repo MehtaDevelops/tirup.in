@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import ExpressionAvatar from "@/components/expression-avatar"
-import TextWithBlur from "@/components/text-with-blur"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import SiteFooter from "@/components/site-footer"
 
@@ -18,8 +17,8 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <section className="section flex-1 px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
-        <TextWithBlur>
+      <section className="section flex-1 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
+        <div className="relative">
           <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 select-none">
             <nav
               aria-label="Breadcrumb"
@@ -42,12 +41,11 @@ export default function PrivacyPage() {
 
             <div className="flex items-center h-5 shrink-0">
               <AnimatedThemeToggler
-                variant="circle"
                 className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
               />
             </div>
           </div>
-        </TextWithBlur>
+        </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance !leading-[1.06] text-ink mb-4">
           Privacy Policy

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
-import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import TldrPopup from "@/components/tldr-popup"
@@ -285,10 +284,10 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <main className={`relative min-h-dvh flex flex-col text-[#2b2b22] dark:text-[#f5f2ea] ${tldrText ? "has-tldr-popup" : ""}`}>
-            <div className="section flex-1 px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+            <div className="section flex-1 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
 
         {/* Breadcrumb Header + Theme Switcher on the right */}
-        <TextWithBlur>
+        <div className="relative">
           <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 select-none">
             <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
               <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0">
@@ -306,22 +305,21 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* Right: Theme Switcher */}
             <div className="flex items-center h-5 shrink-0">
               <AnimatedThemeToggler
-                variant="circle"
                 className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
               />
             </div>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Title */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance text-ink mb-4 leading-[1.06] max-w-3xl break-words">
             {safeTitle}
           </h1>
-        </TextWithBlur>
+        </div>
 
         {/* Article Header info */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 text-ink-3 mb-1">
             <span className="font-medium text-ink">{dynamicCategory}</span>
             <span className="select-none text-ink-4">/</span>
@@ -333,10 +331,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               </>
             )}
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Separator line */}
-        <TextWithBlur delay={80}>
+        <div className="relative">
           <div className="border-b border-line-1 mb-6 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             {safeTags.length > 0 && (
               <div className="flex min-w-0 flex-wrap gap-2">
@@ -357,11 +355,11 @@ export default async function BlogPostPage({ params }: PageProps) {
               <span className="link-hover pb-0.5">View on original site</span> <ArrowUpRight size={13} className="opacity-40 -translate-y-[2.5px]" />
             </a>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* TL;DR inline on mobile only: hidden on desktop */}
         {tldrText && !safeContentHtml.includes("tldr-box") && (
-          <TextWithBlur delay={90}>
+          <div className="relative">
             <div className="tldr-box max-w-3xl mb-6 block md:hidden">
               <div className="tldr-header flex items-center gap-2.5 mb-2">
                 <span className="tldr-label">TL;DR</span>
@@ -370,19 +368,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                 {tldrText}
               </p>
             </div>
-          </TextWithBlur>
+          </div>
         )}
 
         {/* Article Content: sanitized and enhanced with copy buttons + AI selection toolbar */}
-        <TextWithBlur delay={120}>
+        <div className="relative">
           <ArticleAiToolbar articleTitle={safeTitle}>
             <BlogContentRenderer html={processBlogHtml(safeContentHtml)} />
           </ArticleAiToolbar>
-        </TextWithBlur>
+        </div>
 
         {/* Related Reading: identical markup to blogs.tirup.in (links stay inside /writing) */}
         {relatedPosts.length > 0 && (
-          <TextWithBlur delay={140}>
+          <div className="relative">
             <nav aria-label="Related articles" className="max-w-3xl mt-8 mb-0 border-t border-line-1 pt-5">
               <h2 className="text-xl font-[560] tracking-[-0.022em] leading-tight text-ink mb-1">
                 Related Reading
@@ -413,7 +411,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 ))}
               </ul>
             </nav>
-          </TextWithBlur>
+          </div>
         )}
       </div>
 

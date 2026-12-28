@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
 import GitHubCalendarView from "@/components/github-calendar-view"
 import { getMergedGitHubContributions } from "@/lib/github-contributions"
 import SiteFooter from "@/components/site-footer"
@@ -25,11 +24,9 @@ export default async function GitHubActivityPage() {
   // old the payload actually is rather than pretending it just arrived.
   const dataUpdatedAt = Date.now()
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
+    <main className="relative flex flex-1 flex-col">
       {/* GitHub Activity Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">GitHub Activity</h1>
         <div className="space-y-4 lede max-w-3xl mb-6">
           <p>

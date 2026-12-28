@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import { JsonLd } from "@/components/library/json-ld"
 import { SITE } from "@/lib/components-site"
 import SiteFooter from "@/components/site-footer"
@@ -60,7 +58,7 @@ const components: { title: string; description: string; slug: string; preview: s
 
 export default function ComponentsPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
+    <main className="relative flex flex-1 flex-col">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -91,32 +89,30 @@ export default function ComponentsPage() {
           ],
         }}
       />
-      <Header />
-
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">React components with live playgrounds</h1>
 
         {/* Intro: same voice and rhythm as the homepage hero */}
         <div className="space-y-4 lede max-w-3xl">
-          <TextWithBlur delay={100}>
+          <div className="relative">
             <p>
               React components I build and post here. Each one ships as a
               single file with zero third-party dependencies, a live
               playground, and an install command.{" "}
               <Link href="/components/docs" className="link-hover hover:text-accent transition-colors">Getting started.</Link>
             </p>
-          </TextWithBlur>
-          <TextWithBlur delay={180}>
+          </div>
+          <div className="relative">
             <p>
               No registry games and no license keys: read the source, tune the
               props until it feels right, copy the code. What you install is
               yours forever.
             </p>
-          </TextWithBlur>
+          </div>
         </div>
 
         {/* Index: one row per component, a drawn preview beside its text */}
-        <TextWithBlur delay={220}>
+        <div className="relative">
           <div className="mt-4 border-t border-line-2 pt-4">
             <h2 className="eyebrow mb-2">
               Components
@@ -158,17 +154,17 @@ export default function ComponentsPage() {
             </ul>
             <div className="border-t border-line-2" />
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Where new components land: quiet note, list-page style */}
-        <TextWithBlur delay={320}>
+        <div className="relative">
           <div className="pt-4">
             <p className="text-sm leading-6 text-ink-3">
               New components land here as I build them. Everything is MIT
               licensed.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
       </section>
 
       <SiteFooter />

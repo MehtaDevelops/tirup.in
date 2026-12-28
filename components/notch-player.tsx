@@ -297,7 +297,7 @@ export default function NotchPlayer() {
   // Re-runs on every (re)open; page navigation leaves it untouched.
   useEffect(() => {
     if (!open) return
-    const timer = window.setTimeout(() => setExpanded(true), 40)
+    const timer = window.setTimeout(() => setExpanded(true), 16)
     return () => window.clearTimeout(timer)
   }, [open])
 
@@ -1250,7 +1250,7 @@ export default function NotchPlayer() {
                     }
                   }}
                 >
-                  <span className="song-bubble-progress-fill" style={{ width: `${progress}%` }} />
+                  <span className="song-bubble-progress-fill" style={{ transform: `scaleX(${progress / 100})` }} />
                 </div>
                 <div className="song-bubble-times">
                   <span>{formatTime(current)}</span>
@@ -1288,7 +1288,7 @@ export default function NotchPlayer() {
           --song-out: var(--song-ease);
           position: relative;
           transform-origin: 0% 100%;
-          animation: song-bubble-in 440ms var(--song-spring) both;
+          animation: song-bubble-in 300ms var(--song-spring) both;
         }
         .song-bubble-pop.is-closing {
           pointer-events: none;
@@ -1333,12 +1333,11 @@ export default function NotchPlayer() {
           /* Collapsing: calmer and shorter than the way in, so closing reads
              as a light settle rather than a reverse of the open. */
           transition:
-            width 340ms var(--song-shut),
-            height 340ms var(--song-shut),
-            border-radius 340ms var(--song-shut),
+            width 240ms var(--song-shut),
+            height 240ms var(--song-shut),
+            border-radius 240ms var(--song-shut),
             box-shadow 300ms ease,
             transform 240ms var(--song-ease);
-          will-change: width, height;
         }
         .song-bubble-body.is-expanded {
           width: 260px;
@@ -1349,9 +1348,9 @@ export default function NotchPlayer() {
              then the corners round out, so it reads as one blob settling
              rather than a rectangle popping open. */
           transition:
-            width 520ms var(--song-spring),
-            height 520ms var(--song-spring),
-            border-radius 380ms var(--song-ease) 130ms,
+            width 360ms var(--song-spring),
+            height 360ms var(--song-spring),
+            border-radius 280ms var(--song-ease) 70ms,
             box-shadow 400ms ease,
             transform 240ms var(--song-ease);
         }
@@ -1446,7 +1445,7 @@ export default function NotchPlayer() {
         .song-bubble-deck > .song-bubble-head,
         .song-bubble-deck > .song-bubble-controls,
         .song-bubble-deck > .song-bubble-progressblock {
-          animation: song-bubble-rise 320ms var(--song-ease) both;
+          animation: song-bubble-rise 220ms var(--song-ease) both;
         }
         .song-bubble-deck > .song-bubble-head { animation-delay: 60ms; }
         .song-bubble-deck > .song-bubble-controls { animation-delay: 100ms; }
@@ -1673,10 +1672,11 @@ export default function NotchPlayer() {
           height: 3px;
           border-radius: 999px;
           background: color-mix(in srgb, var(--fg) 94%, transparent);
-          transition: width 180ms linear;
+          transform-origin: left;
+          transition: transform 180ms linear;
         }
         .song-bubble-progress--booting .song-bubble-progress-fill {
-          width: 28% !important;
+          width: 28%;
           transition: none;
           animation: song-bubble-boot 1.15s ease-in-out infinite;
         }
@@ -1686,7 +1686,7 @@ export default function NotchPlayer() {
           100% { transform: translateX(257%); opacity: 0.45; }
         }
         @media (prefers-reduced-motion: reduce) {
-          .song-bubble-progress--booting .song-bubble-progress-fill { animation: none; }
+          .song-bubble-progress--booting .song-bubble-progress-fill { transform: none !important; animation: none; }
         }
         .song-bubble-progress:focus-visible {
           outline: 2px solid rgba(30, 215, 96, 0.85);
@@ -1796,6 +1796,7 @@ export default function NotchPlayer() {
             transition-duration: 1ms !important;
             animation: none !important;
           }
+          .song-bubble-pop::after,
           .song-bubble-pop span[style*="animation"] {
             animation: none !important;
           }

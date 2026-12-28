@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Header from "@/components/header"
 import SiteSchemaExtras from "@/components/site-schema-extras"
 import SiteFooter from "@/components/site-footer"
 import { ArrowUpRight, Coffee } from "lucide-react"
@@ -14,15 +13,14 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
+    <main className="relative flex flex-1 flex-col">
       <SiteSchemaExtras />
 
-      <section className="section px-6 md:px-20 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+      <section className="section pb-10 md:pb-12 reading-column">
         <h1 className="sr-only">About Me</h1>
 
         <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Background</h2>
             <div>
             <p>
@@ -34,7 +32,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">What I build</h2>
             <div>
             <p>
@@ -54,7 +52,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Open Source</h2>
             <div>
             <ul className="space-y-2">
@@ -106,7 +104,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Writing</h2>
             <div>
             <p>
@@ -129,7 +127,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Values</h2>
             <div>
             <p>
@@ -141,7 +139,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Connect</h2>
             <div>
             <p className="mb-4">
@@ -177,7 +175,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Support</h2>
             <div>
             <p className="mb-4">

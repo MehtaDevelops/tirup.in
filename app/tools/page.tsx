@@ -1,7 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import SiteFooter from "@/components/site-footer"
 
 export const metadata: Metadata = {
@@ -26,16 +24,14 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
+    <main className="relative flex flex-1 flex-col">
       {/* Tools Section */}
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-10 md:pb-12">
+      <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">Developer Tools &amp; Utilities</h1>
         <div className="flex flex-col">
           {tools.map((tool, index) => {
             return (
-              <TextWithBlur key={tool.slug} delay={index * 50}>
+              <div key={tool.slug} className="relative">
                 <Link
                   href={tool.slug}
                   className={`group block ${index === 0 ? "pb-4" : index === tools.length - 1 ? "pt-4 pb-0 border-t" : "py-4 border-t"} border-line-2`}
@@ -58,7 +54,7 @@ export default function ToolsPage() {
                     </div>
                   </div>
                 </Link>
-              </TextWithBlur>
+              </div>
             )
           })}
         </div>

@@ -19,8 +19,8 @@ export default function BlogError({
     "hit-area inline-flex items-center gap-2 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] border border-line-2 hover:border-ink-4 bg-black/[0.02] dark:bg-white/[0.02] hover:bg-black/[0.05] dark:hover:bg-white/[0.05] rounded-full text-ink-2 hover:text-ink transition-all duration-150 active:scale-[0.97] cursor-pointer"
 
   return (
-    <main className="min-h-dvh flex flex-col max-w-4xl mx-auto w-full px-6 md:px-20 pt-16 md:pt-24 pb-10 text-[#2b2b22] dark:text-[#f5f2ea]">
-      <div className="max-w-xl w-full reveal-in">
+    <main className="min-h-dvh flex flex-col reading-column pt-16 md:pt-24 pb-10 text-[#2b2b22] dark:text-[#f5f2ea]">
+      <div className="max-w-xl w-full">
         <span className="eyebrow">
           Temporary Sync Error
         </span>

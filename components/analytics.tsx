@@ -13,7 +13,7 @@ export default function GoogleAnalytics() {
         {`window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
         try{if(navigator&&navigator.doNotTrack==='1'){window.__DNT='1';}}catch(e){}`}
       </Script>
-      {/* Tag Manager + Google Analytics start on the visitor's first interaction
+      {/* Tag Manager + Google Analytics start after the first interaction settles
           (or after 15s), not during page load. Queued dataLayer events are retained. */}
       <DeferredAnalytics gtmId={gtmId} gaId={gaId} />
     </>

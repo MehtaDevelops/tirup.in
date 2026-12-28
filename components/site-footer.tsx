@@ -34,7 +34,7 @@ export default function SiteFooter({ note }: SiteFooterProps) {
 
   return (
     <footer>
-      <div className="mx-auto w-full max-w-4xl px-6 md:px-20">
+      <div className="reading-column">
         <div className="border-t border-line-1 py-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-2">

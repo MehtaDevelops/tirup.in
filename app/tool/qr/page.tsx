@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect, useId, useMemo, useRef, useCallback } from "react"
 import Link from "next/link"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import QRCode from "qrcode"
 import {
   Sparkles,
@@ -804,12 +802,10 @@ export default function QrStudioPage() {
     }
   }, [payloadType])
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
+    <main className="relative flex flex-1 flex-col">
+      <section className="section reading-column pb-16 md:pb-[88px]">
         {/* Header Title */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <div className="mb-6 md:mb-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2 text-xs text-accent font-medium">
@@ -828,7 +824,7 @@ export default function QrStudioPage() {
               Generate print-ready vector SVGs, Wi-Fi credentials, vCards, custom module shapes, frames, and high-resolution QR codes with zero tracking.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* ── UNIFIED 2-COLUMN STUDIO ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -836,7 +832,7 @@ export default function QrStudioPage() {
           <div className="lg:col-span-7 space-y-6">
             
             {/* 1. Clean Text Navigation Bar for Data Types */}
-            <TextWithBlur delay={75}>
+            <div className="relative">
               <div className="space-y-2">
                 <nav className="flex items-center gap-x-5 gap-y-2.5 flex-wrap border-b border-line-2 pb-2.5">
                   {DATA_TYPES.map(({ type, label }) => {
@@ -857,10 +853,10 @@ export default function QrStudioPage() {
                   })}
                 </nav>
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* 2. Dynamic Payload Configuration Form */}
-            <TextWithBlur delay={90}>
+            <div className="relative">
               <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-line-2 space-y-4">
                 <div className="flex items-center justify-between border-b border-line-2 pb-3">
                   <span className="text-xs text-ink-2 font-medium flex items-center gap-1.5">
@@ -1216,10 +1212,10 @@ export default function QrStudioPage() {
                   </div>
                 )}
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* 3. Visual Shapes, Logo, Frame & Color Studio */}
-            <TextWithBlur delay={110}>
+            <div className="relative">
               <div className="rounded p-6 bg-white/70 dark:bg-zinc-900/70 border border-line-2 space-y-6">
                 <div className="border-b border-line-2 pb-3">
                   <span className="text-xs text-ink-2 font-medium flex items-center gap-1.5">
@@ -1491,12 +1487,12 @@ export default function QrStudioPage() {
                   )}
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
           </div>
 
           {/* ── RIGHT COLUMN: LARGE LIVE CANVAS & EXPORTS (5 COLS) ── */}
           <div className="lg:col-span-5 space-y-6">
-            <TextWithBlur delay={130}>
+            <div className="relative">
               <div className="rounded p-5 sm:p-6 bg-white dark:bg-zinc-950 text-ink border border-line-2 dark:border-zinc-800 space-y-4">
                 <div className="flex items-center justify-between border-b border-line-2 dark:border-zinc-800 pb-3">
                   <span className="text-xs text-ink-2 dark:text-zinc-400 flex items-center gap-1.5 font-medium">
@@ -1622,7 +1618,7 @@ export default function QrStudioPage() {
                   </div>
                 )}
               </div>
-            </TextWithBlur>
+            </div>
           </div>
         </div>
 
@@ -1630,7 +1626,7 @@ export default function QrStudioPage() {
         {/* PERSISTENT HISTORY ARCHIVE                                         */}
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {history.length > 0 && (
-          <TextWithBlur delay={160}>
+          <div className="relative">
             <div className="mt-14 pt-8 border-t border-line-2 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -1687,11 +1683,11 @@ export default function QrStudioPage() {
                 ))}
               </div>
             </div>
-          </TextWithBlur>
+          </div>
         )}
       </section>
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
+      <section className="section reading-column pb-16 md:pb-[88px]">
         <h2 className="eyebrow mb-3">About this tool</h2>
         <p className="text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           QR Studio makes print-ready vector SVG and PNG codes for links, Wi-Fi credentials,

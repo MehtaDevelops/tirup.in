@@ -5,7 +5,6 @@ import dynamic from "next/dynamic"
 import { RefreshCw } from "lucide-react"
 import type { MergedContributionsData, ContributionDay } from "@/lib/github-contributions"
 import type { GraphView } from "@/components/github-activity-3d"
-import TextWithBlur from "@/components/text-with-blur"
 import ListSpotlight from "@/components/list-spotlight"
 
 const GithubActivity3D = dynamic(() => import("@/components/github-activity-3d"), {
@@ -332,7 +331,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
       </div>
 
       {/* Metrics Row */}
-      <TextWithBlur delay={100}>
+      <div className="relative">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-3 py-6 border-t border-line-2">
           <div className="flex flex-col gap-1.5">
             <span className="eyebrow">Total Commits</span>
@@ -362,10 +361,10 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
             </span>
           </div>
         </div>
-      </TextWithBlur>
+      </div>
 
       {/* Account Switcher: Mobile Segmented Bar / Desktop Minimal Inline Tabs */}
-      <TextWithBlur delay={150}>
+      <div className="relative">
         <div className="py-6 border-t border-line-2 select-none">
           {/* Mobile Segmented Control */}
           <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-black/[0.03] dark:bg-white/[0.04] sm:hidden">
@@ -463,10 +462,10 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
             </div>
           </div>
         </div>
-      </TextWithBlur>
+      </div>
 
       {/* Calendar Matrix Section */}
-      <TextWithBlur delay={200}>
+      <div className="relative">
         <div className="flex flex-col gap-3.5 pt-6 pb-3 border-t border-line-2">
           {/* Active Hover / Tap Readout */}
           <div className="min-h-[26px] flex items-center justify-between text-sm text-ink-2" aria-live="polite">
@@ -690,12 +689,12 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
             )}
           </div>
         </div>
-      </TextWithBlur>
+      </div>
 
       {/* Dual Account Directory List (Exact 100% match with Work page .list-hover-group) */}
       <ListSpotlight className="flex flex-col list-hover-group mt-1.5 border-t border-line-2">
         {/* TirupMehta Row (Main Account) */}
-        <TextWithBlur delay={250}>
+        <div className="relative">
           <a
             href="https://github.com/TirupMehta"
             target="_blank"
@@ -718,10 +717,10 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               </span>
             </div>
           </a>
-        </TextWithBlur>
+        </div>
 
         {/* MehtaDevelops Row */}
-        <TextWithBlur delay={300}>
+        <div className="relative">
           <a
             href="https://github.com/MehtaDevelops"
             target="_blank"
@@ -743,7 +742,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
               </span>
             </div>
           </a>
-        </TextWithBlur>
+        </div>
       </ListSpotlight>
     </div>
   )

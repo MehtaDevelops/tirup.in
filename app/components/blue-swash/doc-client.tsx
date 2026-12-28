@@ -4,7 +4,6 @@ import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { ArrowUpRight, Check, Copy, Maximize2, X } from "lucide-react"
-import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { BlueSwash } from "@/components/library/blue-swash"
 import { SwashPlayground, SWASH_DEFAULTS, type SwashConfig } from "@/components/library/blue-swash-playground"
@@ -85,13 +84,11 @@ function DetailBlock({
   index,
   title,
   children,
-  delay = 0,
   wide = false,
 }: {
   index: string
   title: string
   children: React.ReactNode
-  delay?: number
   wide?: boolean
 }) {
   const label = (
@@ -101,7 +98,7 @@ function DetailBlock({
     </div>
   )
   return (
-    <TextWithBlur delay={delay}>
+    <div className="relative">
       <div className="border-t border-line-2 py-4">
         {wide ? (
           <>
@@ -115,7 +112,7 @@ function DetailBlock({
           </div>
         )}
       </div>
-    </TextWithBlur>
+    </div>
   )
 }
 
@@ -174,10 +171,10 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+      <div className="section pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
 
         {/* Breadcrumb: same as project detail pages */}
-        <TextWithBlur>
+        <div className="relative">
           <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div className="shrink-0">
@@ -192,20 +189,20 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
             <span className="text-ink-4 select-none">›</span>
             <span className="truncate max-w-[200px] sm:max-w-xs text-ink-3">Blue Swash</span>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Label + title: same as project detail pages */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <p className="eyebrow mb-4">
             Component
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-6">
             Blue Swash
           </h1>
-        </TextWithBlur>
+        </div>
 
         {/* Links row: same treatment as project detail pages */}
-        <TextWithBlur delay={80}>
+        <div className="relative">
           <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-ink-3 mb-4 border-b border-line-2 pb-4">
             <button
               type="button"
@@ -246,10 +243,10 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
               <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
             </Link>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Description: same as project detail pages */}
-        <TextWithBlur delay={100}>
+        <div className="relative">
           <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               A night beach from above, its surf alive with glowing plankton.
@@ -260,7 +257,7 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
               dependencies, MIT licensed.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Fullscreen overlay: portalled to document.body. The site's
             `.section` wrapper carries a transform, which makes any fixed
@@ -302,7 +299,7 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
           )}
 
         {/* Live playground */}
-        <TextWithBlur delay={120}>
+        <div className="relative">
           {/* Equal air above and below the note (mt-3 inside, mb-3 out)
               so it doesn't read as closer to one neighbour than the other. */}
           <div className="mb-3">
@@ -312,7 +309,7 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
               below.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Numbered sections: same corridor system as project detail pages */}
         <div className="flex flex-col">
@@ -361,8 +358,8 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
             </div>
           </DetailBlock>
 
-          {STAGES.map(([title, body], i) => (
-            <DetailBlock key={title} index={next()} title={title} delay={i * 40}>
+          {STAGES.map(([title, body]) => (
+            <DetailBlock key={title} index={next()} title={title}>
               <p className="text-base leading-7 tracking-[-0.008em] text-ink">
                 {body}
               </p>
@@ -435,7 +432,7 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
         </div>
 
         {/* Continue reading: same row system as the project "Next" block */}
-        <TextWithBlur>
+        <div className="relative">
           <div className="pt-4">
             <h2 className="eyebrow mb-4">
               Continue
@@ -475,7 +472,7 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
               </div>
             </Link>
           </div>
-        </TextWithBlur>
+        </div>
 
       </div>
 

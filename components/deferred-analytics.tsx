@@ -6,13 +6,13 @@ import { useEffect } from "react"
  * Starts Google Tag Manager and Google Analytics (and, through the tag,
  * Clarity) once a real person is on the page, instead of during page load.
  *
- * Those scripts are ~0.9 s of main-thread work on a phone and set third-party
- * cookies; running them before the page is interactive is what held back the
- * speed score. Nothing about what is collected changes: the same snippets run,
- * just later. They start on the first pointer move, tap, key press or scroll,
- * or after 15 seconds on the page, whichever comes first.
+ * Avoid evaluating the tags in the middle of the first scroll or hover.
+ * The inline queue keeps early events. Continuous input cannot postpone
+ * startup indefinitely, and passive readers retain the 15 second fallback.
  */
 
+const QUIET_MS = 450
+const MAX_WAIT_MS = 3000
 const FALLBACK_MS = 15_000
 const EVENTS = ["pointermove", "pointerdown", "keydown", "touchstart", "scroll", "wheel"] as const
 
@@ -24,9 +24,27 @@ type AnalyticsWindow = Window & {
 export default function DeferredAnalytics({ gtmId, gaId }: { gtmId: string; gaId: string }) {
   useEffect(() => {
     let started = false
+    let quietTimer: number | undefined
+    let lastInput = 0
+    let deadline = 0
+
+    function checkQuiet() {
+      const remaining = Math.min(deadline, lastInput + QUIET_MS) - performance.now()
+      if (remaining <= 0) start()
+      else quietTimer = window.setTimeout(checkQuiet, remaining)
+    }
+
+    function onInput() {
+      lastInput = performance.now()
+      // Only update a timestamp on subsequent high-frequency events.
+      if (quietTimer !== undefined) return
+      deadline = lastInput + MAX_WAIT_MS
+      quietTimer = window.setTimeout(checkQuiet, QUIET_MS)
+    }
 
     const stopListening = () => {
-      for (const type of EVENTS) window.removeEventListener(type, start, true)
+      for (const type of EVENTS) window.removeEventListener(type, onInput, true)
+      window.clearTimeout(quietTimer)
       window.clearTimeout(timer)
     }
 
@@ -62,7 +80,7 @@ export default function DeferredAnalytics({ gtmId, gaId }: { gtmId: string; gaId
       }
     }
 
-    for (const type of EVENTS) window.addEventListener(type, start, { passive: true, capture: true, once: true })
+    for (const type of EVENTS) window.addEventListener(type, onInput, { passive: true, capture: true })
     const timer = window.setTimeout(start, FALLBACK_MS)
 
     return stopListening

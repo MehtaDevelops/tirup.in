@@ -5,17 +5,11 @@ import Link from "next/link"
 import { createPortal } from "react-dom"
 import { useCallback, useEffect, useRef, useState } from "react"
 import ListSpotlight from "@/components/list-spotlight"
-import TextWithBlur from "@/components/text-with-blur"
 import type { WorkProject } from "@/lib/projects-data"
-
-const CARD_W = 320
-const CARD_H = 200
-const GAP = 28
-const EDGE = 16
 
 // Hover previews are a desktop affordance: they need a real hover-capable
 // pointer and room to breathe. Touch and small screens get the plain list.
-const DESKTOP_QUERY = "(hover: hover) and (pointer: fine) and (min-width: 1024px)"
+const DESKTOP_QUERY = "(hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 260px)"
 
 function hostOf(project: WorkProject): string {
   if (!project.liveUrl) return ""
@@ -37,10 +31,13 @@ interface WorkListProps {
 export default function WorkList({ projects, previews, darkPreviews = [] }: WorkListProps) {
   const [enabled, setEnabled] = useState(false)
   const [active, setActive] = useState<string | null>(null)
+  // Mount only visited shots. Keep them decoded for quick reversals.
+  const [visited, setVisited] = useState<string[]>([])
   const activeRef = useRef<string | null>(null)
   const cardRef = useRef<HTMLDivElement | null>(null)
-  const target = useRef({ x: 0, y: 0 })
-  const current = useRef({ x: 0, y: 0 })
+  const target = useRef(0)
+  const current = useRef(0)
+  const lastTime = useRef(0)
   const raf = useRef(0)
   const reduced = useRef(false)
 
@@ -50,7 +47,12 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
     const sync = () => {
       setEnabled(mq.matches)
       reduced.current = motion.matches
-      if (!mq.matches) setActive(null)
+      if (!mq.matches || motion.matches) {
+        cancelAnimationFrame(raf.current)
+        raf.current = 0
+        activeRef.current = null
+        setActive(null)
+      }
     }
     sync()
     mq.addEventListener("change", sync)
@@ -62,35 +64,37 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
     }
   }, [])
 
-  const tick = useCallback(() => {
+  // Time-based damping gives the same response at 60 and 120 Hz.
+  const tick = useCallback((now: number) => {
+    raf.current = 0
     const el = cardRef.current
-    if (!el) {
-      raf.current = 0
-      return
-    }
-    const ease = reduced.current ? 1 : 0.2
-    current.current.x += (target.current.x - current.current.x) * ease
-    current.current.y += (target.current.y - current.current.y) * ease
-    el.style.transform = `translate3d(${current.current.x}px, ${current.current.y}px, 0)`
-    const settled =
-      Math.abs(target.current.x - current.current.x) < 0.3 &&
-      Math.abs(target.current.y - current.current.y) < 0.3
-    raf.current = settled ? 0 : requestAnimationFrame(tick)
+    if (!el) return
+    const dt = lastTime.current ? now - lastTime.current : 16
+    lastTime.current = now
+    const delta = target.current - current.current
+    current.current += delta * (1 - Math.exp(-dt / 64))
+    if (Math.abs(delta) < 0.25) current.current = target.current
+    else raf.current = requestAnimationFrame(tick)
+    el.style.transform = `translate3d(0, ${current.current}px, 0)`
   }, [])
 
-  const place = useCallback(
-    (x: number, y: number, snap: boolean) => {
-      let px = x + GAP
-      if (px + CARD_W > window.innerWidth - EDGE) px = x - GAP - CARD_W
-      const py = Math.min(Math.max(y - CARD_H / 2, EDGE), window.innerHeight - CARD_H - EDGE)
-      target.current = { x: px, y: py }
-      if (snap) current.current = { x: px, y: py }
-      if (!raf.current) raf.current = requestAnimationFrame(tick)
-    },
-    [tick],
-  )
+  const place = (y: number) => {
+    const el = cardRef.current
+    if (!el) return
+    // Leave the text completely clear. Only follow the vertical axis.
+    const edge = 116
+    target.current = Math.max(edge, Math.min(y, window.innerHeight - edge))
+    if (!activeRef.current || reduced.current) {
+      current.current = target.current
+      el.style.transform = `translate3d(0, ${current.current}px, 0)`
+    } else if (!raf.current) {
+      lastTime.current = 0
+      raf.current = requestAnimationFrame(tick)
+    }
+  }
 
   const show = useCallback((slug: string | null) => {
+    if (slug) setVisited(prev => prev.includes(slug) ? prev : [...prev, slug])
     activeRef.current = slug
     setActive(slug)
   }, [])
@@ -103,37 +107,52 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
       if (activeRef.current) show(null)
       return
     }
-    place(event.clientX, event.clientY, activeRef.current === null)
+    if (reduced.current && activeRef.current === slug) return
+    place(event.clientY)
     if (activeRef.current !== slug) show(slug)
   }
 
   const onFocus = (event: React.FocusEvent<HTMLDivElement>) => {
-    if (!enabled) return
+    if (!enabled || !event.target.matches(":focus-visible")) return
     const row = (event.target as Element).closest<HTMLElement>("[data-slug]")
     const slug = row?.dataset.slug ?? null
     if (!row || !slug || !previews.includes(slug)) return
     const rect = row.getBoundingClientRect()
-    place(rect.left + rect.width * 0.55, rect.top + rect.height / 2, activeRef.current === null)
+    place(rect.top + rect.height / 2)
     show(slug)
   }
 
   const hide = useCallback(() => {
+    cancelAnimationFrame(raf.current)
+    raf.current = 0
     if (activeRef.current) show(null)
   }, [show])
 
   useEffect(() => {
     if (!enabled) return
     window.addEventListener("scroll", hide, { passive: true })
-    return () => window.removeEventListener("scroll", hide)
+    window.addEventListener("resize", hide)
+    window.addEventListener("blur", hide)
+    return () => {
+      window.removeEventListener("scroll", hide)
+      window.removeEventListener("resize", hide)
+      window.removeEventListener("blur", hide)
+    }
   }, [enabled, hide])
 
   return (
-    <div onPointerMove={onPointerMove} onPointerLeave={hide} onFocus={onFocus} onBlur={hide}>
+    <div
+      onKeyDown={(e) => { if (e.key === "Escape") hide() }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={hide}
+      onFocus={onFocus}
+      onBlur={hide}
+    >
       <ListSpotlight className="flex flex-col list-hover-group">
         {projects.map((project, index) => {
           const host = hostOf(project)
           return (
-            <TextWithBlur key={project.slug} delay={Math.min(index * 35, 140)}>
+            <div key={project.slug} className="relative">
               <Link
                 href={`/projects/${project.slug}`}
                 data-slug={project.slug}
@@ -148,14 +167,11 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 suppressHydrationWarning
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
-                  <div className="flex min-w-0 flex-1 flex-col gap-y-1.5 sm:flex-row sm:items-baseline sm:gap-x-2">
+                  <div className="flex min-w-0 flex-1 flex-col gap-y-0.5">
                     <h2 className="shrink-0 lede font-medium group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
-                    <span aria-hidden="true" className="hidden sm:inline shrink-0 text-ink-4 select-none font-normal">/</span>
-                    {/* Truncate only on desktop (lg+). Below that the description
-                        wraps in place of being chopped mid-sentence. */}
-                    <span className="min-w-0 lg:truncate text-sm leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
+                    <span className="min-w-0 text-sm leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                       {project.description}
                     </span>
                   </div>
@@ -166,7 +182,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                   )}
                 </div>
               </Link>
-            </TextWithBlur>
+            </div>
           )
         })}
       </ListSpotlight>
@@ -178,20 +194,19 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
         <div
           ref={cardRef}
           aria-hidden="true"
-          className="pointer-events-none fixed left-0 top-0 z-50 will-change-transform"
-          style={{ width: CARD_W, height: CARD_H }}
+          className="work-preview pointer-events-none fixed top-0 z-50"
         >
           <div
-            className="relative h-full w-full overflow-hidden rounded border border-line-1 bg-white dark:bg-neutral-900"
+            className="absolute inset-0 overflow-hidden rounded-lg border border-line-1 bg-white dark:bg-neutral-900"
             style={{
               opacity: active ? 1 : 0,
-              transform: active ? "scale(1)" : "scale(0.94)",
+              transform: active ? "scale(1)" : "scale(0.975)",
               transition:
-                "opacity 160ms ease-out, transform 220ms cubic-bezier(0.16,1,0.3,1)",
+                "opacity var(--motion-feedback), transform 210ms var(--ease-settle)",
             }}
           >
             {projects
-              .filter((project) => previews.includes(project.slug))
+              .filter((project) => visited.includes(project.slug))
               .map((project) => {
                 const hasDark = darkPreviews.includes(project.slug)
                 const style = {
@@ -205,7 +220,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                       alt=""
                       fill
                       sizes="320px"
-                      loading="eager"
+                      loading="lazy"
                       unoptimized
                       className={`object-cover object-top${hasDark ? " dark:hidden" : ""}`}
                       style={style}
@@ -216,7 +231,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                         alt=""
                         fill
                         sizes="320px"
-                        loading="eager"
+                        loading="lazy"
                         unoptimized
                         className="hidden object-cover object-top dark:block"
                         style={style}

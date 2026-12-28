@@ -5,7 +5,6 @@ import { join } from "node:path"
 import { notFound } from "next/navigation"
 import { CodeDemo } from "@/components/library/code-demo"
 import { CopyTextButton } from "@/components/library/copy-text-button"
-import TextWithBlur from "@/components/text-with-blur"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { AUTHOR, SITE, installCommand, namespaceAddCommand, registryItemUrl } from "@/lib/components-site"
 import SiteFooter from "@/components/site-footer"
@@ -78,13 +77,11 @@ function Block({
   title,
   children,
   wide = false,
-  delay = 0,
 }: {
   index: string
   title: string
   children: React.ReactNode
   wide?: boolean
-  delay?: number
 }) {
   const label = (
     <div className="flex items-baseline gap-2">
@@ -93,7 +90,7 @@ function Block({
     </div>
   )
   return (
-    <TextWithBlur delay={delay}>
+    <div className="relative">
       <div className="border-t border-line-2 py-4">
         {wide ? (
           <>
@@ -107,7 +104,7 @@ function Block({
           </div>
         )}
       </div>
-    </TextWithBlur>
+    </div>
   )
 }
 
@@ -125,10 +122,10 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
 
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section px-6 md:px-20 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 max-w-4xl mx-auto w-full">
+      <div className="section pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
 
         {/* Breadcrumb: same system as the component doc pages */}
-        <TextWithBlur>
+        <div className="relative">
           <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
             <Link href="/" className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div className="shrink-0">
@@ -147,18 +144,18 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
             <span aria-hidden="true" className="text-ink-4 select-none">›</span>
             <span className="text-ink-3">Source</span>
           </div>
-        </TextWithBlur>
+        </div>
 
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <p className="eyebrow mb-4">
             Registry item
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-6">
             {item.title} <span className="text-ink-4">source</span>
           </h1>
-        </TextWithBlur>
+        </div>
 
-        <TextWithBlur delay={80}>
+        <div className="relative">
           <div className="flex flex-wrap gap-6 text-sm leading-6 font-medium text-ink-3 mb-4 border-b border-line-2 pb-4">
             <CopyTextButton text={rawJson} label="Copy raw JSON" />
             <Link href={item.docs} className="group hover:text-ink transition-colors inline-flex items-center gap-1">
@@ -166,9 +163,9 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
               <span className="opacity-40 group-hover:opacity-100">↗</span>
             </Link>
           </div>
-        </TextWithBlur>
+        </div>
 
-        <TextWithBlur delay={100}>
+        <div className="relative">
           <div className="space-y-4 lede max-w-3xl mb-4">
             <p>
               {item.description} This is{" "}
@@ -177,7 +174,7 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
               JSON at that exact address.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         <div className="flex flex-col">
           <Block index={next()} title="Install" wide>
@@ -226,7 +223,7 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
           <div className="border-t border-line-2" />
         </div>
 
-        <TextWithBlur>
+        <div className="relative">
           <div className="pt-4">
             <h2 className="eyebrow mb-4">
               Continue
@@ -249,7 +246,7 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
               </div>
             </Link>
           </div>
-        </TextWithBlur>
+        </div>
       </div>
 
       <SiteFooter />

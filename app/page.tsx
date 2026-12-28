@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import Header from "@/components/header"
 import SiteSchemaExtras from "@/components/site-schema-extras"
-import TextWithBlur from "@/components/text-with-blur"
 import HeroDots from "@/components/hero-dots"
 import { InlineIconLink, LinkIcon } from "@/components/inline-link-icons"
 
@@ -18,12 +17,17 @@ export const metadata: Metadata = {
   }
 }
 
+const featured = [
+  { slug: "makeagentready", title: "Agent Ready", summary: "Check what AI agents can read on a site or in a repo." },
+  { slug: "modelregistry", title: "ModelRegistry", summary: "Track AI model releases through an open API and RSS feed." },
+  { slug: "draft", title: "Draft", summary: "Dictate into Windows apps with all audio processed offline." },
+]
+
 export default function Home() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
+    <main className="relative flex flex-1 flex-col">
       <SiteSchemaExtras />
 
       {/*
@@ -79,30 +83,48 @@ export default function Home() {
       </noscript>
 
       {/* Intro/Hero Section */}
-      <section className="section px-6 md:px-20 pb-8 max-w-4xl mx-auto w-full">
-        {/* Story Description Paragraphs */}
-        <div className="space-y-4 lede max-w-3xl">
-          <TextWithBlur delay={150}>
-            <p>
-              I&apos;m a software engineering student in Gujarat who builds small user-facing products, from web interfaces to privacy-focused desktop software. I focus on making them clear to use and dependable underneath.
-            </p>
-          </TextWithBlur>
-
-          <TextWithBlur delay={200} className="max-md:text-base max-md:leading-7">
-            <p className="text-pretty">
-              I built <InlineIconLink href="/projects/makeagentready" icon="scan">Agent Ready</InlineIconLink> to scan websites and GitHub repositories for AI readiness and generate fixes. I also built <InlineIconLink href="/projects/modelregistry" icon="cube">ModelRegistry</InlineIconLink>, an open AI model registry with a public API and RSS feed, and <InlineIconLink href="/projects/draft" icon="wave">Draft</InlineIconLink>, a private, offline dictation app for Windows.
-            </p>
-          </TextWithBlur>
-
-          <TextWithBlur delay={250} className="max-md:text-base max-md:leading-7">
-            <p>
-              I write about building and securing software on my <InlineIconLink href="https://blogs.tirup.in" icon="code" external>engineering blog</InlineIconLink> and share code on <InlineIconLink href="/github" icon="github">GitHub</InlineIconLink>. Hiring for frontend or product engineering? <InlineIconLink href="/contact" icon="mail">Get in touch</InlineIconLink>.
-            </p>
-          </TextWithBlur>
+      <section className="section pb-8 reading-column">
+        <div className="space-y-3 lede">
+          <p>
+            I&apos;m a software engineering student in Gujarat. I build web tools and desktop
+            software, with a particular interest in privacy and security.
+          </p>
+          <p>
+            I write about what I build on my <InlineIconLink href="https://blogs.tirup.in" icon="code" external>engineering blog</InlineIconLink> and share code on <InlineIconLink href="/github" icon="github">GitHub</InlineIconLink>.
+            {" "}Hiring for frontend or product engineering? <InlineIconLink href="/contact" icon="mail">Get in touch</InlineIconLink>.
+          </p>
         </div>
 
+        <section aria-labelledby="featured" className="mt-8 border-t border-line-1 pt-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 id="featured" className="eyebrow">Selected work</h2>
+            <Link href="/work" className="hit-area text-sm text-ink-2 hover:text-ink">All work →</Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3 sm:gap-4">
+            {featured.map(({ slug, title, summary }) => (
+              <div key={slug} className="feature">
+                <Link href={`/projects/${slug}`} className="feature-link">
+                  <span className="feature-shot">
+                    <Image src={`/work/${slug}-sm.webp`} alt="" fill unoptimized className="object-cover object-top dark:hidden" />
+                    <Image src={`/work/${slug}-dark-sm.webp`} alt="" fill unoptimized className="object-cover object-top hidden dark:block" />
+                  </span>
+                  <span>
+                    <strong className="block text-[15px] leading-6 tracking-tight">{title}</strong>
+                    <span className="block text-sm leading-5 text-ink-2 text-pretty">{summary}</span>
+                  </span>
+                </Link>
+                {slug === "makeagentready" && (
+                  <a href="https://peerlist.io/tirupmehta/project/agent-ready" className="feature-credit text-xs leading-5 text-ink-3 hover:text-ink">
+                    Peerlist · #3 Project of the Week
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Connect Links */}
-        <TextWithBlur delay={300}>
+        <div className="relative">
           <div className="mt-8 border-t border-line-1 pt-5">
             <h2 className="eyebrow mb-4">
               Connect
@@ -143,7 +165,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Dynamic Indicator Dots at the bottom of hero */}
         <HeroDots />
@@ -151,7 +173,7 @@ export default function Home() {
 
       {/* Footer (original landing footer, restored) */}
       <footer className="mt-auto">
-        <div className="max-w-4xl mx-auto w-full px-6 md:px-20">
+        <div className="reading-column">
           <div className="py-4 text-center border-t border-line-2">
             <p className="text-sm leading-6 text-ink-2" suppressHydrationWarning>
               © {currentYear} Tirup Mehta

@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import { LinkIcon } from "@/components/inline-link-icons"
 import { CONVEX_API_URL } from "@/lib/utils"
 import SiteFooter from "@/components/site-footer"
@@ -80,10 +78,8 @@ export default async function BlogsPage() {
   }
 
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 flex flex-col flex-1">
+    <main className="relative flex flex-1 flex-col">
+      <section className="section reading-column flex flex-col flex-1">
         <h1 className="sr-only">Writing by Tirup Mehta</h1>
         {error ? (
           <div className="py-8">
@@ -93,7 +89,7 @@ export default async function BlogsPage() {
           <>
             <PaginatedPosts posts={posts} showEndBorder={false} />
 
-            <TextWithBlur delay={120} className="flex flex-1 items-center py-8">
+            <div className="relative flex flex-1 items-center py-8">
               <a
                 href="https://blogs.tirup.in"
                 target="_blank"
@@ -103,7 +99,7 @@ export default async function BlogsPage() {
                 <span className="leading-none select-none">Read all blogs</span>
                 <LinkIcon name="arrow" />
               </a>
-            </TextWithBlur>
+            </div>
           </>
         )}
       </section>

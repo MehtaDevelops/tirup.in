@@ -131,7 +131,7 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    ).matches
+    )
 
     const isSolid = (i: number, j: number) =>
       i <= 0 || j <= 0 || i >= nx - 1 || j >= ny - 1
@@ -486,7 +486,7 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
     }
 
     const wake = () => {
-      if (reducedMotion || running) return
+      if (reducedMotion.matches || running) return
       if (!visible || !inView) return
       sleeping = false
       running = true
@@ -591,11 +591,9 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
       return false
     }
 
-    const onPoint = (clientX: number, clientY: number) => {
-      const r = canvas.getBoundingClientRect()
-      const x = clientX - r.left
-      const y = clientY - r.top
-      if (x < 0 || y < 0 || x > r.width || y > r.height) return
+    const onPoint = (x: number, y: number) => {
+      // Fixed viewport canvas. Pointer coordinates are already CSS pixels.
+      if (reducedMotion.matches || !inView || !visible || x < 0 || y < 0 || x > W || y > H) return
       const now = performance.now()
       const dte = Math.max((now - lastT) / 1000, 1 / 240)
       if (lastMX > -9000) {
@@ -605,8 +603,8 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
         cvy += (clamp(iy, -4000, 4000) - cvy) * 0.45
       }
       lastT = now
-      lastMX = clientX
-      lastMY = clientY
+      lastMX = x
+      lastMY = y
       // Air does nothing: only a cursor ON fluid stirs it.
       if (!touching(x, y)) return
       lastInput = now
@@ -627,21 +625,14 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
       }
       wake()
     }
-    // Pointer Events also fire for touch, and the explicit touch handlers below
-    // provide the native touch stream, so use pointer input for mouse/pen only.
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "touch") onPoint(e.clientX, e.clientY)
-    }
-    const onTouchMove = (e: TouchEvent) => {
-      const t = e.touches[0]
-      if (!t) return
-      const r = canvas.getBoundingClientRect()
-      const x = t.clientX - r.left
-      const y = t.clientY - r.top
-      // Keep the page scrollable when the gesture starts in empty space, but
-      // reserve direct contact with the liquid for stirring it.
-      if (touching(x, y)) e.preventDefault()
-      onPoint(t.clientX, t.clientY)
+    // Passive input lets a touch gesture keep its native scroll behavior.
+    const onPointerMove = (e: PointerEvent) => onPoint(e.clientX, e.clientY)
+    const onMotion = () => {
+      if (!reducedMotion.matches) return
+      cancelAnimationFrame(raf)
+      running = false
+      sleeping = true
+      onLeave()
     }
     const onLeave = () => {
       lastMX = -9999
@@ -650,10 +641,7 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
       cvy = 0
     }
     window.addEventListener("pointermove", onPointerMove, { passive: true })
-    window.addEventListener("touchmove", onTouchMove, { passive: false })
-    window.addEventListener("touchstart", onTouchMove as EventListener, {
-      passive: true,
-    } as AddEventListenerOptions)
+    reducedMotion.addEventListener("change", onMotion)
     document.documentElement.addEventListener("mouseleave", onLeave)
 
     const onVis = () => {
@@ -675,8 +663,7 @@ export default function LiquidAscii({ onClose }: { onClose: () => void }) {
       io.disconnect()
       window.removeEventListener("resize", resize)
       window.removeEventListener("pointermove", onPointerMove)
-      window.removeEventListener("touchmove", onTouchMove)
-      window.removeEventListener("touchstart", onTouchMove as EventListener)
+      reducedMotion.removeEventListener("change", onMotion)
       document.documentElement.removeEventListener("mouseleave", onLeave)
       document.removeEventListener("visibilitychange", onVis)
       themeObs.disconnect()

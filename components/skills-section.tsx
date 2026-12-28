@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-import TextWithBlur from "@/components/text-with-blur"
 import {
   SiTypescript,
   SiNextdotjs,
@@ -89,23 +88,23 @@ export default function SkillsSection() {
     <div className="w-full pt-0 space-y-8">
 
       {/* Current Stack */}
-      <TextWithBlur delay={100}>
+      <div className="relative">
         <div>
           <h2 className="eyebrow mb-4">
             Current Stack
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-4">
             {currentStack.map((tech) => (
               <TechItem key={tech} name={tech} />
             ))}
           </div>
         </div>
-      </TextWithBlur>
+      </div>
 
       {/* Category Columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-8 md:gap-x-10">
-        {categories.map((category, index) => (
-          <TextWithBlur key={category.title} delay={120 + index * 40}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-6">
+        {categories.map((category) => (
+          <div key={category.title} className="relative">
             <div className="flex flex-col">
               <h2 className="eyebrow mb-4">
                 {category.title}
@@ -116,7 +115,7 @@ export default function SkillsSection() {
                 ))}
               </div>
             </div>
-          </TextWithBlur>
+          </div>
         ))}
       </div>
     </div>

@@ -34,14 +34,14 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
           className={`pointer-events-none absolute h-3.5 w-3.5 border-black/50 dark:border-white/50 ${corner}`}
         />
       ))}
-      <div className="rounded relative aspect-[16/10] w-full overflow-hidden border border-line-1 bg-white dark:bg-neutral-900">
+      <div className="project-frame rounded relative aspect-[16/10] w-full overflow-hidden border border-line-1 bg-white dark:bg-neutral-900">
         <Image
           src={shot.light}
           alt={`${title} screenshot`}
           fill
           priority
           unoptimized
-          sizes="(min-width: 896px) 736px, 100vw"
+          sizes="(min-width: 688px) 640px, 100vw"
           className={`object-cover object-top${shot.dark ? " dark:hidden" : ""}`}
         />
         {shot.dark && (
@@ -51,7 +51,7 @@ export default function ProjectFigure({ title, shot, href, caption }: ProjectFig
             fill
             priority
             unoptimized
-            sizes="(min-width: 896px) 736px, 100vw"
+            sizes="(min-width: 688px) 640px, 100vw"
             className="hidden object-cover object-top dark:block"
           />
         )}

@@ -4,14 +4,14 @@ import { ArrowLeft } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <main className="min-h-dvh flex flex-col max-w-4xl mx-auto w-full px-6 md:px-20 pt-[clamp(1.5rem,5vh,2.25rem)] pb-10 text-ink">
+    <main className="min-h-dvh flex flex-col reading-column pt-[clamp(1.5rem,5vh,2.25rem)] pb-10 text-ink">
       <div className="border-b border-line-1 pb-4">
         <Link href="/" className="flex items-center gap-3 w-fit text-lg font-medium tracking-[-0.012em] hover:text-ink-2 transition-colors">
           <ExpressionAvatar size={36} interactive={false} />
           Tirup Mehta
         </Link>
       </div>
-      <div className="max-w-xl w-full mt-12 md:mt-16 reveal-in">
+      <div className="max-w-xl w-full mt-12 md:mt-16">
         <span className="eyebrow block">
           Error 404
         </span>

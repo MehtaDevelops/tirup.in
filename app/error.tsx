@@ -16,8 +16,8 @@ export default function GlobalError({
   }, [error])
 
   return (
-    <main className="min-h-dvh flex flex-col max-w-4xl mx-auto w-full px-6 md:px-20 pt-16 md:pt-24 pb-10 text-[#2b2b22] dark:text-[#f5f2ea]">
-      <div className="max-w-xl w-full reveal-in">
+    <main className="min-h-dvh flex flex-col reading-column pt-16 md:pt-24 pb-10 text-[#2b2b22] dark:text-[#f5f2ea]">
+      <div className="max-w-xl w-full">
         <span className="eyebrow">
           System Signal Interrupted
         </span>

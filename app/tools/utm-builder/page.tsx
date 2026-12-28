@@ -2,8 +2,6 @@
 
 import React, { useState, useEffect, useId, useMemo, useCallback } from "react"
 import Link from "next/link"
-import Header from "@/components/header"
-import TextWithBlur from "@/components/text-with-blur"
 import QrCodeModal from "@/components/qr-code-modal"
 import QRCode from "qrcode"
 import {
@@ -777,12 +775,10 @@ export default function UtmBuilderPage() {
     return history.filter((url) => url.toLowerCase().includes(historySearch.toLowerCase().trim()))
   }, [history, historySearch])
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <Header />
-
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
+    <main className="relative flex flex-1 flex-col">
+      <section className="section reading-column pb-16 md:pb-[88px]">
         {/* Title & Top Metadata */}
-        <TextWithBlur delay={50}>
+        <div className="relative">
           <div className="mb-8">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-2 text-xs tracking-[0.12em] text-accent uppercase font-medium">
@@ -802,10 +798,10 @@ export default function UtmBuilderPage() {
               <span className="font-normal text-ink">(direct) / (none)</span> traffic leakage in Google Analytics 4.
             </p>
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* Mode Navigation Tabs */}
-        <TextWithBlur delay={80}>
+        <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-line-2">
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -864,7 +860,7 @@ export default function UtmBuilderPage() {
               </button>
             )}
           </div>
-        </TextWithBlur>
+        </div>
 
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {/* TAB 1: SINGLE STUDIO (10X PRO BUILDER)                             */}
@@ -873,7 +869,7 @@ export default function UtmBuilderPage() {
           <div className="space-y-6">
             
             {/* Presets & Categorized Quick Tags */}
-            <TextWithBlur delay={100}>
+            <div className="relative">
               <div className="space-y-3 pb-5 border-b border-line-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs uppercase tracking-[0.12em] text-ink-3 font-medium flex items-center gap-1.5">
@@ -917,10 +913,10 @@ export default function UtmBuilderPage() {
                   })}
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* Inputs Form */}
-            <TextWithBlur delay={120}>
+            <div className="relative">
               <div className="space-y-5 pb-6 border-b border-line-2">
                 
                 {/* Domain & Path */}
@@ -1116,10 +1112,10 @@ export default function UtmBuilderPage() {
                   </div>
                 )}
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* Live Intelligence & GA4 Default Channel Grouping Badge */}
-            <TextWithBlur delay={140}>
+            <div className="relative">
               <div className="p-4 rounded bg-black/[0.02] dark:bg-white/[0.02] border border-line-2 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -1158,10 +1154,10 @@ export default function UtmBuilderPage() {
                   ))}
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* Generated Output Studio Box */}
-            <TextWithBlur delay={160}>
+            <div className="relative">
               <div className="p-6 md:p-8 rounded bg-zinc-950 text-white border border-zinc-800 shadow-2xl space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-semibold uppercase tracking-[0.12em] text-zinc-400 flex items-center gap-1.5">
@@ -1311,7 +1307,7 @@ export default function UtmBuilderPage() {
                   </span>
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
           </div>
         )}
 
@@ -1320,7 +1316,7 @@ export default function UtmBuilderPage() {
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTab === "bulk" && (
           <div className="space-y-6">
-            <TextWithBlur delay={100}>
+            <div className="relative">
               <div className="space-y-5 pb-6 border-b border-line-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -1425,10 +1421,10 @@ export default function UtmBuilderPage() {
                   </div>
                 )}
               </div>
-            </TextWithBlur>
+            </div>
 
             {/* Generated Multi-Channel List */}
-            <TextWithBlur delay={150}>
+            <div className="relative">
               <div className="flex flex-col border-t border-line-2">
                 {bulkUrls.map((b) => {
                   const ga4Grouping = predictGa4ChannelGroup(b.channel.source, b.channel.medium)
@@ -1476,7 +1472,7 @@ export default function UtmBuilderPage() {
                   )
                 })}
               </div>
-            </TextWithBlur>
+            </div>
           </div>
         )}
 
@@ -1485,7 +1481,7 @@ export default function UtmBuilderPage() {
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTab === "inspector" && (
           <div className="space-y-6">
-            <TextWithBlur delay={100}>
+            <div className="relative">
               <div className="pb-6 border-b border-line-2 space-y-4">
                 <div>
                   <label htmlFor={inspectInputId} className="block text-xs uppercase tracking-[0.12em] text-ink-2 mb-2 flex items-center gap-1.5 font-medium">
@@ -1512,10 +1508,10 @@ export default function UtmBuilderPage() {
                   </div>
                 </div>
               </div>
-            </TextWithBlur>
+            </div>
 
             {inspectedData ? (
-              <TextWithBlur delay={150}>
+              <div className="relative">
                 <div className="flex flex-col border-t border-line-2">
                   <div className="py-4 border-b border-line-2 flex items-center justify-between">
                     <span className="text-xs uppercase tracking-[0.12em] text-ink-3 flex items-center gap-1.5 font-medium">
@@ -1590,7 +1586,7 @@ export default function UtmBuilderPage() {
                     </span>
                   </div>
                 </div>
-              </TextWithBlur>
+              </div>
             ) : inspectUrl.trim() ? (
               <div className="py-4 border-b border-line-2 text-red-500 text-sm">
                 Invalid URL format. Please paste a valid URL string starting with http:// or https://
@@ -1604,7 +1600,7 @@ export default function UtmBuilderPage() {
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {activeTab === "templates" && (
           <div className="space-y-6">
-            <TextWithBlur delay={100}>
+            <div className="relative">
               <div className="pb-4 border-b border-line-2 flex items-center justify-between">
                 <div>
                   <h2 className="eyebrow">
@@ -1621,7 +1617,7 @@ export default function UtmBuilderPage() {
                   <Plus size={13} /> New Template
                 </button>
               </div>
-            </TextWithBlur>
+            </div>
 
             {savedTemplates.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1675,7 +1671,7 @@ export default function UtmBuilderPage() {
         {/* PERSISTENT RECENT HISTORY ACROSS ALL TABS                          */}
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {history.length > 0 && (
-          <TextWithBlur delay={200}>
+          <div className="relative">
             <div className="mt-12 pt-6 border-t border-line-2 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -1746,7 +1742,7 @@ export default function UtmBuilderPage() {
                 ))}
               </div>
             </div>
-          </TextWithBlur>
+          </div>
         )}
       </section>
 
@@ -1807,7 +1803,7 @@ export default function UtmBuilderPage() {
         title={qrModalTitle || "Campaign URL QR Code"}
       />
 
-      <section className="section max-w-4xl mx-auto w-full px-6 md:px-20 pb-16 md:pb-[88px]">
+      <section className="section reading-column pb-16 md:pb-[88px]">
         <h2 className="eyebrow mb-3">About this tool</h2>
         <p className="text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           The UTM Builder creates GA4-ready campaign links, checks them against GA4 channel

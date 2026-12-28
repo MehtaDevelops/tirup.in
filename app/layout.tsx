@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
-import PageTransition from "@/components/page-transition"
+import Header from "@/components/header"
 import NotchPlayer from "@/components/notch-player-lazy"
 import ThemeSync from "@/components/theme-sync"
 import ThemedTooltip from "@/components/themed-tooltip"
@@ -250,7 +250,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="scroll-smooth no-transitions" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className="no-transitions" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className={`${schibsted.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#fdfdfc] dark:bg-[#0a0a0a] text-[#2b2b22] dark:text-[#f5f2ea] transition-colors duration-300 relative`} suppressHydrationWarning>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <ThemeSync />
@@ -329,7 +329,12 @@ export default function RootLayout({
         />
         <GoogleTagManagerNoscript />
 
-        <PageTransition>{children}</PageTransition>
+        <div className="min-h-dvh flex flex-col">
+          <Header />
+          <div id="main-content" tabIndex={-1} className="outline-none flex flex-1 flex-col">
+            {children}
+          </div>
+        </div>
         <NotchPlayer />
         <Analytics />
         <SpeedInsights />

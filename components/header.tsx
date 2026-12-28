@@ -12,6 +12,12 @@ import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 // ---------------------------------------------------------------------------
 // Nav items: single source of truth
 // ---------------------------------------------------------------------------
+// Detail pages have their own breadcrumbs and theme control.
+const HEADER_ROUTES = new Set([
+  "/", "/work", "/skills", "/writing", "/about", "/contact", "/github",
+  "/tools", "/tools/utm-builder", "/tool/qr", "/components", "/components/all",
+])
+
 const NAV_ITEMS = [
   { label: "Home",    href: "/" },
   { label: "Work",    href: "/work" },
@@ -35,15 +41,14 @@ function NavLinks({ pathname }: { pathname: string }) {
   }
 
   return (
-    <nav className="flex items-center gap-4 max-[375px]:gap-2 sm:gap-6">
+    <nav aria-label="Primary" className="primary-nav flex items-center gap-4 max-[375px]:gap-2 sm:gap-6">
       {NAV_ITEMS.map(({ label, href }) => (
         <Link
           key={href}
           href={href}
           aria-current={isLinkActive(href) ? "page" : undefined}
-          style={{ transition: "color 120ms ease-out" }}
           className={[
-            "hit-area py-1 text-lg max-md:text-base font-normal leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
+            "hit-area py-1 text-base max-[360px]:text-sm font-normal leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
             isLinkActive(href)
               ? "text-ink"
               : "text-ink-3 hover:text-ink",
@@ -62,6 +67,8 @@ function NavLinks({ pathname }: { pathname: string }) {
 export default function Header() {
   const pathname = usePathname()
   const [isResumeOpen, setIsResumeOpen] = useState(false)
+
+  if (!HEADER_ROUTES.has(pathname)) return null
 
   const handleDismissPopup = () => {
     try { localStorage.setItem("dismissedBlogPopup", "true") } catch { /* storage blocked */ }
@@ -86,7 +93,7 @@ export default function Header() {
       {/* ── Top notice banner ────────────────────────────────────────────── */}
       <div className="masthead-space">
         <div className="blog-banner w-full bg-black/[0.015] dark:bg-white/[0.01] border-b border-line-2 py-2.5 text-xs text-ink-3">
-          <div className="max-w-4xl mx-auto w-full px-6 md:px-20 max-[350px]:px-4 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="reading-column flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex flex-wrap items-center gap-x-2 max-[350px]:gap-x-1 gap-y-1">
               <span className="font-semibold uppercase tracking-[0.1em] text-[#5b64b0] dark:text-accent">blogs</span>
               <span className="text-ink-4 select-none">/</span>
@@ -116,18 +123,18 @@ export default function Header() {
       </div>
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
-      <div className="masthead max-w-4xl mx-auto w-full px-6 md:px-20 pb-0">
+      <div className="masthead reading-column pb-0">
         <div className="flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
           <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
             <ExpressionAvatar size={56} />
 
             <div className="min-w-0">
               {isHome ? (
-                <h1 className="text-2xl max-[350px]:text-xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <h1 className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </h1>
               ) : (
-                <p className="text-2xl max-[350px]:text-xl sm:text-3xl md:text-4xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <p className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </p>
               )}
@@ -147,14 +154,13 @@ export default function Header() {
         </div>
 
         {/* ── Navigation tabs ─────────────────────────────────────────────── */}
-        <div className="flex justify-between items-center gap-4 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap">
+        <div className="flex justify-between items-center gap-2 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap">
           <div className="min-w-0">
             <NavLinks pathname={pathname} />
           </div>
 
           {/* Theme switcher */}
           <AnimatedThemeToggler
-            variant="circle"
             className="hit-area flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-1 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
           />
         </div>
