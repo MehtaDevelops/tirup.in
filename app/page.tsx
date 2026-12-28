@@ -111,7 +111,7 @@ export default function Home() {
                   </span>
                 </Link>
                 {slug === "makeagentready" && (
-                  <a href="https://peerlist.io/tirupmehta/project/agent-ready" className="feature-credit text-xs leading-5 text-ink-3 hover:text-ink">
+                  <a href="https://peerlist.io/tirupmehta/project/agent-ready" className="feature-credit text-balance text-xs leading-5 text-ink-3 hover:text-ink">
                     Peerlist · #3 Project of the Week
                   </a>
                 )}
