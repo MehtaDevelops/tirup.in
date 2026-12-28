@@ -4,58 +4,16 @@ import styles from "./project-demo.module.css"
 
 type Vars = React.CSSProperties & Record<`--${string}`, string | number>
 
-/*
-  Three close-ups of the real products. Everything written in them is true:
-  no filler bars, no invented numbers. If a product changes, change it here.
-*/
-
-// The five questions a report answers and how many of the 100 points each one
-// carries (makeagentready.tech, Dec 2026). Fixing the open one is worth 32,
-// which is why the score below goes from 68 to 100.
-const QUESTIONS = [
-  { name: "Access", points: 21 },
-  { name: "Content", points: 27 },
-  { name: "Machine-readable", points: 32, open: true },
-  { name: "Answerability", points: 13 },
-  { name: "Trust", points: 7 },
-]
-const GAUGE = QUESTIONS.map((question, index) => ({
-  ...question,
-  start: QUESTIONS.slice(0, index).reduce((sum, { points }) => sum + points, 0),
-}))
-const SEGMENT_GAP = 1.8
-
+// Match the site's public files and Agent Ready checks AW101, AW302 and AW301.
 function ScanReport() {
   return (
-    <span className={`${styles.scene} ${styles.report}`}>
-      <span className={styles.bar}>
-        <span className={styles.mono}>yoursite.com</span>
-        <span>Report</span>
-      </span>
-      <span className={styles.score}>
-        <svg viewBox="0 0 100 100">
-          {GAUGE.map(({ name, points, start, open }) => (
-            <g key={name} style={{ "--span": `${points - SEGMENT_GAP}px`, strokeDashoffset: `${-start}px` } as Vars}>
-              <circle className={styles.track} cx="50" cy="50" r="44" pathLength={100} />
-              <circle className={open ? styles.earned : styles.held} cx="50" cy="50" r="44" pathLength={100} />
-            </g>
-          ))}
-        </svg>
-        <span className={styles.total}>
-          <span>68</span>
-          <span>100</span>
-        </span>
-      </span>
-      <span className={styles.questions}>
-        {QUESTIONS.map(({ name, open }) => (
-          <span key={name} className={open ? styles.open : undefined}>
-            {name}
-            <span className={styles.result}>
-              <Check strokeWidth={3} />
-              {open && <span className={styles.fix}>Fix</span>}
-            </span>
-          </span>
-        ))}
+    <span className={styles.scene}>
+      <span className={styles.report}>
+        <span className={styles.bar}><b>tirup.in</b>Site report</span>
+        <span><Check />AI crawler access</span>
+        <span><Check />XML sitemap</span>
+        <span><Check />llms.txt</span>
+        <span className={styles.excerpt}># Tirup Mehta</span>
       </span>
     </span>
   )
@@ -94,7 +52,7 @@ function RegistryTable() {
     <span className={`${styles.scene} ${styles.registry}`}>
       <span className={styles.bar}>
         <span>Model</span>
-        <span>In / out, per 1M</span>
+        <span>In / out per 1M tokens</span>
       </span>
       <span className={styles.table}>
         <Records />
@@ -111,7 +69,7 @@ function Dictation() {
   return (
     <span className={`${styles.scene} ${styles.dictation}`}>
       <span className={styles.field}>
-        <span className={styles.prompt}>Hold to dictate.</span>
+        <span className={styles.prompt}>Hold Right Ctrl to dictate.</span>
         <span className={styles.words}>
           <i className={styles.caret} />
           {WORDS.map((word, index) => (

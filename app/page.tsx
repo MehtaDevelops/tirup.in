@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 }
 
 const featured = [
-  { slug: "makeagentready", title: "Agent Ready", summary: "Scan a site or repo and generate fixes for AI agents." },
-  { slug: "modelregistry", title: "ModelRegistry", summary: "Compare model specs and prices with links to the sources." },
-  { slug: "draft", title: "Draft", summary: "Hold Right Ctrl to dictate offline in any Windows app." },
+  { slug: "makeagentready", title: "Agent Ready", summary: "Find and fix AI crawler access issues." },
+  { slug: "modelregistry", title: "ModelRegistry", summary: "Compare AI model specs and pricing." },
+  { slug: "draft", title: "Draft", summary: "Dictate offline in any Windows app." },
 ] as const
 
 export default function Home() {
@@ -100,22 +100,20 @@ export default function Home() {
             <h2 id="featured" className="eyebrow">Selected work</h2>
             <Link href="/work" className="all-work hit-area text-sm text-ink-2 hover:text-ink">All work <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="grid gap-5 sm:grid-cols-3 sm:gap-4">
+          <div className="grid gap-8">
             {featured.map(({ slug, title, summary }) => (
-              <div key={slug} className="feature">
-                <Link href={`/projects/${slug}`} transitionTypes={["detail-open"]} className="feature-link">
-                  <ProjectDemo slug={slug} />
-                  <span>
-                    <strong className="block text-[15px] leading-6 tracking-tight">{title}</strong>
-                    <span className="block text-sm leading-5 text-ink-2 text-pretty">{summary}</span>
-                  </span>
-                </Link>
-                {slug === "makeagentready" && (
-                  <a href="https://peerlist.io/tirupmehta/project/agent-ready" className="feature-credit text-balance text-xs leading-5 text-ink-3 hover:text-ink">
-                    Peerlist · #3 Project of the Week
-                  </a>
-                )}
-              </div>
+              <Link key={slug} href={`/projects/${slug}`} transitionTypes={["detail-open"]} className="feature-link">
+                <ProjectDemo slug={slug} />
+                <span>
+                  <strong className="flex items-center gap-2 text-xl tracking-tight">
+                    {title} <span aria-hidden="true" className="text-base text-ink-2">→</span>
+                  </strong>
+                  <span className="mt-1 block text-sm leading-5 text-ink-2">{summary}</span>
+                  {slug === "makeagentready" && (
+                    <span className="mt-3 block text-xs text-ink-2">Peerlist · #3 Project of the Week</span>
+                  )}
+                </span>
+              </Link>
             ))}
           </div>
         </section>

@@ -2083,31 +2083,23 @@ html[data-tint] {
 
 .feature-link {
   display: grid;
-  gap: .625rem;
+  align-items: center;
+  gap: .875rem;
+  border-radius: .75rem;
 }
-.feature-credit {
-  display: inline-block;
-  margin-top: .375rem;
-  text-decoration: underline;
-  text-decoration-color: var(--line-1);
-  text-underline-offset: .2em;
-  transition: color var(--motion-feedback);
+.feature-link:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 5px;
 }
-@media (max-width: 639px) {
-  /* The picture spans both rows, so the credit follows the text, not the picture. */
-  .feature {
-    display: grid;
-    grid-template: auto 1fr / clamp(6.25rem, 33vw, 10rem) 1fr;
-    column-gap: 1rem;
-  }
+@media (min-width: 640px) {
   .feature-link {
-    grid-area: 1 / 1 / -1 / -1;
-    grid-template: subgrid / subgrid;
-    gap: inherit;
-    align-items: start;
+    grid-template-columns: 50% 1fr;
+    gap: 1.75rem;
   }
-  .feature-link > :first-child { grid-row: 1 / -1; }
-  .feature-credit { grid-area: 2 / 2; place-self: start; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feature-link strong span { transition: transform 160ms ease-out; }
+  .feature-link:is(:hover, :focus-visible) strong span { transform: translateX(3px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-frame img { transition: transform 310ms var(--ease-settle); }
