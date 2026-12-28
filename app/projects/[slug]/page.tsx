@@ -38,7 +38,7 @@ function isSafeUrl(url: string | undefined): boolean {
 }
 
 function isNumericMetric(val: string): boolean {
-  return val.length <= 8 && /^[0-9%k+v.s/ -]+$/i.test(val);
+  return val.length <= 8 && /^[0-9,%k+v.s/ -]+$/i.test(val);
 }
 
 interface Project {
@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: PageProps) {
   const stats = project.stats ? Object.entries(project.stats) : []
   return (
     <main className="relative min-h-dvh flex flex-col">
-      <div className="section pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
+      <div className="section pt-6 sm:pt-8 md:pt-10 reading-column">
 
         {/* Breadcrumb Header */}
         <div className="relative">
@@ -248,30 +248,33 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Key numbers sit right under the screenshot */}
         {stats.length > 0 && (
-          <div className="relative">
-            <div
-              className={`grid grid-cols-2 gap-x-8 gap-y-6 border-t border-line-2 py-4 ${
-                stats.length === 4 ? "md:grid-cols-4" : stats.length === 3 || stats.length >= 5 ? "md:grid-cols-3" : ""
+          <div className="border-t border-line-2 py-4">
+            <dl
+              aria-label="Project metrics"
+              className={`grid grid-cols-2 ${
+                isAgentReady ? "gap-x-4 gap-y-5 sm:gap-x-5 [&>div:not(:first-child)]:pl-1 sm:[&>div:not(:first-child)]:pl-2" : "gap-x-4 gap-y-4"
+              } ${
+                stats.length === 4 ? "sm:grid-cols-4" : stats.length === 3 || stats.length >= 5 ? "sm:grid-cols-3" : ""
               }`}
             >
               {stats.map(([key, value]) => {
                 const isNum = isNumericMetric(String(value))
                 return (
-                  <div key={key} className="flex flex-col">
-                    <h3 className="eyebrow mb-1 select-none">
+                  <div key={key} className="flex flex-col gap-1">
+                    <dt className={`eyebrow${isAgentReady ? " whitespace-nowrap max-sm:text-[10px]" : ""}`}>
                       {key.replace(/([A-Z])/g, " $1").trim()}
-                    </h3>
-                    <p
-                      className={`mt-auto font-medium text-ink leading-snug text-pretty ${
-                        isNum ? "text-2xl font-semibold tabular-nums tracking-[-0.025em]" : "text-base font-sans tracking-[-0.01em]"
+                    </dt>
+                    <dd
+                      className={`mt-auto text-ink leading-7 tracking-[-0.025em] ${
+                        isNum ? "text-2xl font-semibold tabular-nums" : "text-base font-medium"
                       }`}
                     >
                       {String(value)}
-                    </p>
+                    </dd>
                   </div>
                 )
               })}
-            </div>
+            </dl>
           </div>
         )}
 
@@ -304,20 +307,17 @@ export default async function ProjectPage({ params }: PageProps) {
         {/* Details */}
         <div className="flex flex-col">
           {isAgentReady && (
-            <section className="grid gap-2 border-t border-line-2 py-4 md:grid-cols-3 md:gap-8">
+            <section className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line-2 py-4">
               <h2 className="eyebrow">Peerlist recognition</h2>
-              <div className="space-y-2 text-sm leading-6 text-ink-2 md:col-span-2">
-                <p>Agent Ready placed third in Peerlist’s Project of the Week.</p>
-                <a
-                  href={PEERLIST_PROJECT_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-hover inline-flex items-center gap-1 font-medium hover:text-ink"
-                >
-                  View the Peerlist launch
-                  <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
-                </a>
-              </div>
+              <a
+                href={PEERLIST_PROJECT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="link-hover inline-flex items-center gap-1.5 text-sm font-medium leading-6 text-ink-2 hover:text-ink"
+              >
+                #3 Project of the Week
+                <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
+              </a>
             </section>
           )}
           {project.techStack && (
@@ -388,7 +388,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <Link
                 transitionTypes={["detail-next"]}
                 href={`/projects/${nextSlug}`}
-                className="group block pt-4 pb-0 border-t border-line-2"
+                className="group block border-t border-line-2 py-4"
               >
                 {/* Same row as /work: one line from lg up, same type, domain on the right */}
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">

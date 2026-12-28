@@ -66,9 +66,9 @@ export const projectsData = {
     liveUrl: "https://makeagentready.tech",
     techStack: ["Next.js", "TypeScript", "Tailwind", "Postgres", "Drizzle"],
     stats: {
-      "website checks": "20",
-      "repository checks": "25",
-      "repos scanned": "120",
+      "scans completed": "1,070",
+      "websites scanned": "172",
+      "repos scanned": "136",
       price: "Free scan",
     },
     details: [
