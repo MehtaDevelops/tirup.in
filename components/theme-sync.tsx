@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 
-import { applyTheme, resolveTheme } from "@/lib/theme-preference"
+import { applyTheme, resolveTheme, watchTheme } from "@/lib/theme-preference"
 import { applyTint, getStoredTint } from "@/lib/theme-tint"
 
 /**
@@ -11,16 +11,18 @@ import { applyTint, getStoredTint } from "@/lib/theme-tint"
  * layout never executes. Without this, a missing page would always paint light
  * no matter which mode the reader chose, and an active tint would vanish.
  *
- * On normal pages the class and tint are already correct, so this is a no-op.
+ * On normal pages the class and tint are already correct, so the first pass is a
+ * no-op. After that it follows theme changes made in other open tabs. A tinted
+ * page is always light, so it ignores them until the tint is reset.
  */
 export default function ThemeSync() {
   useEffect(() => {
     const tint = getStoredTint()
-    if (tint) {
-      applyTint(tint)
-      return
-    }
-    applyTheme(resolveTheme())
+    if (tint) applyTint(tint)
+    else applyTheme(resolveTheme())
+    return watchTheme((mode) => {
+      if (!document.documentElement.hasAttribute("data-tint")) applyTheme(mode)
+    })
   }, [])
   return null
 }

@@ -37,11 +37,6 @@ function cookieAttributes(): string {
 /** Persist the choice for this origin and for the sibling surface. */
 export function persistTheme(mode: ThemeMode) {
   try {
-    localStorage.setItem("theme", mode)
-  } catch {
-    /* storage blocked: the cookie below still carries the preference */
-  }
-  try {
     // Clear any legacy host-only cookie first. Browsers send it alongside the
     // shared .tirup.in one, and it used to shadow the newer value on read.
     document.cookie = `${THEME_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`
@@ -52,6 +47,13 @@ export function persistTheme(mode: ThemeMode) {
     document.cookie = `${THEME_COOKIE}=${mode}; Path=/; Max-Age=${MAX_AGE}; SameSite=Lax${cookieAttributes()}`
   } catch {
     /* cookies blocked: this origin keeps working from localStorage */
+  }
+  // After the cookie on purpose: this write is what wakes other tabs on this
+  // origin, and they read the cookie first.
+  try {
+    localStorage.setItem("theme", mode)
+  } catch {
+    /* storage blocked: the cookie above still carries the preference */
   }
   applyThemeColor(mode)
 }
@@ -95,4 +97,54 @@ export function applyThemeColor(mode: ThemeMode) {
 export function applyTheme(mode: ThemeMode) {
   document.documentElement.classList.toggle("dark", mode === "dark")
   applyThemeColor(mode)
+}
+
+/** Not in every TypeScript DOM lib yet, so only the part used here is typed. */
+interface ThemeCookieStore extends EventTarget {
+  addEventListener(type: "change", listener: (event: Event) => void): void
+}
+
+/**
+ * Follow theme changes made in other open tabs, on this site or the sibling.
+ *
+ * - `cookieStore` change: the only signal that crosses tirup.in and
+ *   blogs.tirup.in, because the cookie is all the two origins share.
+ * - `storage`: tabs on this origin, including browsers without cookieStore.
+ * - becoming visible, focused or restored from bfcache: everything else, such
+ *   as an older browser returning to a tab on the other site.
+ *
+ * Reads only. Writing back here would make two tabs answer each other forever.
+ */
+export function watchTheme(onChange: (mode: ThemeMode) => void): () => void {
+  const sync = () => {
+    const mode = resolveTheme()
+    const current = document.documentElement.classList.contains("dark") ? "dark" : "light"
+    if (mode !== current) onChange(mode)
+  }
+  const onCookie = (event: Event) => {
+    // Deletions are ignored: persistTheme clears a legacy cookie just before
+    // writing the new one, and reading in between would flash the old theme.
+    const { changed } = event as Event & { changed?: ReadonlyArray<{ name?: string }> }
+    if (changed?.some((cookie) => cookie.name === THEME_COOKIE)) sync()
+  }
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === "theme") sync()
+  }
+  const onVisible = () => {
+    if (document.visibilityState === "visible") sync()
+  }
+  const store = (window as Window & { cookieStore?: ThemeCookieStore }).cookieStore
+
+  store?.addEventListener("change", onCookie)
+  window.addEventListener("storage", onStorage)
+  window.addEventListener("focus", sync)
+  window.addEventListener("pageshow", sync)
+  document.addEventListener("visibilitychange", onVisible)
+  return () => {
+    store?.removeEventListener("change", onCookie)
+    window.removeEventListener("storage", onStorage)
+    window.removeEventListener("focus", sync)
+    window.removeEventListener("pageshow", sync)
+    document.removeEventListener("visibilitychange", onVisible)
+  }
 }

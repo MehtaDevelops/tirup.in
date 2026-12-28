@@ -561,7 +561,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
 
 /* Contextual ArrowUpRight micro-interaction class */
 .icon-arrow-hover {
-  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+  transition: transform var(--motion-feedback), opacity var(--motion-feedback) !important;
 }
 
 .group:hover .icon-arrow-hover {
@@ -2184,3 +2184,30 @@ html[data-route-history="enter"] .route-shell { view-transition-class: route; }
 .route-shell[data-capturing] { opacity: 0; }
 html[data-route-history] .route-shell[data-capturing],
 .route-shell[data-capturing] * { view-transition-name: none !important; }
+
+/* Hovering anywhere on a grouped row draws the underline, not only the words. */
+@media (hover: hover) {
+  .group:hover .link-hover { background-size: 100% 1px; }
+}
+.group:focus-visible .link-hover { background-size: 100% 1px; }
+
+/* Both icons stay mounted so the swap can reverse from wherever it is. */
+.ai-continue-icon { display: grid; }
+.ai-continue-icon svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--motion-feedback), transform var(--motion-feedback);
+}
+.ai-continue-icon svg:last-child,
+[data-copied] .ai-continue-icon svg:first-child {
+  opacity: 0;
+  transform: scale(.6);
+}
+[data-copied] .ai-continue-icon svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+.all-work span { display: inline-block; transition: transform var(--motion-feedback); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .all-work:hover span { transform: translateX(3px); }
+}

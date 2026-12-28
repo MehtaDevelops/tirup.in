@@ -6,6 +6,7 @@ import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import TldrPopup from "@/components/tldr-popup"
 import { BlogContentRenderer } from "@/components/blog-content-renderer"
 import { ArticleAiToolbar } from "@/components/ui/article-ai-toolbar"
+import { ContinueWithAi } from "@/components/continue-with-ai"
 import { sanitizeHtml } from "@/lib/sanitize"
 import { formatCategory } from "@/lib/category"
 import { CONVEX_API_URL } from "@/lib/utils"
@@ -378,10 +379,15 @@ export default async function BlogPostPage({ params }: PageProps) {
           </ArticleAiToolbar>
         </div>
 
+        {/* Hand-off to the reader's own assistant: identical on both sites */}
+        <div className="relative">
+          <ContinueWithAi slug={slug} title={safeTitle} />
+        </div>
+
         {/* Related Reading: identical markup to blogs.tirup.in (links stay inside /writing) */}
         {relatedPosts.length > 0 && (
           <div className="relative">
-            <nav aria-label="Related articles" className="max-w-3xl mt-8 mb-0 border-t border-line-1 pt-5">
+            <nav aria-label="Related articles" className="max-w-3xl mb-0 border-t border-line-1 pt-5">
               <h2 className="text-xl font-[560] tracking-[-0.022em] leading-tight text-ink mb-1">
                 Related Reading
               </h2>

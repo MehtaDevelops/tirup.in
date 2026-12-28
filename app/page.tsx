@@ -98,7 +98,7 @@ export default function Home() {
         <section aria-labelledby="featured" className="mt-8 border-t border-line-1 pt-5">
           <div className="flex items-center justify-between mb-4">
             <h2 id="featured" className="eyebrow">Selected work</h2>
-            <Link href="/work" className="hit-area text-sm text-ink-2 hover:text-ink">All work →</Link>
+            <Link href="/work" className="all-work hit-area text-sm text-ink-2 hover:text-ink">All work <span aria-hidden="true">→</span></Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-3 sm:gap-4">
             {featured.map(({ slug, title, summary }) => (
