@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
+import { LinkIcon } from "@/components/inline-link-icons"
 import { CONVEX_API_URL } from "@/lib/utils"
 import SiteFooter from "@/components/site-footer"
-import { PaginatedPosts, type PostSummary } from "@/components/paginated-posts"
+import { WritingList, type PostSummary } from "@/components/paginated-posts"
 
 export const revalidate = 60
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   // appear twice in search results.
   title: { absolute: "Writing by Tirup Mehta | Articles & Essays" },
   description:
-    "Writing by Tirup Mehta: articles and essays on software engineering, web security, design systems, and AI safety. Browse the full archive.",
+    "Writing by Tirup Mehta: articles and essays on software engineering, web security, design systems, and AI safety. Read the latest ten posts.",
   keywords: [
     "Tirup Mehta writing",
     "Tirup Mehta articles",
@@ -63,6 +64,7 @@ export default async function BlogsPage() {
             if (bBad) return -1
             return tb - ta
           })
+          .slice(0, 10)
           .map(({ slug, title, createdAt }) => ({ slug, title, createdAt }))
       } else {
         error = true
@@ -84,7 +86,21 @@ export default async function BlogsPage() {
             <p className="text-sm leading-6 text-ink-3">Failed to load articles. Please check back later.</p>
           </div>
         ) : (
-          <PaginatedPosts posts={posts} pageSize={10} showEndBorder={false} />
+          <>
+            <WritingList posts={posts} />
+
+            <div className="flex items-center py-6">
+              <a
+                href="https://blogs.tirup.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hit-area group inline-flex items-center gap-1.5 pl-5 pr-4 h-9 text-sm font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+              >
+                <span className="leading-none select-none">Read all blogs</span>
+                <LinkIcon name="arrow" />
+              </a>
+            </div>
+          </>
         )}
       </section>
 
