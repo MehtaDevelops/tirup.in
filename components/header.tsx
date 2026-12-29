@@ -5,8 +5,7 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import ExpressionAvatar from "@/components/expression-avatar"
 import ResumeModal from "@/components/resume-modal"
-import { LinkIcon } from "@/components/inline-link-icons"
-import { X } from "lucide-react"
+import { ArrowUpRight, X } from "lucide-react"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 
 // ---------------------------------------------------------------------------
@@ -32,28 +31,18 @@ const NAV_ITEMS = [
 // The active route is marked with color, and hover only
 // darkens the text. Backgrounds under nav links are what broke this site
 // before; do not reintroduce them.
-// --------------------------------------------------------------------------- 
+// ---------------------------------------------------------------------------
 function NavLinks({ pathname }: { pathname: string }) {
   function isLinkActive(href: string) {
-    if (href === "/writing") return pathname === "/writing" || pathname?.startsWith("/writing/")
-    if (href === "/work") return pathname === "/work" || pathname?.startsWith("/projects/")
+    if (href === "/writing") return pathname === "/writing" || pathname.startsWith("/writing/")
+    if (href === "/work") return pathname === "/work" || pathname.startsWith("/projects/")
     return pathname === href
   }
 
   return (
-    <nav aria-label="Primary" className="primary-nav flex items-center gap-4 max-[375px]:gap-2 sm:gap-6">
+    <nav aria-label="Primary" className="primary-nav">
       {NAV_ITEMS.map(({ label, href }) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={isLinkActive(href) ? "page" : undefined}
-          className={[
-            "hit-area py-1 text-base max-[360px]:text-sm font-normal leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
-            isLinkActive(href)
-              ? "text-ink"
-              : "text-ink-3 hover:text-ink",
-          ].join(" ")}
-        >
+        <Link key={href} href={href} aria-current={isLinkActive(href) ? "page" : undefined}>
           {label}
         </Link>
       ))}
@@ -122,49 +111,31 @@ export default function Header() {
         </div>
       </div>
 
-      {/* ── Avatar + name ────────────────────────────────────────────────── */}
-      <div className="masthead reading-column pb-0">
-        <div className="relative top-4 flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
-          <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
+      <header className="masthead reading-column">
+        <div className="masthead-identity">
+          <div className="masthead-brand">
             <div data-author-face="" className="shrink-0"><ExpressionAvatar size={56} /></div>
-
-            <div className="min-w-0">
-              {isHome ? (
-                <h1 data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
-                  Tirup Mehta
-                </h1>
-              ) : (
-                <p data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
-                  Tirup Mehta
-                </p>
-              )}
-            </div>
+            {isHome ? (
+              <h1 data-author-name="" className="masthead-name">Tirup Mehta</h1>
+            ) : (
+              <p data-author-name="" className="masthead-name">Tirup Mehta</p>
+            )}
           </div>
-
           <button
             type="button"
             onClick={() => setIsResumeOpen(true)}
             onPointerEnter={warmResume}
             onFocus={warmResume}
-            className="hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+            className="masthead-control masthead-resume hit-area"
           >
-            <span className="leading-none select-none">Resume</span>
-            <LinkIcon name="arrow" />
+            Resume <ArrowUpRight size={14} aria-hidden="true" />
           </button>
         </div>
-
-        {/* ── Navigation tabs ─────────────────────────────────────────────── */}
-        <div className="flex justify-between items-center gap-2 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap *:relative *:top-2.5">
-          <div className="min-w-0">
-            <NavLinks pathname={pathname} />
-          </div>
-
-          {/* Theme switcher */}
-          <AnimatedThemeToggler
-            className="hit-area flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-1 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
-          />
+        <div className="masthead-navigation">
+          <NavLinks pathname={pathname} />
+          <AnimatedThemeToggler className="masthead-control masthead-theme hit-area" />
         </div>
-      </div>
+      </header>
 
       {/* ── Resume preview popup (inline, no auto-download) ── */}
       <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
