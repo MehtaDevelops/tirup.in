@@ -145,10 +145,10 @@ export default async function ProjectPage({ params }: PageProps) {
 
         {/* Breadcrumb Header */}
         <div className="relative">
-          <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-5 select-none flex-wrap">
+          <div className="flex items-center gap-2 text-sm leading-6 text-ink-3 mb-3 sm:mb-4 select-none flex-wrap">
             <Link href="/" transitionTypes={["detail-close"]} className="flex items-center gap-1.5 hover:text-ink transition-colors">
               <div data-author-face="" className="shrink-0">
-                <ExpressionAvatar size={20} interactive={false} face="laugh" />
+                <ExpressionAvatar size={28} interactive={false} face="laugh" />
               </div>
               <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
             </Link>
@@ -156,17 +156,15 @@ export default async function ProjectPage({ params }: PageProps) {
             <Link href="/work" transitionTypes={["detail-close"]} className="hover:text-ink transition-colors">
               Work
             </Link>
-            <span className="text-ink-4 select-none">›</span>
-            <span className="truncate max-w-[200px] sm:max-w-xs text-ink-3">{project.title}</span>
           </div>
         </div>
 
         {/* Header */}
-        <div className="mb-4 flex items-center justify-between gap-3 border-b border-line-2 pb-4">
+        <div className="mb-6 flex flex-col items-start sm:flex-row sm:items-center justify-between gap-4 border-b border-line-1 pb-5">
           <div className="min-w-0">
             {/* Project title */}
             <div className="relative">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-4">
+              <h1 className="detail-title text-ink">
                 {project.title}
               </h1>
             </div>
@@ -218,11 +216,11 @@ export default async function ProjectPage({ params }: PageProps) {
               href={PEERLIST_PROJECT_URL}
               target="_blank"
               rel="noreferrer"
-              className="w-[min(44%,272px)] shrink-0 rounded-xl"
+              className="w-52 sm:w-[min(40%,256px)] shrink-0 rounded-xl"
               aria-label="Agent Ready on Peerlist, #3 Project of the Week"
             >
-              <Image src={`${PEERLIST_BADGE_URL}-light.svg`} alt="" width={272} height={64} unoptimized className="h-auto w-full dark:hidden" />
-              <Image src={`${PEERLIST_BADGE_URL}-dark.svg`} alt="" width={272} height={64} unoptimized className="hidden h-auto w-full dark:block" />
+              <Image src={`${PEERLIST_BADGE_URL}-light.svg`} alt="#3 Project of the Week on Peerlist" width={272} height={64} unoptimized className="h-auto w-full dark:hidden" />
+              <Image src={`${PEERLIST_BADGE_URL}-dark.svg`} alt="#3 Project of the Week on Peerlist" width={272} height={64} unoptimized className="hidden h-auto w-full dark:block" />
             </a>
           )}
         </div>

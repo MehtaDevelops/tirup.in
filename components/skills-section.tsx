@@ -55,7 +55,7 @@ const techIcons: Record<string, React.ReactNode> = {
 function TechItem({ name }: { name: string }) {
   const icon = techIcons[name] || null
   return (
-    <div className="flex items-center gap-3 group cursor-default select-none">
+    <div className="flex items-center gap-2 sm:gap-3 group cursor-default">
       <div className="w-8 h-8 shrink-0 rounded-control flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-line-2 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-ink-4">
         {icon}
       </div>
@@ -102,14 +102,14 @@ export default function SkillsSection() {
       </div>
 
       {/* Category Columns */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-8 gap-x-6">
+      <div className="grid sm:grid-cols-3 gap-y-8 gap-x-6 border-t border-line-1 pt-8">
         {categories.map((category) => (
           <div key={category.title} className="relative">
             <div className="flex flex-col">
               <h2 className="eyebrow mb-4">
                 {category.title}
               </h2>
-              <div className="flex flex-col gap-4">
+              <div className="grid grid-cols-2 sm:grid-cols-1 gap-x-3 gap-y-4">
                 {category.skills.map((tech) => (
                   <TechItem key={tech} name={tech} />
                 ))}

@@ -93,27 +93,14 @@ export default function ComponentsPage() {
         <h1 className="sr-only">React components with live playgrounds</h1>
 
         {/* Intro: same voice and rhythm as the homepage hero */}
-        <div className="space-y-4 lede max-w-3xl">
-          <div className="relative">
-            <p>
-              React components I build and post here. Each one ships as a
-              single file with zero third-party dependencies, a live
-              playground, and an install command.{" "}
-              <Link href="/components/docs" className="link-hover hover:text-accent transition-colors">Getting started.</Link>
-            </p>
-          </div>
-          <div className="relative">
-            <p>
-              No registry games and no license keys: read the source, tune the
-              props until it feels right, copy the code. What you install is
-              yours forever.
-            </p>
-          </div>
-        </div>
+        <p className="lede">
+          Try each React component in its playground, adjust the props and copy the source or install it with one command.{" "}
+          <Link href="/components/docs" className="intro-link">Getting started</Link>
+        </p>
 
         {/* Index: one row per component, a drawn preview beside its text */}
         <div className="relative">
-          <div className="mt-4 border-t border-line-2 pt-4">
+          <div className="mt-8 border-t border-line-1 pt-6">
             <h2 className="eyebrow mb-2">
               Components
             </h2>
@@ -122,7 +109,7 @@ export default function ComponentsPage() {
                 <li key={component.slug} className={index === 0 ? "" : "border-t border-line-2"}>
                   <Link
                     href={component.slug}
-                    className="group grid gap-4 py-5 md:grid-cols-[18rem_minmax(0,1fr)] md:items-center md:gap-8"
+                    className="group grid gap-4 py-5 sm:grid-cols-[50%_1fr] sm:items-center sm:gap-7"
                     suppressHydrationWarning
                   >
                     <div className="relative aspect-[8/5] overflow-hidden rounded-md border border-line-2 bg-black">
@@ -130,15 +117,12 @@ export default function ComponentsPage() {
                         src={component.preview}
                         alt={component.alt}
                         fill
-                        sizes="(min-width: 768px) 288px, 100vw"
+                        sizes="(min-width: 640px) 320px, 100vw"
                         className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover:scale-[1.03]"
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="tabular-nums text-xs text-ink-3 select-none">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="mt-1 text-lg font-medium tracking-[-0.01em] text-ink transition-colors duration-300 group-hover:text-accent">
+                      <h3 className="text-xl font-semibold tracking-tight text-ink transition-colors duration-300 group-hover:text-accent">
                         {component.title}
                       </h3>
                       <p className="mt-1.5 max-w-[46ch] text-sm leading-6 text-ink-2">

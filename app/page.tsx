@@ -4,6 +4,7 @@ import ProjectDemo from "@/components/project-demo"
 import Link from "next/link"
 import SiteSchemaExtras from "@/components/site-schema-extras"
 import HeroDots from "@/components/hero-dots"
+import SiteFooter from "@/components/site-footer"
 import { InlineIconLink, LinkIcon } from "@/components/inline-link-icons"
 
 export const metadata: Metadata = {
@@ -25,8 +26,6 @@ const featured = [
 ] as const
 
 export default function Home() {
-  const currentYear = new Date().getFullYear()
-
   return (
     <main className="relative flex flex-1 flex-col">
       <SiteSchemaExtras />
@@ -85,7 +84,7 @@ export default function Home() {
 
       {/* Intro/Hero Section */}
       <section className="section pb-8 reading-column">
-        <div className="space-y-3 lede">
+        <div className="space-y-3 text-base leading-[1.625] tracking-[-0.01em]">
           <p>
             I&apos;m a software engineering student in Gujarat. I build web tools and desktop
             software, with a particular interest in privacy and security.
@@ -101,15 +100,15 @@ export default function Home() {
             <h2 id="featured" className="eyebrow">Selected work</h2>
             <Link href="/work" className="all-work hit-area text-sm text-ink-2 hover:text-ink">All work <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="grid gap-10">
+          <div className="grid gap-9 sm:gap-10">
             {featured.map(({ slug, title, summary }) => (
               <Link key={slug} href={`/projects/${slug}`} transitionTypes={["detail-open"]} className="feature-link">
                 <ProjectDemo slug={slug} />
                 <span>
                   <strong className="flex items-center gap-2 text-xl font-semibold tracking-tight">{title} <ArrowRight className="feature-arrow text-ink-2" size={16} aria-hidden="true" /></strong>
-                  <span className="mt-2 block text-sm leading-5 text-ink-2">{summary}</span>
+                  <span className="mt-1.5 block text-[0.9375rem] leading-6 text-ink-2">{summary}</span>
                   {slug === "makeagentready" && (
-                    <span className="mt-3 flex items-center gap-1.5 text-xs text-ink-2"><Trophy size={14} aria-hidden="true" /> #3 Project of the Week on Peerlist</span>
+                    <span className="mt-3 flex items-center gap-1.5 text-[0.8125rem] leading-5 text-ink-3"><Trophy className="shrink-0" size={14} aria-hidden="true" /> #3 Project of the Week on Peerlist</span>
                   )}
                 </span>
               </Link>
@@ -123,21 +122,12 @@ export default function Home() {
             <h2 className="eyebrow mb-4">
               Connect
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
-              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
-                <LinkIcon name="arrow" /> GitHub
-              </a>
-              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
-                <LinkIcon name="arrow" /> LinkedIn
-              </a>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
               <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Peerlist
               </a>
               <a href="https://happenstance.ai/u/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Happenstance
-              </a>
-              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
-                <LinkIcon name="arrow" /> X (Twitter)
               </a>
               <a href="https://www.kaggle.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Kaggle
@@ -165,18 +155,7 @@ export default function Home() {
         <HeroDots />
       </section>
 
-      {/* Footer (original landing footer, restored) */}
-      <footer className="mt-auto">
-        <div className="reading-column">
-          <div className="py-4 text-center border-t border-line-2">
-            <p className="text-sm leading-6 text-ink-2" suppressHydrationWarning>
-              © {currentYear} Tirup Mehta
-              <span aria-hidden="true"> · </span>
-              <Link href="/about" className="transition-colors hover:text-ink">About</Link>
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import WorkList from "@/components/work-list"
 import { projectsList as projects } from "@/lib/projects-data"
 import { PROJECT_SHOTS } from "@/lib/project-shots"
@@ -20,9 +21,11 @@ export default function WorkPage() {
       {/* Projects Section */}
       <section className="section reading-column pb-10 md:pb-12">
         <h1 className="sr-only">Selected Work &amp; Projects</h1>
-        <div className="space-y-4 lede max-w-3xl mb-6">
+        <div className="space-y-4 lede max-w-3xl mb-8">
           <p>
-            Products, libraries and tools I’ve built. Open a project for screenshots, technical decisions and build notes.
+            Explore my projects, try the{" "}
+            <Link className="intro-link" href="/components">React components</Link>{" "}
+            or use the <Link className="intro-link" href="/tools">developer tools</Link>.
           </p>
         </div>
         <WorkList

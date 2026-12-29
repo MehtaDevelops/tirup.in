@@ -289,11 +289,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Breadcrumb Header + Theme Switcher on the right */}
         <div className="relative">
-          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-6 select-none">
-            <div className="relative top-2 flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
+          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-3 sm:mb-4 select-none">
+            <div className="flex items-center gap-1.5 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap">
               <Link href="/" transitionTypes={["detail-close"]} className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0">
                 <div data-author-face="" className="shrink-0">
-                  <ExpressionAvatar size={20} interactive={false} face="laugh" />
+                  <ExpressionAvatar size={28} interactive={false} face="laugh" />
                 </div>
                 <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
               </Link>
@@ -304,9 +304,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Right: Theme Switcher */}
-            <div className="flex items-center h-5 shrink-0">
+            <div className="flex items-center shrink-0">
               <AnimatedThemeToggler
-                className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
+                className="hit-area flex items-center justify-center w-8 h-8 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
               />
             </div>
           </div>
@@ -314,7 +314,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Title */}
         <div className="relative">
-          <h1 className="text-3xl/[1.06] sm:text-4xl/[1.06] md:text-5xl/[1.06] font-[570] tracking-[-0.035em] text-balance text-ink mb-4 max-w-3xl break-words">
+          <h1 className="detail-title text-ink">
             {safeTitle}
           </h1>
         </div>
@@ -336,7 +336,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
         {/* Separator line */}
         <div className="relative">
-          <div className="border-b border-line-1 mb-6 pb-4 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
+          <div className="border-b border-line-1 mb-7 pb-5 flex flex-wrap justify-between items-center gap-x-4 gap-y-2 max-w-3xl">
             {safeTags.length > 0 ? (
               <div className="flex min-w-0 flex-wrap gap-2">
                 {safeTags.map((tag) => (

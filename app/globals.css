@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --accent: #5b64b0;
+  --accent: #48483e;
   /* Channel triplets, not hex: the Tailwind config wraps these with
      rgb(var() / <alpha-value>), so every opacity modifier (bg-black/70,
      text-black/45, border-black/10, ...) can actually generate CSS.
@@ -16,7 +16,7 @@
   --fs-meta: 0.75rem;       /* 12px: eyebrows, tags, dates, indices, labels */
   --fs-base: 0.875rem;      /* 14px: running body, UI, code */
   --fs-lead: 1rem;
-  --fs-intro: 1rem;         /* 16px: opening paragraph */
+  --fs-intro: clamp(1rem, 0.9rem + 0.45vw, 1.125rem);
   --fs-sub: 1.25rem;        /* 20px: article h3 */
   --fs-section: 1.5rem;     /* 24px: section headings, article h2, stats */
   --fs-title-sm: 1.875rem;  /* 30px: page title, phone */
@@ -69,7 +69,7 @@ html.dark {
   --surface-hover: #201f1c;
   --border-color: rgba(255, 255, 255, 0.1);
   --text-primary: rgba(245, 242, 234, 0.92);
-  --accent: #818cf8;
+  --accent: #e2dfd6;
   --tldr-accent: var(--accent);
   --ink-1: var(--fg);
   --ink-2: color-mix(in srgb, var(--fg) 72%, transparent);
@@ -500,7 +500,7 @@ strong, b {
 
 @media (hover: hover) and (pointer: fine) {
   .list-hover-group:hover > * {
-    opacity: 0.86;
+    opacity: 0.93;
     transition-duration: 160ms;
   }
 
@@ -511,23 +511,30 @@ strong, b {
 }
 
 .list-hover-group[data-spotlight] > * {
-  opacity: 0.86;
+  opacity: 0.93;
   transition-duration: 160ms;
 }
 
 /* Neighbours stay legible; depth 3 is the floor above. */
 .list-hover-group[data-spotlight] > *[data-depth="1"] {
-  opacity: 0.91;
+  opacity: 0.97;
 }
 
 .list-hover-group[data-spotlight] > *[data-depth="2"] {
-  opacity: 0.89;
+  opacity: 0.95;
 }
 
 /* Under a finger the response has to land instantly; the hover bloom
    reads as lag when the press only lasts a tap. */
 .list-hover-group[data-spotlight="touch"] > * {
   transition-duration: 150ms;
+}
+
+.list-hover-group [data-spotlit] h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--ink-4);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
 }
 
 .list-hover-group[data-spotlight] > *[data-spotlit] {
@@ -645,7 +652,7 @@ html[data-tint] .list-hover-group[data-spotlight] > [data-spotlit] .group-hover\
   font-family: var(--font-body);
   font-weight: 400;
   line-height: 1.7;
-  font-size: var(--fs-lead);
+  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
   letter-spacing: -0.004em;
   color: #2b2b22;
   overflow-wrap: break-word;
@@ -2014,31 +2021,41 @@ html[data-tint] {
 /* ------------------------------------------------------------------
    Shared type roles. Identical in tirup.in and blogs.tirup.in.
 ------------------------------------------------------------------- */
+.detail-title {
+  font-size: clamp(1.875rem, 1.15rem + 3.2vw, 2.625rem);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-bottom: 1rem;
+}
+
 .eyebrow {
   font-size: var(--fs-meta);
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.075em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 /* The opening paragraph of a page: the one step above body text. */
 .lede {
   text-wrap: pretty;
   font-size: var(--fs-intro);
-  line-height: 1.625rem;
-  letter-spacing: -0.01em;
+  line-height: 1.6;
+  letter-spacing: -0.016em;
   color: var(--ink-1);
 }
 /* The notice shares the top space and can grow when its text wraps. */
 .masthead-space {
   min-height: 4rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1rem;
 }
 
 @media (min-width: 768px) {
   .masthead-space {
-    min-height: clamp(4rem, 10vh, 5.5rem);
+    min-height: clamp(4rem, 8vh, 5rem);
   }
 }
 
@@ -2070,17 +2087,32 @@ html[data-tint] {
   }
 }
 
+.primary-nav a::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
 .primary-nav a::before {
   content: "";
   position: absolute;
   inset: auto 0 -7px;
   height: 2px;
   background: currentColor;
+  border-radius: 1px;
   transform: scaleX(0);
   transition: transform 210ms var(--ease-settle);
 }
-@media (max-width: 360px) {
-  .primary-nav a::before { bottom: -9px; }
+.intro-link {
+  color: var(--ink-1);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-4);
+  text-underline-offset: 0.2em;
+  transition: color var(--motion-feedback), text-decoration-color var(--motion-feedback);
+}
+.intro-link:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 .primary-nav a[aria-current]::before { transform: scaleX(1); }
@@ -2101,8 +2133,10 @@ html[data-tint] {
     gap: 1.75rem;
   }
 }
-.feature-link:is(:hover, :focus-visible) .feature-arrow { color: var(--fg); }
+.feature-arrow { transition: color var(--motion-feedback), transform var(--motion-feedback); }
+.feature-link:is(:hover, :focus-visible) .feature-arrow { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
+  .feature-link:is(:hover, :focus-visible) .feature-arrow { transform: translateX(3px); }
   .project-frame img { transition: transform 310ms var(--ease-settle); }
   .effect-dots button {
     transition: transform var(--motion-feedback), opacity var(--motion-feedback), box-shadow var(--motion-feedback);

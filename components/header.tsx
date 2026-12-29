@@ -41,14 +41,14 @@ function NavLinks({ pathname }: { pathname: string }) {
   }
 
   return (
-    <nav aria-label="Primary" className="primary-nav flex items-center gap-4 max-[375px]:gap-2 sm:gap-6">
+    <nav aria-label="Primary" className="primary-nav flex items-center gap-[clamp(0.875rem,4.5vw,1.5rem)]">
       {NAV_ITEMS.map(({ label, href }) => (
         <Link
           key={href}
           href={href}
           aria-current={isLinkActive(href) ? "page" : undefined}
           className={[
-            "hit-area py-1 text-base max-[360px]:text-sm font-normal leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
+            "relative inline-flex items-center h-8 text-[0.9375rem] sm:text-base font-medium leading-6 tracking-[-0.012em] select-none cursor-pointer whitespace-nowrap",
             isLinkActive(href)
               ? "text-ink"
               : "text-ink-3 hover:text-ink",
@@ -95,7 +95,7 @@ export default function Header() {
         <div className="blog-banner w-full bg-black/[0.015] dark:bg-white/[0.01] border-b border-line-2 py-2.5 text-xs text-ink-3">
           <div className="reading-column flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex flex-wrap items-center gap-x-2 max-[350px]:gap-x-1 gap-y-1">
-              <span className="font-semibold uppercase tracking-[0.1em] text-[#5b64b0] dark:text-accent">blogs</span>
+              <span className="font-semibold uppercase tracking-[0.1em] text-ink-2">blogs</span>
               <span className="text-ink-4 select-none">/</span>
               <span>
                 <span className="hidden sm:inline">Thoughts on development, design, and security. Read at </span>
@@ -124,7 +124,7 @@ export default function Header() {
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
       <div className="masthead reading-column pb-0">
-        <div className="relative top-[19px] flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
+        <div className="flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 sm:mb-5">
           <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
             <div data-author-face="" className="shrink-0"><ExpressionAvatar size={56} /></div>
 
@@ -146,7 +146,7 @@ export default function Header() {
             onClick={() => setIsResumeOpen(true)}
             onPointerEnter={warmResume}
             onFocus={warmResume}
-            className="hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-xs font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+            className="hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-[0.8125rem] font-medium tracking-[0.005em] rounded-full border transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 bg-black/[0.025] dark:bg-white/5 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/10 text-ink"
           >
             <span className="leading-none select-none">Resume</span>
             <LinkIcon name="arrow" />
@@ -154,7 +154,7 @@ export default function Header() {
         </div>
 
         {/* ── Navigation tabs ─────────────────────────────────────────────── */}
-        <div className="flex justify-between items-center gap-2 mb-6 md:mb-7 border-b border-line-1 pb-4 flex-nowrap *:relative *:top-2.5">
+        <div className="flex justify-between items-center gap-2 border-b border-line-1 pb-1.5 mb-6 sm:mb-7">
           <div className="min-w-0">
             <NavLinks pathname={pathname} />
           </div>

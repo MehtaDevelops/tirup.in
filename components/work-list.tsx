@@ -168,16 +168,16 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
                 suppressHydrationWarning
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
-                  <div className="flex min-w-0 flex-1 flex-col gap-y-0.5">
-                    <h2 className="shrink-0 lede font-medium group-hover:text-accent [transition:color_80ms_ease-out]">
+                  <div className="flex min-w-0 flex-1 flex-col gap-y-1">
+                    <h2 className="text-lg font-semibold tracking-[-0.025em] leading-7 group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
-                    <span className="min-w-0 text-sm leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
+                    <span className="min-w-0 text-[0.9375rem] leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                       {project.description}
                     </span>
                   </div>
                   {host && (
-                    <span className="hidden sm:block shrink-0 whitespace-nowrap text-xs leading-4 text-ink-3 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
+                    <span className="hidden sm:block shrink-0 whitespace-nowrap text-[0.8125rem] leading-5 text-ink-3 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                       {host}
                     </span>
                   )}

@@ -291,7 +291,7 @@ export default function HeroDots() {
               aria-expanded={tintOpen}
               onFocus={() => showHint("tint")}
               onBlur={hideHint}
-              className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-0.5 after:-inset-y-2 after:content-['']"
+              className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-1 after:-inset-y-2 after:content-['']"
               style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: RED_DOT_DEFAULT, opacity: redActive ? 1 : 0.6, boxShadow: redActive ? `0 0 8px ${RED_DOT_DEFAULT}` : "none", flexShrink: 0, display: "block", padding: 0, border: "none", cursor: "pointer" }}
             />
             <DotHint hint="tint" visible={hint === "tint" && !tintOpen} />
@@ -310,7 +310,7 @@ export default function HeroDots() {
               aria-expanded={musicOpen}
               onFocus={() => showHint("music")}
               onBlur={hideHint}
-              className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-0.5 after:-inset-y-2 after:content-['']"
+              className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-1 after:-inset-y-2 after:content-['']"
               style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: YELLOW_DOT_DEFAULT, opacity: musicOpen ? 1 : 0.6, boxShadow: musicOpen ? `0 0 8px ${YELLOW_DOT_DEFAULT}` : "none", flexShrink: 0, display: "block", padding: 0, border: "none", cursor: "pointer" }}
             />
             <DotHint hint="music" visible={hint === "music" && !musicOpen} />
@@ -333,7 +333,7 @@ export default function HeroDots() {
                 aria-pressed={open}
                 onFocus={() => showHint("ascii")}
                 onBlur={hideHint}
-                className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-0.5 after:-inset-y-2 after:content-['']"
+                className="relative rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black/40 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-white/60 dark:focus-visible:ring-offset-black after:absolute after:-inset-x-1 after:-inset-y-2 after:content-['']"
                 style={{ width: 10, height: 10, borderRadius: 9999, backgroundColor: GREEN_DOT_DEFAULT, opacity: open ? 1 : 0.6, boxShadow: open ? `0 0 8px ${GREEN_DOT_DEFAULT}` : "none", flexShrink: 0, display: "block", padding: 0, border: "none", cursor: "pointer" }}
               />
               <DotHint hint="ascii" visible={hint === "ascii" && !open} />

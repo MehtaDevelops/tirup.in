@@ -37,21 +37,13 @@ export default function ToolsPage() {
                   className={`group block ${index === 0 ? "pb-4" : index === tools.length - 1 ? "pt-4 pb-0 border-t" : "py-4 border-t"} border-line-2`}
                   suppressHydrationWarning
                 >
-                  <div className="flex items-baseline gap-4 md:gap-6">
-                    {/* Index Number */}
-                    <span className="tabular-nums text-xs text-ink-3 select-none w-6 shrink-0">
-                      {String(index + 1).padStart(2, "0")}
+                  <div className="flex flex-col gap-1">
+                    <span className="text-lg font-semibold tracking-[-0.025em] text-ink group-hover:text-accent transition-colors duration-300">
+                      {tool.title}
                     </span>
-                    {/* Content Row */}
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                      <span className="text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
-                        {tool.title}
-                      </span>
-                      <span className="text-ink-4 select-none font-normal">/</span>
-                      <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">
-                        {tool.description}
-                      </span>
-                    </div>
+                    <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">
+                      {tool.description}
+                    </span>
                   </div>
                 </Link>
               </div>

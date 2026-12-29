@@ -19,10 +19,10 @@ const FOOTER_LINKS: ReadonlyArray<{ label: string; href: string; external?: bool
 ]
 
 const linkClass =
-  "w-fit text-sm leading-6 text-ink-2 transition-colors hover:text-ink"
+  "w-fit text-sm leading-6 text-ink-2 transition-colors hover:text-accent"
 
 const metaLinkClass =
-  "transition-colors hover:text-ink"
+  "transition-colors hover:text-accent"
 
 export default function SiteFooter({ note, compactTop = false }: SiteFooterProps) {
   const currentYear = new Date().getFullYear()
@@ -48,7 +48,7 @@ export default function SiteFooter({ note, compactTop = false }: SiteFooterProps
             ) : null}
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-2.5">
             {FOOTER_LINKS.map(({ label, href, external }) =>
               external ? (
                 <a

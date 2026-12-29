@@ -15,11 +15,9 @@ export default function SkillsPage() {
       {/* Skills Section */}
       <section className="section pb-10 md:pb-12 reading-column">
         <h1 className="sr-only">Technical Skills</h1>
-        <div className="space-y-4 lede max-w-3xl mb-4">
+        <div className="space-y-4 lede max-w-3xl mb-8">
           <p>
-            Frontend first: TypeScript, React and Next.js interfaces with Tailwind CSS,
-            Motion and shadcn/ui, backed by Convex, Supabase, MongoDB and Redis, and
-            shipped with Git, Docker and Figma in the loop.
+            I build interfaces with React and TypeScript. For most projects, I use Next.js for the app and Tailwind CSS for styling.
           </p>
         </div>
         <SkillsSection />

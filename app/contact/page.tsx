@@ -63,7 +63,7 @@ export default function ContactPage() {
 
         {/* Intro */}
         <div className="relative">
-          <div className="space-y-4 lede max-w-3xl mb-4">
+          <div className="space-y-4 lede max-w-3xl mb-8">
             <p>
               Open to well-scoped freelance work, technical collaboration, and conversations
               about frontend architecture, web security, and cryptographic system design.
@@ -74,7 +74,7 @@ export default function ContactPage() {
         {/* Channels: same row rhythm as /work and /writing (index, title / handle, note) */}
         <div className="relative">
           <div className="flex flex-col">
-            {channels.map((ch, index) => {
+            {channels.map((ch) => {
               const external = !ch.href.startsWith("mailto:")
               return (
                 <a
@@ -84,33 +84,25 @@ export default function ContactPage() {
                   rel={external ? "noopener noreferrer" : undefined}
                   className="group block py-4 border-t border-line-2"
                 >
-                  <div className="flex gap-4 md:gap-6">
-                    {/* Index */}
-                    <span className="tabular-nums text-xs leading-6 text-ink-3 select-none w-6 shrink-0">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      {/* Title / handle */}
-                      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                        <span className="text-base font-[570] leading-6 tracking-[-0.016em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
-                          {ch.name}
-                        </span>
-                        <span aria-hidden="true" className="text-ink-4 select-none font-normal">
-                          /
-                        </span>
-                        <span className="min-w-0 break-words text-sm leading-6 text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
-                          {ch.handle}
-                        </span>
-                      </div>
-
-                      {/* Note */}
-                      {ch.note && (
-                        <p className="mt-0.5 max-w-2xl text-sm leading-6 text-ink-3 text-pretty">
-                          {ch.note}
-                        </p>
-                      )}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      <span className="text-base font-[570] leading-6 tracking-[-0.016em] text-ink group-hover:text-accent [transition:color_80ms_ease-out]">
+                        {ch.name}
+                      </span>
+                      <span aria-hidden="true" className="text-ink-4 select-none font-normal">
+                        /
+                      </span>
+                      <span className="min-w-0 break-words text-sm leading-6 text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
+                        {ch.handle}
+                      </span>
                     </div>
+
+                    {/* Note */}
+                    {ch.note && (
+                      <p className="mt-0.5 max-w-2xl text-sm leading-6 text-ink-3 text-pretty">
+                        {ch.note}
+                      </p>
+                    )}
                   </div>
                 </a>
               )
@@ -120,7 +112,7 @@ export default function ContactPage() {
 
         {/* Available for */}
         <div className="relative">
-          <div className="border-t border-line-1 mt-6 pt-2">
+          <div className="border-t border-line-1 mt-6 pt-6">
             <h2 className="eyebrow mb-4">
               Available for
             </h2>
