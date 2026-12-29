@@ -73,7 +73,6 @@ export default function SiteFooter({ note, compactTop = false }: SiteFooterProps
           <p suppressHydrationWarning>© {currentYear} Tirup Mehta</p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Link href="/privacy" className={metaLinkClass}>Privacy</Link>
-            <a href="https://blogs.tirup.in/feed.xml" className={metaLinkClass}>RSS</a>
             <a href="/llms.txt" className={metaLinkClass}>llms.txt</a>
             <a href="#main-content" className={`${metaLinkClass} group inline-flex items-center gap-1`}>
               Back to top

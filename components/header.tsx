@@ -14,7 +14,7 @@ import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 // ---------------------------------------------------------------------------
 // Detail pages have their own breadcrumbs and theme control.
 const HEADER_ROUTES = new Set([
-  "/", "/work", "/skills", "/writing", "/about", "/contact", "/github",
+  "/", "/work", "/skills", "/writing", "/about", "/privacy", "/contact", "/github",
   "/tools", "/tools/utm-builder", "/tool/qr", "/components", "/components/all",
 ])
 
@@ -124,7 +124,7 @@ export default function Header() {
 
       {/* ── Avatar + name ────────────────────────────────────────────────── */}
       <div className="masthead reading-column pb-0">
-        <div className="relative top-4 flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
+        <div className="relative top-[19px] flex items-center justify-between gap-x-2 min-[390px]:gap-x-4 gap-y-3 mb-4 md:mb-6 flex-wrap max-sm:min-h-[3.875rem]">
           <div className="flex items-center gap-3 max-[350px]:gap-2 sm:gap-4 min-w-0">
             <div data-author-face="" className="shrink-0"><ExpressionAvatar size={56} /></div>
 

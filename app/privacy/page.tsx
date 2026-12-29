@@ -1,7 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
-import ExpressionAvatar from "@/components/expression-avatar"
-import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import SiteFooter from "@/components/site-footer"
 
 export const metadata: Metadata = {
@@ -16,46 +13,17 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="relative min-h-dvh flex flex-col">
-      <section className="section flex-1 pt-6 sm:pt-8 md:pt-10 pb-10 md:pb-12 reading-column">
-        <div className="relative">
-          <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 select-none">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex items-center gap-2 text-sm leading-6 text-ink-3 min-w-0 flex-1 flex-wrap"
-            >
-              <Link
-                href="/"
-                className="flex items-center gap-1.5 hover:text-ink transition-colors shrink-0"
-              >
-                <div data-author-face="" className="shrink-0">
-                  <ExpressionAvatar size={20} interactive={false} face="laugh" />
-                </div>
-                <span data-author-name="" className="whitespace-nowrap leading-none font-medium tracking-[-0.032em]">Tirup Mehta</span>
-              </Link>
-              <span aria-hidden="true" className="text-ink-4 select-none shrink-0">
-                ›
-              </span>
-              <span aria-current="page" className="text-ink-3">Privacy Policy</span>
-            </nav>
-
-            <div className="flex items-center h-5 shrink-0">
-              <AnimatedThemeToggler
-                className="hit-area flex items-center justify-center w-8 h-8 -my-1.5 rounded-full text-ink-3 hover:text-ink hover:bg-black/5 dark:hover:bg-white/5 border border-line-2 transition-all duration-150 cursor-pointer shrink-0 active:scale-[0.97]"
-              />
-            </div>
-          </div>
-        </div>
-
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance !leading-[1.06] text-ink mb-4">
+    <main className="relative flex flex-1 flex-col">
+      <section className="section flex-1 pb-10 md:pb-12 reading-column">
+        <h1 className="text-2xl font-medium leading-8 tracking-[-0.032em] text-ink mb-1">
           Privacy Policy
         </h1>
-        <p className="text-xs leading-5 text-ink-3 mb-8">
+        <p className="text-sm leading-6 text-ink-3 mb-8">
           Last updated: October 2026
         </p>
 
         <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Overview</h2>
             <div>
               <p>
@@ -68,7 +36,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Data collected automatically</h2>
             <div>
               <p>
@@ -114,7 +82,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Cookies</h2>
             <div>
               <p>
@@ -130,7 +98,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Data not collected</h2>
             <div>
               <p>This site does not collect:</p>
@@ -143,7 +111,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Third-party links</h2>
             <div>
               <p>
@@ -154,7 +122,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Data retention and deletion</h2>
             <div>
               <p>
@@ -166,7 +134,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Your rights</h2>
             <div>
               <p>
@@ -191,7 +159,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Changes to this policy</h2>
             <div>
               <p>
@@ -203,7 +171,7 @@ export default function PrivacyPage() {
             </div>
           </div>
 
-          <div className="md:grid md:grid-cols-[160px_1fr] md:gap-x-8">
+          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Contact</h2>
             <div>
               <p>
