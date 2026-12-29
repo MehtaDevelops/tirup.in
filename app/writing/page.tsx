@@ -77,7 +77,7 @@ export default async function BlogsPage() {
 
   return (
     <main className="relative flex flex-1 flex-col">
-      <section className="section reading-column flex flex-col flex-1">
+      <section className="section reading-column">
         <h1 className="sr-only">Writing by Tirup Mehta</h1>
         {error ? (
           <div className="py-8">

@@ -87,7 +87,7 @@ function ArticleList({ posts, pageSize = 10, showEndBorder = true, page }: Pagin
   }
 
   return (
-    <div id="blog-posts-list" className="flex flex-1 flex-col">
+    <div id="blog-posts-list" className="pb-6">
       <div key={`page-${currentPage}`} className="flex flex-col">
         {/* ListSpotlight owns the rows: the sibling dimming needs them as
             direct children, so the pagination controls sit outside it. */}
@@ -130,7 +130,7 @@ function ArticleList({ posts, pageSize = 10, showEndBorder = true, page }: Pagin
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <nav aria-label="Article pages" className="grid grid-cols-[1fr_auto_1fr] items-center flex-1 py-8 select-none">
+        <nav aria-label="Article pages" className="grid grid-cols-[1fr_auto_1fr] items-center mt-6 select-none">
           {/* Previous Page Button */}
           <button
             onClick={() => handlePageChange(currentPage - 1)}
