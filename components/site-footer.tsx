@@ -8,16 +8,10 @@ interface SiteFooterProps {
   compactTop?: boolean
 }
 
-/**
- * Portfolio footer. Identical structure to the blog footer: identity column
- * with the email, then a 3x2 link grid. Only the destinations differ.
- */
 const FOOTER_LINKS: ReadonlyArray<{ label: string; href: string; external?: boolean }> = [
-  // Row-major 2-column grid: left column = Writing / Blog / About / Contact,
-  // right column = X (Twitter) / GitHub / LinkedIn.
   { label: "Writing", href: "/writing" },
   { label: "X (Twitter)", href: "https://x.com/TirupMehta", external: true },
-  { label: "Blog", href: "https://blogs.tirup.in", external: true },
+  { label: "Work", href: "/work" },
   { label: "GitHub", href: "https://github.com/TirupMehta", external: true },
   { label: "About", href: "/about" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/TirupMehta", external: true },
