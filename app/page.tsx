@@ -4,7 +4,6 @@ import ProjectDemo from "@/components/project-demo"
 import Link from "next/link"
 import SiteSchemaExtras from "@/components/site-schema-extras"
 import HeroDots from "@/components/hero-dots"
-import SiteFooter from "@/components/site-footer"
 import { InlineIconLink, LinkIcon } from "@/components/inline-link-icons"
 
 export const metadata: Metadata = {
@@ -26,6 +25,8 @@ const featured = [
 ] as const
 
 export default function Home() {
+  const currentYear = new Date().getFullYear()
+
   return (
     <main className="relative flex flex-1 flex-col">
       <SiteSchemaExtras />
@@ -164,7 +165,17 @@ export default function Home() {
         <HeroDots />
       </section>
 
-      <SiteFooter />
+      <footer className="mt-auto">
+        <div className="reading-column">
+          <div className="py-4 text-center border-t border-line-2">
+            <p className="text-sm leading-6 text-ink-2" suppressHydrationWarning>
+              © {currentYear} Tirup Mehta
+              <span aria-hidden="true"> · </span>
+              <Link href="/about" className="transition-colors hover:text-ink">About</Link>
+            </p>
+          </div>
+        </div>
+      </footer>
     </main>
   )
 }
