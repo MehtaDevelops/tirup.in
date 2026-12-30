@@ -122,12 +122,21 @@ export default function Home() {
             <h2 className="eyebrow mb-4">
               Connect
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
+              <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
+                <LinkIcon name="arrow" /> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
+                <LinkIcon name="arrow" /> LinkedIn
+              </a>
               <a href="https://peerlist.io/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Peerlist
               </a>
               <a href="https://happenstance.ai/u/tirupmehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Happenstance
+              </a>
+              <a href="https://x.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
+                <LinkIcon name="arrow" /> X (Twitter)
               </a>
               <a href="https://www.kaggle.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> Kaggle
