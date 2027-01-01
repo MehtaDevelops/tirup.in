@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
-import { ArrowUpRight, Check, Copy, Maximize2, X } from "lucide-react"
+import { Check, Copy, Maximize2, X } from "lucide-react"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { BlueSwash } from "@/components/library/blue-swash"
 import { SwashPlayground, SWASH_DEFAULTS, type SwashConfig } from "@/components/library/blue-swash-playground"
@@ -240,7 +240,6 @@ export function BlueSwashDoc({ faqs }: { faqs: Array<{ q: string; a: string }> }
             </button>
             <Link href="/components/docs" className="group hover:text-ink transition-colors inline-flex items-center gap-1">
               <span className="link-hover pb-0.5">Install guide</span>
-              <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
             </Link>
           </div>
         </div>

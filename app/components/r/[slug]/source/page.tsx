@@ -160,7 +160,6 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
             <CopyTextButton text={rawJson} label="Copy raw JSON" />
             <Link href={item.docs} className="group hover:text-ink transition-colors inline-flex items-center gap-1">
               <span className="link-hover pb-0.5">Component docs</span>
-              <span className="opacity-40 group-hover:opacity-100">↗</span>
             </Link>
           </div>
         </div>

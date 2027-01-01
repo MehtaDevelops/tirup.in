@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { ArrowUpRight, Check, Copy, Play } from "lucide-react"
+import { Check, Copy, Play } from "lucide-react"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { CodeDemo } from "@/components/library/code-demo"
 import SongBubble, {
@@ -192,7 +192,6 @@ export default function SongBubbleDoc({
             </button>
             <Link href="/components/docs" className="group hover:text-ink transition-colors inline-flex items-center gap-1">
               <span className="link-hover pb-0.5">Install guide</span>
-              <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
             </Link>
           </div>
         </div>
