@@ -57,17 +57,6 @@ export default function AboutPage() {
             <ul className="space-y-2">
               <li>
                 <a
-                  href="https://makeagentready.tech"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-                >
-                  Agent Ready <ArrowUpRight size={13} className="opacity-40" />
-                </a>
-                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}A website I built: scans sites and GitHub repos the way AI engines and coding agents read them, and generates the files that fix what they get wrong.
-              </li>
-              <li>
-                <a
                   href="https://modelregistry.tirup.in"
                   target="_blank"
                   rel="noopener noreferrer"
