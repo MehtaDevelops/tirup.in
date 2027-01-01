@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
 /* Shared OG building blocks for tirup.in: flat paper-white editorial cards.
    Matches the site's light theme exactly (paper #fdfdfc, ink #111111).
@@ -18,18 +19,32 @@ let cachedFonts: OgFont[] | null = null;
 
 /* Satori cannot parse woff2, so OG cards use static TTFs that ship with the site
    (public/fonts/og). Nothing is fetched from a third party at render time. */
-function localFontTTF(file: string): ArrayBuffer {
-  const buf = fs.readFileSync(path.join(process.cwd(), "public", "fonts", "og", file));
-  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+async function readPublic(file: string): Promise<ArrayBuffer> {
+  try {
+    const buf = fs.readFileSync(path.join(process.cwd(), "public", file));
+    return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
+  } catch {
+    // On Workers public/ is not on disk; it is served by the assets binding.
+    const { env } = await getCloudflareContext({ async: true });
+    const assets = (env as { ASSETS: { fetch(url: string): Promise<Response> } }).ASSETS;
+    const res = await assets.fetch(`https://assets.local/${file}`);
+    if (!res.ok) throw new Error(`Missing public asset: ${file}`);
+    return res.arrayBuffer();
+  }
 }
 
 export async function loadOgFonts(): Promise<OgFont[]> {
   if (cachedFonts) return cachedFonts;
-  const [inter400, inter600, playfairItalic] = [
-    localFontTTF("Inter-400.ttf"),
-    localFontTTF("Inter-600.ttf"),
-    localFontTTF("PlayfairDisplay-500-Italic.ttf"),
-  ];
+  const [inter400, inter600, playfairItalic] = await Promise.all([
+    readPublic("fonts/og/Inter-400.ttf"),
+    readPublic("fonts/og/Inter-600.ttf"),
+    readPublic("fonts/og/PlayfairDisplay-500-Italic.ttf"),
+  ]);
+  try {
+    cachedAvatar = `data:image/png;base64,${Buffer.from(await readPublic("og-avatar.png")).toString("base64")}`;
+  } catch {
+    cachedAvatar = "";
+  }
   cachedFonts = [
     { name: "Inter", data: inter400, weight: 400, style: "normal" },
     { name: "Inter", data: inter600, weight: 600, style: "normal" },
@@ -38,19 +53,10 @@ export async function loadOgFonts(): Promise<OgFont[]> {
   return cachedFonts;
 }
 
-let cachedAvatar: string | null = null;
+/** Default pixel face as a data URL, filled by loadOgFonts().
+    PNG only: Satori cannot decode webp. */
+let cachedAvatar = "";
 
-/** Default pixel face as a data URL. PNG only: Satori cannot decode webp. */
-export function getOgAvatar(): string {
-  if (cachedAvatar !== null) return cachedAvatar;
-  try {
-    const p = path.join(process.cwd(), "public", "og-avatar.png");
-    cachedAvatar = `data:image/png;base64,${fs.readFileSync(p).toString("base64")}`;
-  } catch {
-    cachedAvatar = "";
-  }
-  return cachedAvatar;
-}
 
 export function ogTitleSize(title: string): string {
   if (title.length > 64) return "54px";
@@ -76,7 +82,7 @@ export function OgShell({
   section,
   domain = "tirup.in",
 }: OgShellProps) {
-  const avatar = getOgAvatar();
+  const avatar = cachedAvatar;
   return (
     <div
       style={{

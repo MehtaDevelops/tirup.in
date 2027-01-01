@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server"
-import { readFileSync } from "node:fs"
-import { join } from "node:path"
+import { registryRaw } from "@/lib/registry"
 
 /**
  * Registry item endpoint exposing each generated JSON from generated/registry
@@ -17,8 +16,6 @@ import { join } from "node:path"
  * "document"; programmatic fetch (the CLI) sends no such header. The index
  * (registry.json) stays a raw dump in every client — it is a machine file.
  */
-const registryDir = join(process.cwd(), "generated", "registry")
-
 // Traversal guard + classic shape: lowercase name, optional .json suffix.
 const itemName = (slug: string) => (/^[a-z0-9-]+(\.json)?$/i.exec(slug) ? slug.replace(/\.json$/i, "") : null)
 
@@ -31,10 +28,8 @@ export async function GET(
     return NextResponse.json({ error: "invalid registry item name" }, { status: 400 })
   }
 
-  let raw: string
-  try {
-    raw = readFileSync(join(registryDir, `${name}.json`), "utf8")
-  } catch {
+  const raw = registryRaw(name)
+  if (raw === null) {
     return NextResponse.json({ error: `registry item "${name}" not found` }, { status: 404 })
   }
 

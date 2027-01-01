@@ -1,11 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { readdirSync, readFileSync } from "node:fs"
-import { join } from "node:path"
 import { notFound } from "next/navigation"
 import { CodeDemo } from "@/components/library/code-demo"
 import { CopyTextButton } from "@/components/library/copy-text-button"
 import ExpressionAvatar from "@/components/expression-avatar"
+import { registryNames, registryRaw } from "@/lib/registry"
 import { AUTHOR, SITE, installCommand, namespaceAddCommand, registryItemUrl } from "@/lib/components-site"
 import SiteFooter from "@/components/site-footer"
 
@@ -17,8 +16,6 @@ import SiteFooter from "@/components/site-footer"
  * the same bytes — meta, install commands, then each file through the
  * site's own code reader — with a copy affordance for the raw JSON.
  */
-const registryDir = join(process.cwd(), "generated", "registry")
-
 type RegistryItem = {
   name: string
   type: string
@@ -36,20 +33,18 @@ const NAME_RE = /^[a-z0-9-]+$/
 
 const loadItem = (name: string): RegistryItem | null => {
   try {
-    const item = JSON.parse(readFileSync(join(registryDir, `${name}.json`), "utf8")) as RegistryItem
-    return item.files?.length ? item : null
+    const item = JSON.parse(registryRaw(name) ?? "null") as RegistryItem
+    return item?.files?.length ? item : null
   } catch {
     return null
   }
 }
 
-const loadRaw = (name: string): string => readFileSync(join(registryDir, `${name}.json`), "utf8")
+const loadRaw = (name: string): string => registryRaw(name) ?? ""
 
 // Generate one prerendered viewer per generated item at build time.
 export function generateStaticParams() {
-  return readdirSync(registryDir)
-    .filter((file) => file.endsWith(".json") && file !== "registry.json")
-    .map((file) => ({ slug: file.replace(/\.json$/, "") }))
+  return registryNames.filter((name) => name !== "registry").map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

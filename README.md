@@ -8,7 +8,7 @@ A modern, responsive portfolio website built with cutting-edge web technologies.
 - **Language**: [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript (`npm run lint` = `tsc --noEmit`)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - **Icons**: [Lucide React](https://lucide.dev/) - Beautiful, consistent SVG icons
-- **Analytics**: [Vercel Analytics](https://vercel.com/analytics) - Web performance monitoring
+- **Analytics**: Google Analytics / Tag Manager
 - **Blog source**: Convex (read-only mirror of blogs.tirup.in, `CONVEX_API_URL`, ISR 60s)
 
 > NOTE: Radix / react-hook-form / zod / recharts / sonner / date-fns / embla /
@@ -74,7 +74,7 @@ pnpm lint
 
 This project is deployed at [tirup.in](https://tirup.in)
 
-Built and deployed with [Vercel](https://vercel.com) for optimal performance and automatic deployments.
+Runs on Cloudflare Workers through `@opennextjs/cloudflare`. Deploy with `pnpm run deploy`; check the Workers build locally with `pnpm run preview`.
 
 ## ✨ Features
 
@@ -84,7 +84,7 @@ Built and deployed with [Vercel](https://vercel.com) for optimal performance and
 - **Accessible** - Built with accessibility best practices using Radix UI
 - **Type-Safe** - Full TypeScript support for robust code
 - **Modern UI** - Beautiful component system with Shadcn/ui
-- **Analytics** - Integrated Vercel Analytics for performance tracking
+- **Analytics** - Google Analytics / Tag Manager
 
 ## 📝 License
 

@@ -62,7 +62,7 @@ export async function generateStaticParams() {
     // Build-time read of the post list. Must NOT reuse Next's fetch cache:
     // a stale list leaves freshly published posts out of the prerender
     // manifest, and the on-demand fallback for /writing/[slug] is what
-    // throws on Vercel (every non-prerendered slug, valid or not, 500s).
+    // throws on the server (every non-prerendered slug, valid or not, 500s).
     // Summary view: only slug/status/dates are needed, and it keeps every
     // article body out of the build-time response.
     const res = await fetch(`${API_BASE}/api/posts?view=summary`, {
@@ -189,7 +189,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     try {
       const date = new Date(dateStr)
       if (isNaN(date.getTime())) return ""
-      // UTC getters so Vercel regions render the identical day string (parity with blogs)
+      // UTC getters so every region renders the identical day string (parity with blogs)
       const day = String(date.getUTCDate()).padStart(2, "0")
       const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
       const month = months[date.getUTCMonth()]

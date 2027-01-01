@@ -2,8 +2,6 @@ import RouteTransition from "@/components/route-transition"
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next"
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
 import Header from "@/components/header"
 import NotchPlayer from "@/components/notch-player-lazy"
@@ -339,8 +337,6 @@ export default function RootLayout({
           </div>
         </RouteTransition>
         <NotchPlayer />
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )

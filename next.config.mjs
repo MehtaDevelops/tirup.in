@@ -3,6 +3,7 @@
 import os from "node:os"
 import fs from "node:fs"
 import path from "node:path"
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
 
 // React/Next dev mode (Turbopack) uses eval() for debugging callstacks, so
 // `unsafe-eval` is required locally. Production never uses eval(), so it is
@@ -41,8 +42,6 @@ const cspScriptSrc = [
   "https://www.google-analytics.com",
   "https://*.clarity.ms",
   "https://www.clarity.ms",
-  "https://va.vercel-scripts.com",
-  "https://vitals.vercel-insights.com",
   "https://www.youtube.com",
   "https://www.youtube-nocookie.com",
 ].join(" ")
@@ -53,7 +52,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://accomplished-condor-793.convex.site https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://github-contributions-api.jogruber.de https://www.youtube.com https://www.youtube-nocookie.com https://*.clarity.ms https://www.clarity.ms https://www.google.com https://analytics.google.com https://*.g.doubleclick.net",
+  "connect-src 'self' https://accomplished-condor-793.convex.site https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://github-contributions-api.jogruber.de https://www.youtube.com https://www.youtube-nocookie.com https://*.clarity.ms https://www.clarity.ms https://www.google.com https://analytics.google.com https://*.g.doubleclick.net",
   "frame-src 'self' https://www.googletagmanager.com https://www.youtube.com https://www.youtube-nocookie.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
@@ -107,9 +106,8 @@ const nextConfig = {
   },
 
   // ─── HTTP Headers ─────────────────────────────────────────────────────────
-  // These headers are injected at the Next.js layer (works in both Vercel and
-  // self-hosted deployments). The vercel.json file adds a second layer for the
-  // Vercel CDN edge.
+  // Applied to everything the Worker renders. public/_headers covers the static
+  // files, which are served without running the Worker.
   async headers() {
     return [
       {
@@ -150,7 +148,7 @@ const nextConfig = {
           // ── Content Security Policy ──────────────────────────────────────
           // frame-ancestors 'self' mirrors X-Frame-Options: SAMEORIGIN above
           // (same-origin resume preview still works, other sites cannot frame).
-          // script-src allows Next.js inline bootstraps + GTM/GA/Vercel
+          // script-src allows Next.js inline bootstraps + GTM/GA
           // analytics; connect-src allows Convex API + analytics beacons +
           // GitHub contributions API + YouTube oEmbed; frame-src allows the
           // hidden YouTube player; img-src allows data:/blob: for QR tool,
@@ -186,6 +184,11 @@ const nextConfig = {
             value: "none",
           },
         ],
+      },
+      // Pages are public; API routes set their own CORS.
+      {
+        source: "/((?!api/).*)",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }],
       },
       // ── API routes: no caching, no sniffing ─────────────────────────────
       {
@@ -240,7 +243,7 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
 
   // ─── Redirect HTTP → HTTPS ────────────────────────────────────────────────
-  // Vercel handles this at the edge, but belt-and-suspenders for self-hosted.
+  // HTTP to HTTPS is enforced by the Cloudflare zone; www is handled here.
   async redirects() {
     // The blog lived at the ROOT of tirup.in before it moved to /writing and
     // then to blogs.tirup.in. Post bodies still contain root-relative links to
@@ -296,6 +299,13 @@ const nextConfig = {
     }))
 
     return [
+      // www is a second custom domain on the same Worker: send it to the apex.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.tirup.in" }],
+        destination: "https://tirup.in/:path*",
+        permanent: true,
+      },
       // /blogs renamed to /writing: keep old indexed/shared links working
       {
         source: "/blogs",
@@ -339,5 +349,8 @@ const nextConfig = {
     ]
   },
 }
+
+// Lets `next dev` see Cloudflare bindings locally.
+if (isDev) initOpenNextCloudflareForDev()
 
 export default nextConfig

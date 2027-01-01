@@ -215,7 +215,7 @@ Full page: https://tirup.in/contact
 
 Full page: https://tirup.in/privacy
 
-Summary: tirup.in uses Vercel Analytics, Google Analytics/GTM, and Vercel Speed Insights. No user authentication, no first-party form submissions, no payment data. Theme preference stored in localStorage only. Contact https://tirup.in/contact for data requests.
+Summary: tirup.in is hosted on Cloudflare and uses Google Analytics/GTM. No user authentication, no first-party form submissions, no payment data. Theme preference stored in localStorage only. Contact https://tirup.in/contact for data requests.
 
 ## Agent Resources
 - Site guide: https://tirup.in/llms.txt
@@ -371,7 +371,7 @@ export function proxy(request: NextRequest) {
   const response = NextResponse.next()
 
   // ── 6. Remove server fingerprinting headers ───────────────────────────────
-  // Next.js + Vercel add these: strip them for defence-in-depth.
+  // Next.js and the host add these: strip them for defence-in-depth.
   response.headers.delete("x-powered-by")
   response.headers.delete("server")
 

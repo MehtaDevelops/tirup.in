@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tirup-in",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none", "run_worker_first": ["/__static/*"] },
+  "images": { "binding": "IMAGES" },
+  "routes": [
+    { "pattern": "tirup.in", "custom_domain": true },
+    { "pattern": "www.tirup.in", "custom_domain": true }
+  ],
+  // A failed cache write must not leave the queue believing a page was refreshed.
+  "vars": { "NEXT_CACHE_DO_QUEUE_DISABLE_SQLITE": "true" },
+  "d1_databases": [
+    { "binding": "NEXT_TAG_CACHE_D1", "database_name": "tirup-in-tag-cache", "database_id": "14a8e4d9-7cef-437a-ba59-c6f6cee25e7e" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tirup-in" }],
+  "observability": { "enabled": true }
+}

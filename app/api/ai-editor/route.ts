@@ -3,7 +3,7 @@ import { clientId } from "@/lib/problem"
 
 // ─── Groq wiring (server-side only) ──────────────────────────────────────────
 // The key NEVER leaves the server: browsers call this same-origin route, which
-// forwards to Groq with the key from env. Set in Vercel env vars (both
+// forwards to Groq with the key from env. Set with `wrangler secret put` (both
 // projects): AI_API_KEY. AI_API_URL / AI_MODEL are optional (Groq defaults
 // below). The key must never be committed, logged, or returned to the client.
 const GROQ_DEFAULT_URL = "https://api.groq.com/openai/v1"

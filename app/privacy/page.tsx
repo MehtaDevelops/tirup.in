@@ -45,12 +45,11 @@ export default function PrivacyPage() {
               </p>
               <ul className="mt-3 space-y-2 list-disc pl-5 text-pretty">
                 <li>
-                  <strong>Vercel Analytics</strong>: page view counts, device type, browser,
-                  operating system, and country-level geolocation. Vercel does not collect
-                  personally identifiable information. Data is processed by Vercel Inc. under
-                  their{" "}
+                  <strong>Cloudflare</strong>: the site is hosted on Cloudflare, which processes request
+                  data such as IP address, browser and requested page to deliver and protect it.
+                  Data is processed by Cloudflare, Inc. under their{" "}
                   <a
-                    href="https://vercel.com/legal/privacy-policy"
+                    href="https://www.cloudflare.com/privacypolicy/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors"
@@ -73,10 +72,6 @@ export default function PrivacyPage() {
                     Privacy Policy
                   </a>
                   .
-                </li>
-                <li>
-                  <strong>Vercel Speed Insights</strong>: Core Web Vitals and performance
-                  metrics aggregated at the page level. No user identifiers are stored.
                 </li>
               </ul>
             </div>
@@ -126,7 +121,7 @@ export default function PrivacyPage() {
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Data retention and deletion</h2>
             <div>
               <p>
-                Analytics data is retained according to the default policies of Vercel and
+                Analytics data is retained according to the default policies of Cloudflare and
                 Google Analytics (typically 14 months for Google Analytics event data).
                 As this site does not collect first-party personal data, there is no
                 first-party data to delete.
