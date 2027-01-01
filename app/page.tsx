@@ -29,6 +29,7 @@ export default function Home() {
 
   return (
     <main className="relative flex flex-1 flex-col">
+      <link rel="me" href="https://portfolios.here/tirup-mehta" />
       <SiteSchemaExtras />
 
       {/*

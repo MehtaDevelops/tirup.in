@@ -117,7 +117,7 @@ const personSchema = {
     "https://tirup.in/profile.png",
     "https://tirup.in/opengraph-image"
   ],
-  "description": "Tirup Mehta is a software engineering student building secure, high-performance web interfaces. Frontend, cryptography, and systems security. Based in Gujarat, India.",
+  "description": "I build software, experiment with the web, and write about things I find interesting. If something doesn't exist the way I want it to, I usually build it myself.",
   "jobTitle": "Student Software Engineer",
   "email": "contact@tirup.in",
   "knowsAbout": [
@@ -252,6 +252,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="no-transitions" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* JSON-LD Schemas for Search Engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph) }}
+        />
+      </head>
       <body className={`${schibsted.variable} ${jetbrainsMono.variable} font-sans antialiased bg-[#fdfdfc] dark:bg-[#0a0a0a] text-[#2b2b22] dark:text-[#f5f2ea] transition-colors duration-300 relative`} suppressHydrationWarning>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <ThemeSync />
@@ -259,11 +266,6 @@ export default function RootLayout({
         <GoogleAnalytics />
         <UtmTracker />
         <WebMcpTools />
-        {/* JSON-LD Schemas for Search Engines */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLdGraph) }}
-        />
 
 
         {/* Theme init: prevents flash of wrong theme.
