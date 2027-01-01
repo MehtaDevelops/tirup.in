@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <main className="min-h-dvh flex flex-col reading-column pt-[clamp(1.5rem,5vh,2.25rem)] pb-10 text-ink">
       <div className="border-b border-line-1 pb-4">
-        <Link href="/" className="flex items-center gap-3 w-fit text-lg font-medium tracking-[-0.012em] hover:text-ink-2 transition-colors">
+        <Link href="/" className="flex items-center gap-3 w-fit text-lg font-semibold tracking-[-0.025em] hover:text-ink-2 transition-colors">
           <ExpressionAvatar size={36} interactive={false} />
           Tirup Mehta
         </Link>
@@ -27,7 +27,7 @@ export default function NotFound() {
         <div className="mt-8">
           <Link
             href="/"
-            className="hit-area inline-flex items-center gap-1.5 pl-4 pr-5 h-9 text-sm font-medium rounded-full border border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink transition-colors duration-150 active:scale-[0.97]"
+            className="press-key hit-area inline-flex items-center gap-1.5 pl-4 pr-5 h-9 text-sm font-medium rounded-full border border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink transition-colors duration-150 active:scale-[0.97]"
           >
             <ArrowLeft size={16} />
             <span>Return to Grid</span>

@@ -316,7 +316,7 @@ export default function GitHubCalendarView({ data: initialData, dataUpdatedAt }:
           onClick={handleRefresh}
           disabled={refreshing}
           aria-label="Refresh GitHub activity"
-          className="group/refresh inline-flex items-center gap-1.5 shrink-0 rounded-full border border-line-2 px-3 sm:px-2.5 min-h-[32px] sm:min-h-0 py-1 text-xs font-medium text-ink-2 cursor-pointer transition-colors duration-200 hover:text-ink hover:border-ink-4 disabled:cursor-default disabled:opacity-70"
+          className="press-key group/refresh inline-flex items-center gap-1.5 shrink-0 rounded-full border border-line-2 px-3 sm:px-2.5 min-h-[32px] sm:min-h-0 py-1 text-xs font-medium text-ink-2 cursor-pointer transition-colors duration-200 hover:text-ink hover:border-ink-4 disabled:cursor-default disabled:opacity-70"
         >
           <RefreshCw
             size={11}
