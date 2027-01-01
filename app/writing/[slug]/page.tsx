@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 import ExpressionAvatar from "@/components/expression-avatar"
 import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler"
 import TldrPopup from "@/components/tldr-popup"
@@ -355,6 +356,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             >
               <span className="link-hover pb-0.5 md:hidden">Original</span>
               <span className="link-hover hidden pb-0.5 md:inline">View on original site</span>
+              <ArrowUpRight size={13} aria-hidden="true" className="opacity-40 -translate-y-[2.5px]" />
             </a>
           </div>
         </div>

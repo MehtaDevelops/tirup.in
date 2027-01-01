@@ -3,6 +3,7 @@ import Link from "next/link"
 import Image from "next/image"
 import ProjectFigure from "@/components/project-figure"
 import ExpressionAvatar from "@/components/expression-avatar"
+import { ArrowUpRight } from "lucide-react"
 import { projectsData, projectsList } from "@/lib/projects-data"
 import { getProjectShot } from "@/lib/project-shots"
 import { serializeJsonLd } from "@/lib/json-ld"
@@ -178,7 +179,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="group hover:text-ink transition-colors inline-flex items-center gap-1"
                   >
-                    <span className="link-hover pb-0.5">Live Demo</span>
+                    <span className="link-hover pb-0.5">Live Demo</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                   </a>
                 )}
                 {project.github && !project.isPrivate && (() => {
@@ -193,7 +194,7 @@ export default async function ProjectPage({ params }: PageProps) {
                       rel="noopener noreferrer"
                       className="group hover:text-ink transition-colors inline-flex items-center gap-1"
                     >
-                      <span className="link-hover pb-0.5">Source Code</span>
+                      <span className="link-hover pb-0.5">Source Code</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                     </a>
                   ) : null
                 })()}
@@ -204,7 +205,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     rel="noopener noreferrer"
                     className="group hover:text-ink transition-colors inline-flex items-center gap-1"
                   >
-                    <span className="link-hover pb-0.5">Docs</span>
+                    <span className="link-hover pb-0.5">Docs</span> <ArrowUpRight size={13} className="opacity-40 group-hover:opacity-100 icon-arrow-hover" />
                   </a>
                 )}
               </div>
@@ -313,6 +314,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 className="link-hover inline-flex items-center gap-1.5 text-sm font-medium leading-6 text-ink-2 hover:text-ink"
               >
                 #3 Project of the Week
+                <ArrowUpRight size={13} aria-hidden="true" className="opacity-40" />
               </a>
             </section>
           )}

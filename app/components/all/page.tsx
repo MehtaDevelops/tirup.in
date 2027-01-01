@@ -46,7 +46,7 @@ export default function AllComponentsPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-6 group-hover:translate-x-1.5 transition-transform duration-300 ease-out">
-                    <span className="row-title text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
+                    <span className="text-base font-medium tracking-[-0.01em] text-ink group-hover:text-accent transition-colors duration-300">
                       {component.title}
                     </span>
                     <span className="text-ink-4 select-none font-normal">/</span>

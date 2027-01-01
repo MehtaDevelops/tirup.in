@@ -50,7 +50,7 @@ export function WritingList({ posts }: { posts: PostSummary[] }) {
                 ].join(" ")}
               >
                 <div className="flex flex-col gap-1.5 sm:flex-row sm:justify-between sm:items-baseline sm:gap-4">
-                  <h2 className="row-title min-w-0 text-base leading-6 tracking-[-0.015em] text-pretty text-ink font-medium group-hover:text-accent [transition:color_80ms_ease-out] break-words">
+                  <h2 className="min-w-0 text-base leading-6 tracking-[-0.015em] text-pretty text-ink font-medium group-hover:text-accent [transition:color_80ms_ease-out] break-words">
                     {post.title}
                   </h2>
                   <span className="text-[0.8125rem] tracking-[-0.005em] leading-5 text-ink-3 select-none shrink-0 group-hover:text-ink-2 [transition:color_80ms_ease-out] whitespace-nowrap">

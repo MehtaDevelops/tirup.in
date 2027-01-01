@@ -169,7 +169,7 @@ export default function WorkList({ projects, previews, darkPreviews = [] }: Work
               >
                 <div className="flex items-baseline justify-between gap-2 sm:gap-4">
                   <div className="flex min-w-0 flex-1 flex-col gap-y-1">
-                    <h2 className="row-title text-lg font-semibold tracking-[-0.025em] leading-7 group-hover:text-accent [transition:color_80ms_ease-out]">
+                    <h2 className="text-lg font-semibold tracking-[-0.025em] leading-7 group-hover:text-accent [transition:color_80ms_ease-out]">
                       {project.title}
                     </h2>
                     <span className="min-w-0 text-[0.9375rem] leading-6 font-normal text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">

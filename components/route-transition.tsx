@@ -31,6 +31,29 @@ export default function RouteTransition({ children }: { children: React.ReactNod
     return () => document.removeEventListener("click", markAuthor, true)
   }, [])
 
+  // A transition started in a hidden tab is skipped by the browser. React
+  // reports that rejection as an error, though the page updates normally.
+  useLayoutEffect(() => {
+    const native = document.startViewTransition
+    if (!native) return
+    document.startViewTransition = function (arg) {
+      const transition = native.call(document, arg)
+      const ready = transition.ready.catch((error: DOMException) => {
+        if (!(error?.name === "InvalidStateError" && /hidden/i.test(error.message))) throw error
+      })
+      return new Proxy(transition, {
+        get(target, key) {
+          if (key === "ready") return ready
+          const value = Reflect.get(target, key)
+          return typeof value === "function" ? value.bind(target) : value
+        },
+      })
+    }
+    return () => {
+      document.startViewTransition = native
+    }
+  }, [])
+
   useLayoutEffect(() => {
     if (!document.startViewTransition) return
     let cancel: (() => void) | undefined

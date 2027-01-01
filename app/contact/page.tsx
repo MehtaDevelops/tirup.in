@@ -92,7 +92,7 @@ export default function ContactPage() {
                       <span aria-hidden="true" className="text-ink-4 select-none font-normal">
                         /
                       </span>
-                      <span className="row-title min-w-0 break-words text-sm leading-6 text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
+                      <span className="min-w-0 break-words text-sm leading-6 text-ink-2 group-hover:text-ink-2 [transition:color_80ms_ease-out]">
                         {ch.handle}
                       </span>
                     </div>

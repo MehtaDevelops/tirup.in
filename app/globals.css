@@ -2137,14 +2137,12 @@ html[data-tint] {
 .feature-link:is(:hover, :focus-visible) .feature-arrow { color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .feature-link:is(:hover, :focus-visible) .feature-arrow { transform: translateX(3px); }
-  .project-frame img { transition: transform 310ms var(--ease-settle); }
   .effect-dots button {
     transition: transform var(--motion-feedback), opacity var(--motion-feedback), box-shadow var(--motion-feedback);
   }
   .effect-dots button:active { transform: scale(.9); }
 }
 @media (hover:hover) and (prefers-reduced-motion: no-preference) {
-  a:is(:hover,:focus-visible) .project-frame img { transform: scale(1.012); }
   .effect-dots button:hover { transform: scale(1.2); }
 }
 @media (pointer:coarse) {
@@ -2298,28 +2296,6 @@ input, textarea { caret-color: var(--accent); }
   .primary-nav a:not([aria-current]):hover::before { transform: scaleX(1); opacity: 0.22; }
 }
 
-/* List rows answer with an arrow that takes no layout width, so titles never
-   rewrap. No background wash (ADR-0002). */
-.row-title::after {
-  content: "";
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.4em;
-  margin-right: -1.2em;
-  vertical-align: -0.06em;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0;
-  translate: -5px 0;
-  transition: opacity var(--motion-feedback), translate 220ms var(--ease-settle);
-}
-@media (hover: hover) {
-  .group:hover .row-title::after { opacity: 0.7; translate: 0 0; }
-}
-.group:focus-visible .row-title::after { opacity: 0.7; translate: 0 0; }
-
 /* Quiet links that only show their underline when asked. */
 .connect-grid a, footer nav a {
   text-decoration: underline;
@@ -2346,9 +2322,6 @@ input, textarea { caret-color: var(--accent); }
 .blog-content :not(pre) > code { box-shadow: inset 0 0 0 1px var(--line-2); }
 .blog-content :is(img, video) { box-shadow: 0 0 0 1px var(--line-1), var(--lift-3); }
 
-@media (prefers-reduced-motion: reduce) {
-  .row-title::after { transition: none !important; translate: none !important; }
-}
 
 /* Long-form pages (About, Privacy): ruled sections, labels that stay with
    their section, and links that look like links. */
