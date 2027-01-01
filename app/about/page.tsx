@@ -46,8 +46,7 @@ export default function AboutPage() {
               On the security side, I have shipped trace-guard, a production-grade
               behavioural security engine that detects and blocks AI agents and Vision-Language
               Model (VLM) bots at the edge. It is available as an npm package and is actively
-              maintained. I have also built GleanBox, an open-source structured data harvesting
-              and intelligence toolkit for developers.
+              maintained.
             </p>
             </div>
           </div>
@@ -80,6 +79,17 @@ export default function AboutPage() {
               </li>
               <li>
                 <a
+                  href="https://draft.tirup.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
+                >
+                  Draft <ArrowUpRight size={13} className="opacity-40" />
+                </a>
+                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Private, on-device dictation for Windows with Whisper.
+              </li>
+              <li>
+                <a
                   href="https://github.com/tirupmehta/trace-guard"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -88,17 +98,6 @@ export default function AboutPage() {
                   trace-guard (GitHub) <ArrowUpRight size={13} className="opacity-40" />
                 </a>
                 {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Behavioural security engine, blocks AI/VLM bots at the edge. Published on npm as trace-guard.
-              </li>
-              <li>
-                <a
-                  href="https://github.com/TirupMehta/GleanBox"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-                >
-                  GleanBox (GitHub) <ArrowUpRight size={13} className="opacity-40" />
-                </a>
-                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Structured data harvesting and intelligence toolkit.
               </li>
             </ul>
             </div>
