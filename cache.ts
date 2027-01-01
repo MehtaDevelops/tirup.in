@@ -15,7 +15,10 @@ type Statement = {
 }
 
 const db = () => (getCloudflareContext().env as unknown as { NEXT_TAG_CACHE_D1: { prepare(sql: string): Statement } }).NEXT_TAG_CACHE_D1
-const rowKey = (key: string, cacheType?: string) => `${process.env.OPEN_NEXT_BUILD_ID}/${cacheType ?? "cache"}/${key}`
+// One row per page: a new build overwrites the old copy instead of piling up,
+// and the stored build id stops an old copy from being served.
+const rowKey = (key: string, cacheType?: string) => `${cacheType ?? "cache"}/${key}`
+const build = () => process.env.OPEN_NEXT_BUILD_ID
 
 const cache = {
   // Keeping this name makes `opennextjs-cloudflare deploy` copy the build
@@ -28,7 +31,8 @@ const cache = {
         .prepare("SELECT value, last_modified FROM isr_cache WHERE key = ?")
         .bind(rowKey(key, cacheType))
         .first<{ value: string; last_modified: number }>()
-      if (row) return { value: JSON.parse(row.value), lastModified: row.last_modified }
+      const stored = row && JSON.parse(row.value)
+      if (stored && stored.build === build()) return { value: stored.value, lastModified: row.last_modified }
     } catch (error) {
       console.error("ISR cache read failed, using the build copy", error)
     }
@@ -37,9 +41,18 @@ const cache = {
 
   async set(key: string, value: unknown, cacheType?: string) {
     try {
+      // A made-up URL has no earlier copy, so its 404 is skipped and can't spend
+      // the daily write quota. A deleted post has one, which the 404 must replace.
+      if ((value as { meta?: { status?: number } } | null)?.meta?.status === 404) {
+        const row = await db().prepare("SELECT 1 AS found FROM isr_cache WHERE key = ?").bind(rowKey(key, cacheType)).first()
+        if (!row && !(await buildCache.get(key, cacheType as Parameters<Cache["get"]>[1]))?.value) return
+      }
       await db()
-        .prepare("INSERT OR REPLACE INTO isr_cache (key, value, last_modified) VALUES (?, ?, ?)")
-        .bind(rowKey(key, cacheType), JSON.stringify(value), Date.now())
+        .prepare(
+          "INSERT INTO isr_cache (key, value, last_modified) VALUES (?, ?, ?) " +
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value, last_modified = excluded.last_modified",
+        )
+        .bind(rowKey(key, cacheType), JSON.stringify({ build: build(), value }), Date.now())
         .run()
     } catch (error) {
       console.error("ISR cache write failed", error)

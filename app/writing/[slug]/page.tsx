@@ -55,7 +55,9 @@ function isPublishedPost(data: unknown): data is BlogPost {
 const API_BASE = CONVEX_API_URL.replace(/\/+$/, "")
 
 export const dynamicParams = true
-export const revalidate = 60 // Revalidate posts every minute
+// Half of blogs' 300: this page caches the API data and then the rendered page,
+// so an edit can take two windows to show.
+export const revalidate = 150
 
 export async function generateStaticParams() {
   try {
@@ -99,7 +101,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   try {
     const res = await fetch(`${API_BASE}/api/post?slug=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 60 },
+      next: { revalidate: 150 },
     })
 
     if (!res.ok) return { title: "Article Not Found" }
@@ -164,7 +166,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   let res: Response
   try {
     res = await fetch(`${API_BASE}/api/post?slug=${encodeURIComponent(slug)}`, {
-      next: { revalidate: 60 },
+      next: { revalidate: 150 },
     })
   } catch (err) {
     console.error("[blog/page] Failed to reach the post API:", err)
@@ -229,7 +231,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   type RelatedPost = { slug: string; title: string; createdAt: string; readingTime: number; tags: string[] }
   let relatedPosts: RelatedPost[] = []
   try {
-    const listRes = await fetch(`${API_BASE}/api/posts?view=summary`, { next: { revalidate: 60 } })
+    const listRes = await fetch(`${API_BASE}/api/posts?view=summary`, { next: { revalidate: 150 } })
     if (listRes.ok) {
       const raw = await listRes.json()
       if (Array.isArray(raw)) {

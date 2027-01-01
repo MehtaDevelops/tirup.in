@@ -7,13 +7,14 @@ export const runtime = "nodejs";
 export const alt = "Article by Tirup Mehta";
 export const size = OG_SIZE;
 export const contentType = "image/png";
+export const revalidate = 86400;
 
 const API_BASE = CONVEX_API_URL.replace(/\/+$/, "");
 const SAFE_SLUG_RE = /^[a-zA-Z0-9_.-]{1,300}$/;
 
 export async function generateStaticParams() {
   try {
-    const res = await fetch(`${API_BASE}/api/posts`, { next: { revalidate: 60 } });
+    const res = await fetch(`${API_BASE}/api/posts`, { next: { revalidate: 86400 } });
     if (!res.ok) return [];
     const posts = await res.json();
     if (Array.isArray(posts)) {
@@ -59,7 +60,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   if (slug && SAFE_SLUG_RE.test(slug) && !/^\.+$/.test(slug)) {
     try {
       const res = await fetch(`${API_BASE}/api/post?slug=${encodeURIComponent(slug)}`, {
-        next: { revalidate: 60 },
+        next: { revalidate: 86400 },
       });
       if (res.ok) {
         const post = await res.json();
