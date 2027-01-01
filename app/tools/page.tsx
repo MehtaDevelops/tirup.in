@@ -38,7 +38,7 @@ export default function ToolsPage() {
                   suppressHydrationWarning
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="text-lg font-semibold tracking-[-0.025em] text-ink group-hover:text-accent transition-colors duration-300">
+                    <span className="row-title self-start text-lg font-semibold tracking-[-0.025em] text-ink group-hover:text-accent transition-colors duration-300">
                       {tool.title}
                     </span>
                     <span className="text-sm leading-6 text-ink-2 group-hover:text-ink-2 transition-colors duration-300">

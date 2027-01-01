@@ -2379,3 +2379,16 @@ input, textarea { caret-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .feature-link > :first-child, .skill-tile { transition: none; translate: none !important; }
 }
+
+/* Component index previews share the home page plate behaviour. */
+.plate {
+  box-shadow: var(--lift-1);
+  transition: box-shadow 260ms var(--ease-settle), border-color 260ms var(--ease-settle), translate 260ms var(--ease-settle);
+}
+.group:focus-visible .plate { box-shadow: var(--lift-3); border-color: var(--ink-4); }
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .plate { box-shadow: var(--lift-3); border-color: var(--ink-4); translate: 0 -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plate { transition: none; translate: none !important; }
+}

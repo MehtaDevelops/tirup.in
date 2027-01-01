@@ -112,7 +112,7 @@ export default function ComponentsPage() {
                     className="group grid gap-4 py-5 sm:grid-cols-[50%_1fr] sm:items-center sm:gap-7"
                     suppressHydrationWarning
                   >
-                    <div className="relative aspect-[8/5] overflow-hidden rounded-md border border-line-2 bg-black">
+                    <div className="plate relative aspect-[8/5] overflow-hidden rounded-md border border-line-2 bg-black">
                       <Image
                         src={component.preview}
                         alt={component.alt}

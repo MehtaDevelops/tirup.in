@@ -264,7 +264,7 @@ export default async function ProjectPage({ params }: PageProps) {
                     </dt>
                     <dd
                       className={`mt-auto text-ink leading-7 tracking-[-0.025em] ${
-                        isNum ? "text-2xl font-semibold tabular-nums" : "text-base font-medium"
+                        isNum ? "text-2xl font-semibold" : "text-base font-medium"
                       }`}
                     >
                       {String(value)}

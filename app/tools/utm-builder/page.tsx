@@ -803,10 +803,10 @@ export default function UtmBuilderPage() {
         {/* Mode Navigation Tabs */}
         <div className="relative">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-3 border-b border-line-2">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1.5">
               <button
                 onClick={() => setActiveTab("single")}
-                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-xs leading-4 px-2 py-2.5 rounded border transition-all duration-200 flex items-center justify-center gap-1.5 ${
                   activeTab === "single"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-line-2 text-ink-2 hover:border-ink-4"
@@ -817,7 +817,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("bulk")}
-                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-xs leading-4 px-2 py-2.5 rounded border transition-all duration-200 flex items-center justify-center gap-1.5 ${
                   activeTab === "bulk"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-line-2 text-ink-2 hover:border-ink-4"
@@ -828,7 +828,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("inspector")}
-                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-xs leading-4 px-2 py-2.5 rounded border transition-all duration-200 flex items-center justify-center gap-1.5 ${
                   activeTab === "inspector"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-line-2 text-ink-2 hover:border-ink-4"
@@ -839,7 +839,7 @@ export default function UtmBuilderPage() {
 
               <button
                 onClick={() => setActiveTab("templates")}
-                className={`text-sm px-4 py-2 rounded border transition-all duration-200 flex items-center gap-1.5 ${
+                className={`text-xs leading-4 px-2 py-2.5 rounded border transition-all duration-200 flex items-center justify-center gap-1.5 ${
                   activeTab === "templates"
                     ? "bg-black text-white dark:bg-white dark:text-black border-transparent font-medium shadow-sm"
                     : "bg-white/80 dark:bg-zinc-900/80 border-line-2 text-ink-2 hover:border-ink-4"
@@ -853,7 +853,7 @@ export default function UtmBuilderPage() {
             {activeTab === "single" && (
               <button
                 onClick={resetForm}
-                className="text-xs text-ink-3 hover:text-ink transition-colors flex items-center gap-1"
+                className="ml-auto text-xs text-ink-3 hover:text-ink transition-colors flex items-center gap-1"
                 title="Reset all inputs to defaults"
               >
                 <RotateCcw size={12} /> Reset

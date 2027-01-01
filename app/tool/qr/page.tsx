@@ -1539,13 +1539,13 @@ export default function QrStudioPage() {
                   <button
                     type="button"
                     onClick={copyPngImageToClipboard}
-                    className="w-full py-3 px-4 bg-black text-white dark:bg-white dark:text-black font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+                    className="rounded w-full py-3 px-4 bg-black text-white dark:bg-white dark:text-black font-medium text-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {copiedImage ? <Check size={16} className="text-emerald-500" /> : <Copy size={16} />}
                     {copiedImage ? "Image Copied to Clipboard!" : "Copy Image to Clipboard"}
                   </button>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 gap-2">
                     <button
                       type="button"
                       onClick={() => downloadPng(2048)}
@@ -1567,21 +1567,21 @@ export default function QrStudioPage() {
                   <div className="flex items-center justify-center gap-3 text-xs text-zinc-500 dark:text-zinc-400 pt-2.5 border-t border-line-2 dark:border-zinc-800 select-none">
                     <button
                       onClick={copySvgToClipboard}
-                      className="hover:text-ink transition-colors cursor-pointer"
+                      className="whitespace-nowrap hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedSvg ? "SVG Copied!" : "Copy SVG"}
                     </button>
                     <span>/</span>
                     <button
                       onClick={copyDataUrlToClipboard}
-                      className="hover:text-ink transition-colors cursor-pointer"
+                      className="whitespace-nowrap hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedDataUrl ? "Data Copied!" : "Data URL"}
                     </button>
                     <span>/</span>
                     <button
                       onClick={copyAsciiToClipboard}
-                      className="hover:text-ink transition-colors cursor-pointer"
+                      className="whitespace-nowrap hover:text-ink transition-colors cursor-pointer"
                     >
                       {copiedAscii ? "ASCII Copied!" : "Terminal Art"}
                     </button>
