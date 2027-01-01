@@ -38,8 +38,19 @@ export default function AboutPage() {
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">So far</h2>
             <div>
               <p>
-                I live in Gujarat, India, and I&apos;ve been coding since 9th standard. I made TG
-                Client for MCPE, which passed 30,000 downloads and got 200+ reviews on YouTube.
+                I live in Gujarat, India, and I&apos;ve been coding since 9th standard. One of the
+                early things was TG Client for MCPE, which passed 30,000 downloads.
+              </p>
+              <p className="mt-4">
+                Since then I&apos;ve built{" "}
+                <a href="https://draft.tirup.in" target="_blank" rel="noopener noreferrer" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">Draft</a>,
+                private on-device dictation for Windows;{" "}
+                <a href="https://modelregistry.tirup.in" target="_blank" rel="noopener noreferrer" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">ModelRegistry</a>,
+                an open registry of AI models with a live API;{" "}
+                <a href="https://github.com/tirupmehta/trace-guard" target="_blank" rel="noopener noreferrer" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">trace-guard</a>,
+                an npm package that blocks AI bots; and{" "}
+                <a href="https://makeagentready.tech" target="_blank" rel="noopener noreferrer" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">Agent Ready</a>,
+                which checks how AI agents read a website.
               </p>
             </div>
           </div>
