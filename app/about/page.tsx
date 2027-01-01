@@ -6,7 +6,7 @@ import { ArrowUpRight, Coffee } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn about Tirup Mehta, software engineer, open-source author, and cryptography enthusiast based in Gujarat, India.",
+  description: "Tirup Mehta from Gujarat, India: building software, experimenting with the web, and writing about things I find interesting.",
   alternates: { canonical: "/about" },
   openGraph: { url: "/about" },
 }
@@ -21,109 +21,50 @@ export default function AboutPage() {
 
         <div className="doc-sections space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
-            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Background</h2>
+            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Hello</h2>
             <div>
-            <p className="lede">
-              I am Tirup Mehta, a software engineer based in Gujarat, India, working at the
-              intersection of frontend engineering, systems security, and cryptography. My work
-              spans building fast, secure web applications and publishing open-source developer
-              tools used in production environments around the world.
-            </p>
+              <p className="lede">
+                I&apos;m Tirup Mehta. I build software, experiment with the web, and write about
+                things I find interesting.
+              </p>
+              <p className="mt-4">
+                If something doesn&apos;t exist the way I want it to, I usually end up building it
+                myself.
+              </p>
             </div>
           </div>
 
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
-            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">What I build</h2>
+            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">So far</h2>
             <div>
-            <p>
-              My technical focus is on creating interfaces where visual clarity meets system
-              performance. I specialise in React and Next.js frontends with secure-by-default
-              architectures: strict Content Security Policies, cryptographic data pipelines,
-              and stateless session designs that reduce attack surface without degrading user
-              experience.
-            </p>
-            <p className="mt-4">
-              On the security side, I have shipped trace-guard, a production-grade
-              behavioural security engine that detects and blocks AI agents and Vision-Language
-              Model (VLM) bots at the edge. It is available as an npm package and is actively
-              maintained.
-            </p>
+              <p>
+                I live in Gujarat, India, and I&apos;ve been coding since 9th standard. I made TG
+                Client for MCPE, which passed 30,000 downloads and got 200+ reviews on YouTube.
+              </p>
             </div>
           </div>
 
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
-            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Open Source</h2>
+            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">I like</h2>
             <div>
-            <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://modelregistry.tirup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-                >
-                  ModelRegistry <ArrowUpRight size={13} className="opacity-40" />
-                </a>
-                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Open frontier AI model registry with free REST API.
-              </li>
-              <li>
-                <a
-                  href="https://draft.tirup.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-                >
-                  Draft <ArrowUpRight size={13} className="opacity-40" />
-                </a>
-                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Private, on-device dictation for Windows with Whisper.
-              </li>
-              <li>
-                <a
-                  href="https://github.com/tirupmehta/trace-guard"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"
-                >
-                  trace-guard (GitHub) <ArrowUpRight size={13} className="opacity-40" />
-                </a>
-                {" "}<span aria-hidden="true" className="text-ink-4 select-none">/</span>{" "}Behavioural security engine, blocks AI/VLM bots at the edge. Published on npm as trace-guard.
-              </li>
-            </ul>
+              <p>
+                Travelling, and going to tech events all around Gujarat. I also like websites that
+                are clean, smooth and premium, and feel different from the AI-generated internet.
+              </p>
             </div>
           </div>
 
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
-            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Writing</h2>
+            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Right now</h2>
             <div>
-            <p>
-              I write about interface engineering, web performance, cryptographic system design,
-              and application security on my engineering blog at{" "}
-              <a
-                href="https://blogs.tirup.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors"
-              >
-                blogs.tirup.in
-              </a>
-              . Selected essays are syndicated to the{" "}
-              <Link href="/writing" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">
-                /writing
-              </Link>{" "}
-              section of this portfolio.
-            </p>
-            </div>
-          </div>
-
-          <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
-            <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Values</h2>
-            <div>
-            <p>
-              I believe good software is an act of craft. Every decision, from type signatures
-              to HTTP headers, carries responsibility. Security and privacy should be
-              first-class design constraints, not afterthoughts. I am drawn to systems where
-              correct behaviour is enforced by structure rather than discipline alone.
-            </p>
+              <p>
+                AI and web development. I know cyber security too, and I use it to keep my websites
+                secure instead of full of vulnerabilities.
+              </p>
+              <p className="mt-4">
+                The rest is in my <Link href="/work" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">work</Link> and my{" "}
+                <Link href="/writing" className="underline decoration-ink-4 underline-offset-4 hover:decoration-ink-3 transition-colors">writing</Link>.
+              </p>
             </div>
           </div>
 
