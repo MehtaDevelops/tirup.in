@@ -90,7 +90,7 @@ export function Playground({
   }
 
   return (
-    <div className="rounded-lg border border-line-2 overflow-hidden">
+    <div className="demo-surface rounded-lg border border-line-2 overflow-hidden">
       <div className="h-[380px] md:h-[440px] relative">
         <LiquidAsciiDemo
           speed={cfg.speed}

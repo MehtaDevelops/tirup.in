@@ -217,7 +217,7 @@ export default function SongBubbleDoc({
             <button
               type="button"
               onClick={toggleSongBubble}
-              className="group inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-2.5 text-sm font-medium text-ink hover:border-emerald-500/40 dark:hover:border-emerald-400/40 transition-colors cursor-pointer"
+              className="press-key group inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-2.5 text-sm font-medium text-ink hover:border-emerald-500/40 dark:hover:border-emerald-400/40 transition-colors cursor-pointer"
             >
               <Play size={13} className="text-emerald-500 dark:text-emerald-400" />
               {open ? "Close the song bubble (esc)" : "Open the song bubble"}
@@ -294,7 +294,7 @@ export default function SongBubbleDoc({
                   <h3 className="eyebrow mb-1 select-none">
                     {key.replace(/([A-Z])/g, " $1").trim()}
                   </h3>
-                  <p className="mt-auto font-semibold text-accent leading-snug text-2xl tabular-nums tracking-[-0.025em]">
+                  <p className="mt-auto font-semibold text-accent leading-snug text-2xl tracking-[-0.025em]">
                     {value}
                   </p>
                 </div>
@@ -321,7 +321,7 @@ export default function SongBubbleDoc({
           </DetailBlock>
 
           <DetailBlock index={next()} title="Questions">
-            <div className="space-y-6">
+            <div className="faq-list space-y-6">
               {faqs.map(({ q, a }) => (
                 <div key={q}>
                   <h3 className="text-base font-medium leading-6 text-ink mb-1.5">{q}</h3>

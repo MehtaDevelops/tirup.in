@@ -69,7 +69,7 @@ export function SwashPlayground({ onConfig }: { onConfig: (c: SwashConfig) => vo
   }
 
   return (
-    <div className="rounded-lg border border-line-2 overflow-hidden">
+    <div className="demo-surface rounded-lg border border-line-2 overflow-hidden">
       {/* The scene is a fixed 16:9 frame, so the box takes its height from the canvas. */}
       <div className="relative bg-[#01040a]">
         <BlueSwash

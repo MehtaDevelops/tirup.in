@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           Last updated: October 2026
         </p>
 
-        <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
+        <div className="doc-sections space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Overview</h2>
             <div>

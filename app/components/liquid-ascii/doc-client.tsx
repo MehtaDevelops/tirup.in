@@ -385,7 +385,7 @@ export function LiquidAsciiDoc({
                   <h3 className="eyebrow mb-1 select-none">
                     {key.replace(/([A-Z])/g, " $1").trim()}
                   </h3>
-                  <p className="mt-auto font-semibold text-accent leading-snug text-2xl tabular-nums tracking-[-0.025em]">
+                  <p className="mt-auto font-semibold text-accent leading-snug text-2xl tracking-[-0.025em]">
                     {value}
                   </p>
                 </div>
@@ -425,7 +425,7 @@ export function LiquidAsciiDoc({
           </DetailBlock>
 
           <DetailBlock index={next()} title="Questions">
-            <div className="space-y-6">
+            <div className="faq-list space-y-6">
               {faqs.map(({ q, a }) => (
                 <div key={q}>
                   <h3 className="text-base font-medium leading-6 text-ink mb-1.5">{q}</h3>

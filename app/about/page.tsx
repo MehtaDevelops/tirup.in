@@ -19,11 +19,11 @@ export default function AboutPage() {
       <section className="section pb-10 md:pb-12 reading-column">
         <h1 className="sr-only">About Me</h1>
 
-        <div className="space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
+        <div className="doc-sections space-y-8 text-base leading-7 tracking-[-0.008em] text-ink max-w-3xl">
           <div className="md:grid md:grid-cols-[128px_1fr] md:gap-x-8">
             <h2 className="eyebrow mb-3 md:mb-0 md:pt-1.5">Background</h2>
             <div>
-            <p>
+            <p className="lede">
               I am Tirup Mehta, a software engineer based in Gujarat, India, working at the
               intersection of frontend engineering, systems security, and cryptography. My work
               spans building fast, secure web applications and publishing open-source developer

@@ -151,7 +151,7 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
             Registry item
           </p>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[570] tracking-[-0.035em] text-balance leading-[1.06] text-ink mb-6">
-            {item.title} <span className="text-ink-4">source</span>
+            {item.title} <span className="text-ink-3">source</span>
           </h1>
         </div>
 
@@ -194,11 +194,11 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
             <div className="grid grid-cols-2 gap-x-8 gap-y-6">
               <div className="flex flex-col">
                 <h3 className="eyebrow mb-1 select-none">Type</h3>
-                <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{item.type}</p>
+                <p className="mt-auto font-medium text-accent text-sm md:text-base tracking-[-0.01em]">{item.type}</p>
               </div>
               <div className="flex flex-col">
                 <h3 className="eyebrow mb-1 select-none">Files</h3>
-                <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{item.files.length}</p>
+                <p className="mt-auto font-medium text-accent text-sm md:text-base tracking-[-0.01em]">{item.files.length}</p>
               </div>
               <div className="flex flex-col">
                 <h3 className="eyebrow mb-1 select-none">Author</h3>
@@ -207,7 +207,7 @@ export default async function RegistrySourcePage({ params }: { params: Promise<{
               </div>
               <div className="flex flex-col">
                 <h3 className="eyebrow mb-1 select-none">Dependencies</h3>
-                <p className="mt-auto font-medium text-accent text-sm md:text-base tabular-nums tracking-[-0.01em]">{deps}</p>
+                <p className="mt-auto font-medium text-accent text-sm md:text-base tracking-[-0.01em]">{deps}</p>
               </div>
             </div>
           </Block>

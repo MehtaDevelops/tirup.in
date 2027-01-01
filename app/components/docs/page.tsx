@@ -181,7 +181,7 @@ export default function DocsPage() {
                 <p className="mt-4 text-base leading-7 tracking-[-0.008em] text-ink">
                   The first command drops the component straight into your
                   project as a single file with zero third-party dependencies.
-                  Replace <code className="font-mono">&lt;name&gt;</code> with any component.
+                  Replace <code className="whitespace-nowrap rounded-md border border-line-2 bg-black/5 dark:bg-white/5 px-1.5 py-0.5 font-mono text-sm">&lt;name&gt;</code> with any component.
                   The second registers the namespace once, so afterwards you can
                   add things by short name.
                 </p>
@@ -206,6 +206,8 @@ export default function DocsPage() {
               </div>
             </div>
           ))}
+
+          <div className="border-t border-line-2" />
 
         </div>
 
