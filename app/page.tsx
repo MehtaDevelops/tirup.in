@@ -49,7 +49,7 @@ export default function Home() {
           <p>
             I built <Link href="/projects/makeagentready">Agent Ready</Link> to scan websites and GitHub repositories for AI readiness and generate fixes. I also built <Link href="/projects/modelregistry">ModelRegistry</Link>, an open AI model registry with a public API and RSS feed, and <Link href="/projects/draft">Draft</Link>, a private, offline dictation app for Windows.
           </p>
-          <p>
+          <p className="text-ink-2">
             I write about building and securing software on my <a href="https://blogs.tirup.in">engineering blog</a> and share code on <a href="/github">GitHub</a>. Hiring for frontend or product engineering? <a href="/contact">Get in touch</a>.
           </p>
 
@@ -85,8 +85,8 @@ export default function Home() {
 
       {/* Intro/Hero Section */}
       <section className="section pb-8 reading-column">
-        <div className="space-y-3 text-base leading-[1.625] tracking-[-0.01em]">
-          <p>
+        <div className="space-y-4 text-base leading-[1.625] tracking-[-0.01em]">
+          <p className="lede">
             I&apos;m a software engineering student in Gujarat. I build web tools and desktop
             software, with a particular interest in privacy and security.
           </p>
@@ -123,7 +123,7 @@ export default function Home() {
             <h2 className="eyebrow mb-4">
               Connect
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
+            <div className="connect-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-8 gap-y-4 text-sm leading-6 text-ink-2">
               <a href="https://github.com/TirupMehta" target="_blank" rel="noopener noreferrer" className="group hover:text-ink transition-colors inline-flex items-center gap-1 w-fit">
                 <LinkIcon name="arrow" /> GitHub
               </a>

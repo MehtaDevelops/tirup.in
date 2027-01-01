@@ -130,11 +130,11 @@ export default function Header() {
 
             <div className="min-w-0">
               {isHome ? (
-                <h1 data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <h1 data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-semibold tracking-[-0.038em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </h1>
               ) : (
-                <p data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-medium tracking-[-0.032em] text-ink leading-none sm:leading-none md:leading-none">
+                <p data-author-name="" className="text-2xl max-[350px]:text-xl sm:text-3xl font-semibold tracking-[-0.038em] text-ink leading-none sm:leading-none md:leading-none">
                   Tirup Mehta
                 </p>
               )}
@@ -146,7 +146,7 @@ export default function Header() {
             onClick={() => setIsResumeOpen(true)}
             onPointerEnter={warmResume}
             onFocus={warmResume}
-            className="hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-[0.8125rem] font-medium tracking-[0.005em] rounded-full border transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 bg-black/[0.025] dark:bg-white/5 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/10 text-ink"
+            className="press-key hit-area group ml-auto inline-flex items-center gap-1 px-2 min-[390px]:pl-4 min-[390px]:pr-3 h-8 text-[0.8125rem] font-medium tracking-[0.005em] rounded-full border transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 bg-black/[0.025] dark:bg-white/5 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/10 text-ink"
           >
             <span className="leading-none select-none">Resume</span>
             <LinkIcon name="arrow" />

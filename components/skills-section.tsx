@@ -56,7 +56,7 @@ function TechItem({ name }: { name: string }) {
   const icon = techIcons[name] || null
   return (
     <div className="flex items-center gap-2 sm:gap-3 group cursor-default">
-      <div className="w-8 h-8 shrink-0 rounded-control flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-line-2 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-ink-4">
+      <div className="skill-tile w-8 h-8 shrink-0 rounded-control flex items-center justify-center bg-zinc-500/[0.03] dark:bg-zinc-100/[0.03] border border-line-2 [transition:border-color_120ms_ease-out,background-color_120ms_ease-out] group-hover:border-ink-4">
         {icon}
       </div>
       <span className="font-sans text-sm leading-6 font-medium text-ink-2 group-hover:text-ink [transition:color_80ms_ease-out]">

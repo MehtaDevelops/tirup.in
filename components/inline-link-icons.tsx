@@ -117,7 +117,7 @@ export function InlineIconLink({ href, icon, children, external }: InlineIconLin
         </span>
         {first}
       </span>
-      {rest.length ? ` ${rest.join(" ")}` : null}
+      {rest.length ? <span className="whitespace-nowrap">{` ${rest.join(" ")}`}</span> : null}
     </a>
   )
 }

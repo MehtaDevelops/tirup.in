@@ -94,7 +94,7 @@ export default async function BlogsPage() {
                 href="https://blogs.tirup.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hit-area group inline-flex items-center gap-1.5 pl-5 pr-4 h-9 text-sm font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
+                className="press-key hit-area group inline-flex items-center gap-1.5 pl-5 pr-4 h-9 text-sm font-medium tracking-[0.005em] rounded-full border bg-transparent transition-all duration-150 select-none cursor-pointer shrink-0 active:scale-[0.97] border-line-1 hover:border-ink-4 hover:bg-black/5 dark:hover:bg-white/5 text-ink-2 hover:text-ink"
               >
                 <span className="leading-none select-none">Read all blogs</span>
                 <LinkIcon name="arrow" />

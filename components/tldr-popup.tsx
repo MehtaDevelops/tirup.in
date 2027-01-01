@@ -56,7 +56,7 @@ export default function TldrPopup({ safeTldrHtml }: TldrPopupProps) {
           handleDismiss()
         }
       }}
-      className={`fixed bottom-6 right-6 z-50 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain max-w-[320px] w-[calc(100vw-3rem)] hidden md:block ${
+      className={`fixed bottom-6 right-4 z-50 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain w-[clamp(15rem,calc(50vw-22.5rem),20rem)] hidden md:block ${
         isClosing ? "animate-spring-slide-down" : "animate-spring-slide-up"
       }`}
     >

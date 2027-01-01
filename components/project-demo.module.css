@@ -40,7 +40,6 @@
   display: grid;
   padding: 1cqw 1.4cqw;
   font-size: 4.2cqw;
-  font-variant-numeric: tabular-nums;
 }
 .prices > span { padding-inline: 2.1cqw; border-radius: 1.6cqw; }
 .label { display: grid; margin-right: auto; overflow: hidden; }
